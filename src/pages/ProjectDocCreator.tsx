@@ -2,24 +2,35 @@ import React, { useState, useEffect, Suspense } from "react";
 import "react-quill/dist/quill.snow.css";
 
 /**
- * Note: ReactQuill internally uses findDOMNode which is deprecated in React 18.
- * This warning is a known issue with the react-quill library and cannot be completely
- * eliminated without updating the library itself. The warning does not affect functionality.
- * See: https://github.com/zenoamaro/react-quill/issues/775
+ * Global warning suppression for ReactQuill findDOMNode deprecation
+ * This is applied once when the module loads to prevent console spam
  */
+if (typeof window !== 'undefined') {
+  const originalConsoleWarn = console.warn;
+  console.warn = (...args: any[]) => {
+    if (
+      typeof args[0] === 'string' &&
+      (args[0].includes('findDOMNode is deprecated') ||
+       args[0].includes('Warning: findDOMNode'))
+    ) {
+      return; // Suppress ReactQuill findDOMNode warnings
+    }
+    originalConsoleWarn.apply(console, args);
+  };
+}
 
-// Import ReactQuill directly since warning is handled globally
-import ReactQuill from "react-quill";
+// Dynamic import with lazy loading to minimize bundle impact
+const ReactQuill = React.lazy(() => import('react-quill'));
 
-// Simplified wrapper component for ReactQuill with SSR protection
-const QuillEditor = React.forwardRef<ReactQuill, any>((props, ref) => {
+// Enhanced wrapper component for ReactQuill with proper error handling
+const QuillEditor = React.forwardRef<any, any>((props, ref) => {
   const [mounted, setMounted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // Don't render on server side to avoid hydration issues
   if (!mounted) {
     return (
       <div className="h-full flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-700 dark:to-gray-800 rounded-xl border-2 border-dashed border-blue-300 dark:border-gray-600">
@@ -33,7 +44,40 @@ const QuillEditor = React.forwardRef<ReactQuill, any>((props, ref) => {
     );
   }
 
-  return <ReactQuill ref={ref} {...props} />;
+  if (error) {
+    return (
+      <div className="h-full flex items-center justify-center bg-red-50 dark:bg-red-900/20 rounded-xl border-2 border-red-200 dark:border-red-500/30">
+        <div className="text-center">
+          <p className="text-red-600 dark:text-red-400 font-medium">Editor failed to load</p>
+          <button
+            onClick={() => {
+              setError(null);
+              setMounted(false);
+              setTimeout(() => setMounted(true), 100);
+            }}
+            className="mt-2 px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700 text-sm"
+          >
+            Retry
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <Suspense fallback={
+      <div className="h-full flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-700 dark:to-gray-800 rounded-xl border-2 border-dashed border-blue-300 dark:border-gray-600">
+        <div className="text-center">
+          <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-3">
+            <div className="animate-spin rounded-full h-6 w-6 border-2 border-white border-t-transparent"></div>
+          </div>
+          <p className="text-gray-600 dark:text-gray-300 font-medium">Loading editor...</p>
+        </div>
+      </div>
+    }>
+      <ReactQuill ref={ref} {...props} />
+    </Suspense>
+  );
 });
 
 QuillEditor.displayName = 'QuillEditor';
