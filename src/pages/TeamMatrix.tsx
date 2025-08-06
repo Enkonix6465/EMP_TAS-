@@ -664,22 +664,22 @@ export default function EmployeePerformancePage() {
                               {task.progress_status}
                             </span>
                           </td>
-                          <td className="px-4 py-2 text-gray-700 dark:text-gray-300">
+                          <td className="px-4 py-2 text-gray-700 dark:text-white">
                             {task.due_date || "-"}
                           </td>
-                          <td className="px-4 py-2 text-gray-700 dark:text-gray-300">
+                          <td className="px-4 py-2 text-gray-700 dark:text-white">
                             {task.created_at?.toDate?.().toLocaleString() ||
                               "-"}
                           </td>
-                          <td className="px-4 py-2 text-gray-700 dark:text-gray-300">
+                          <td className="px-4 py-2 text-gray-700 dark:text-white">
                             {task.progress_updated_at
                               ?.toDate?.()
                               .toLocaleString() || "-"}
                           </td>
-                          <td className="px-4 py-2 text-center text-gray-800 dark:text-gray-200">
+                          <td className="px-4 py-2 text-center text-gray-800 dark:text-white">
                             {task.reassign_history?.length || 0}
                           </td>
-                          <td className="px-4 py-2 text-sm font-medium">
+                          <td className="px-4 py-2 text-sm font-medium text-gray-800 dark:text-white">
                             {(() => {
                               const due = new Date(task.due_date);
                               const completed =
