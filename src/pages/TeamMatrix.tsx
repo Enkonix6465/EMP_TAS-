@@ -36,7 +36,7 @@ const CustomTooltip = ({ performanceData, children }) => {
     >
       {children}
       {show && (
-        <div className="absolute z-50 top-full left-1/2 -translate-x-1/2 mt-2 w-[320px] whitespace-pre-line text-sm p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-xl shadow-xl">
+        <div className="absolute z-50 top-full left-1/2 -translate-x-1/2 mt-2 w-[320px] whitespace-pre-line text-sm p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-purple-400 rounded-xl shadow-xl">
           <div className="font-semibold mb-2">
             ⭐️ Performance Score Breakdown
           </div>
