@@ -208,7 +208,7 @@ const ProjectDocManager = () => {
               />
             </div>
           ) : (
-            <ReactQuill
+            <QuillEditor
               value={content}
               onChange={setContent}
               className="bg-white rounded shadow min-h-[300px]"
