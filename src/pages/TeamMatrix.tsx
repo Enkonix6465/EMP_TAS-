@@ -546,7 +546,7 @@ export default function EmployeePerformancePage() {
                   style={{ width: `${performanceData.completionRate}%` }}
                 />
               </div>
-              <p className="text-xs text-gray-700 dark:text-gray-400">
+              <p className="text-xs text-gray-700 dark:text-purple-300">
                 {performanceData.completionRate?.toFixed(1)}%
               </p>
             </div>
