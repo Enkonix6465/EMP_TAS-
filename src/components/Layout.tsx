@@ -112,7 +112,7 @@ function Layout() {
       } md:translate-x-0 fixed md:static inset-y-0 left-0 z-50 w-[200px] lg:w-[220px] bg-gradient-to-b from-gray-100/95 to-gray-200/95 dark:bg-gradient-to-b dark:from-black/95 dark:to-gray-900/90 backdrop-blur-xl border-r border-gray-300 dark:border-gray-600/40 transition-all duration-300 ease-in-out flex flex-col`}>
 
         {/* Compact Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-gray-300 dark:border-gray-600/40 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-black/95 dark:to-gray-900/90">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-gray-300 dark:border-purple-500/40 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-black/95 dark:to-gray-900/90">
           <div className="relative workspace-dropdown">
             <button
               onClick={() => setWorkspaceOpen(!workspaceOpen)}
@@ -127,7 +127,7 @@ function Layout() {
               <ChevronDown className="w-4 h-4 text-gray-400 dark:text-gray-300" />
             </button>
             {workspaceOpen && (
-              <div className="absolute top-full left-0 mt-1 w-44 bg-white dark:bg-black/95 border border-gray-200 dark:border-gray-600/30 rounded-lg backdrop-blur-xl z-[9999] p-2">
+              <div className="absolute top-full left-0 mt-1 w-44 bg-white dark:bg-black/95 border border-gray-200 dark:border-purple-500/30 rounded-lg backdrop-blur-xl z-[9999] p-2">
                 <div className="space-y-1">
                   <div className="px-2 py-1 text-xs font-medium text-gray-700 dark:text-gray-200">Workspaces</div>
                   <button
@@ -409,7 +409,7 @@ function Layout() {
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Compact Top Header */}
-        <header className="bg-gradient-to-r from-gray-100/95 to-gray-200/95 dark:bg-gradient-to-r dark:from-black/95 dark:to-gray-900/90 backdrop-blur-xl border-b border-gray-300 dark:border-gray-600/40 px-4 py-2 shadow-lg shadow-gray-500/20 dark:shadow-gray-700/20 relative z-dropdown">
+        <header className="bg-gradient-to-r from-gray-100/95 to-gray-200/95 dark:bg-gradient-to-r dark:from-black/95 dark:to-gray-900/90 backdrop-blur-xl border-b border-gray-300 dark:border-purple-500/40 px-4 py-2 shadow-lg shadow-gray-500/20 dark:shadow-purple-500/20 relative z-dropdown">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <button
@@ -597,7 +597,7 @@ function Layout() {
         </header>
 
         {/* Page Content */}
-        <main className="flex-1 flex flex-col min-h-0 bg-gray-50/50 dark:bg-gradient-to-br dark:from-black/90 dark:via-gray-900/80 dark:to-black/90 m-2 rounded-xl backdrop-blur-sm border dark:border-gray-600/20">
+        <main className="flex-1 flex flex-col min-h-0 bg-gray-50/50 dark:bg-gradient-to-br dark:from-black/90 dark:via-gray-900/80 dark:to-black/90 m-2 rounded-xl backdrop-blur-sm border dark:border-purple-500/20">
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}
