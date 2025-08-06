@@ -104,7 +104,7 @@ function Layout() {
   };
 
   return (
-    <div className="min-h-screen h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:bg-gradient-to-br dark:from-black dark:via-gray-900 dark:to-black flex overflow-hidden">
+    <div className="min-h-screen h-screen bg-gradient-to-br from-blue-50 to-orange-50 dark:bg-gradient-to-br dark:from-black dark:via-gray-900 dark:to-black flex overflow-hidden">
       <FirebaseConnectionStatus />
       {/* Compact Sidebar */}
       <div className={`${
