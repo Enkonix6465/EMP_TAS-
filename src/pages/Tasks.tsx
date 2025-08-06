@@ -482,7 +482,7 @@ Description: ${description}
                                 e.target.value
                               )
                             }
-                            className="border p-2 rounded-lg"
+                            className="border border-gray-300 dark:border-gray-600 p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                           >
                             <option value="">Link to Ticket (optional)</option>
                             {projectTickets.map((ticket) => (
