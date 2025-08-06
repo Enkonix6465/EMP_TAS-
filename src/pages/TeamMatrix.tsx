@@ -552,7 +552,7 @@ export default function EmployeePerformancePage() {
             </div>
 
             {/* Month Wise Tasks Chart */}
-            <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-xl border border-gray-200 dark:border-gray-600 shadow-md">
+            <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-xl border border-gray-200 dark:border-purple-400 shadow-md">
               <h3 className="font-semibold text-lg mb-4 text-gray-900 dark:text-white flex items-center gap-2">
                 📊 Month-wise Task Summary
               </h3>
