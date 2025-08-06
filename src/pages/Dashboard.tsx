@@ -380,7 +380,7 @@ export default function Dashboard() {
       change: "+12% from last month",
     },
     {
-      title: "Completion Rate",
+      title: "Efficiency Score",
       value: Math.round((events.filter(e => e.status === "completed").length / Math.max(events.length, 1)) * 100) + "%",
       icon: Award,
       color: "text-orange-500 dark:text-orange-400",
