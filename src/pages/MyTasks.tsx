@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { collection, getDocs, addDoc, updateDoc, doc, Timestamp, onSnapshot } from "firebase/firestore";
+import { collection, getDocs, addDoc, updateDoc, doc, Timestamp, onSnapshot, query, where } from "firebase/firestore";
 import { db } from "../lib/firebase";
 import { useAuthStore } from "../store/authStore";
 import { motion, AnimatePresence } from "framer-motion";
@@ -91,7 +91,7 @@ const KanbanPage = () => {
         status: "in_progress",
         progress_status: "in_progress",
         priority: "high",
-        assigned_to: user?.uid || "mock-user-2",
+        assigned_to: user?.uid || "mock-user",
         due_date: "2024-02-20",
         created_at: { seconds: Date.now() / 1000 },
         tags: "backend,api,security",
@@ -105,7 +105,7 @@ const KanbanPage = () => {
         status: "review",
         progress_status: "review",
         priority: "medium",
-        assigned_to: user?.uid || "mock-user-3",
+        assigned_to: user?.uid || "mock-user",
         due_date: "2024-02-18",
         created_at: { seconds: Date.now() / 1000 },
         tags: "testing,ux,analytics",
@@ -133,7 +133,7 @@ const KanbanPage = () => {
         status: "in_progress",
         progress_status: "in_progress",
         priority: "medium",
-        assigned_to: user?.uid || "mock-user-2",
+        assigned_to: user?.uid || "mock-user",
         due_date: "2024-02-25",
         created_at: { seconds: Date.now() / 1000 },
         tags: "performance,optimization",
