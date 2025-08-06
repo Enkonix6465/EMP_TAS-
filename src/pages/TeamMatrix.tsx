@@ -327,16 +327,25 @@ export default function EmployeePerformancePage() {
       let hrFeedbackScore = 0;
 
       try {
+        // Add timeout for HR feedback fetch
+        const timeoutPromise = new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('HR feedback fetch timeout')), 5000)
+        );
+
         const hrDocRef = doc(db, "HR_feedback", feedbackDocId);
-        const hrDocSnap = await getDoc(hrDocRef);
+        const hrDocPromise = getDoc(hrDocRef);
+
+        const hrDocSnap = await Promise.race([hrDocPromise, timeoutPromise]) as any;
+
         if (hrDocSnap.exists()) {
           const data = hrDocSnap.data();
           if (typeof data.score === "number") {
             hrFeedbackScore = data.score;
           }
         }
-      } catch (error) {
-        console.error("Failed to fetch HR feedback:", error);
+      } catch (error: any) {
+        console.warn("Failed to fetch HR feedback (using default score 0):", error.message);
+        // Keep hrFeedbackScore as 0 for fallback
       }
 
       const hrWeighted = hrFeedbackScore * 0.1;
