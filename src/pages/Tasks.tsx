@@ -336,19 +336,19 @@ Description: ${description}
   return (
     // Only the return JSX is updated — all state, hooks, logic remain unchanged.
 
-    <div className="p-4 space-y-8">
+    <div className="p-4 space-y-8 min-h-screen bg-gradient-to-br from-cyan-50 via-orange-50 to-cyan-100 dark:bg-gradient-to-br dark:from-purple-900/20 dark:via-purple-800/30 dark:to-purple-900/20">
       {teams.map((team) => {
         const teamProjects = projects.filter((p) => p.teamId === team.id);
 
         return (
           <div
             key={team.id}
-            className="border rounded-xl p-6 bg-white shadow-md"
+            className="border rounded-xl p-6 bg-white/90 dark:bg-black/95 backdrop-blur-sm border-2 border-cyan-200/50 dark:border-purple-500/50 shadow-2xl"
           >
-            <h2 className="text-2xl font-semibold text-gray-800 mb-1">
+            <h2 className="text-2xl font-semibold text-gray-800 dark:text-white mb-1">
               Team: {team.teamName}
             </h2>
-            <p className="text-sm text-gray-500 mb-4">
+            <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
               Members: {team.members.map(getEmployeeName).join(", ")}
             </p>
 
