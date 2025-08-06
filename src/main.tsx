@@ -58,7 +58,11 @@ if (import.meta.env.DEV) {
     if (
       fullMessage.includes('Support for defaultProps will be removed from memo components') ||
       fullMessage.includes('Connect(Droppable)') ||
-      fullMessage.includes('Connect(Draggable)')
+      fullMessage.includes('Connect(Draggable)') ||
+      // ReactQuill findDOMNode errors
+      fullMessage.includes('findDOMNode is deprecated') ||
+      fullMessage.includes('Warning: findDOMNode') ||
+      fullMessage.includes('ReactDOMComponent')
     ) {
       return;
     }
