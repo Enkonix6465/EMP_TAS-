@@ -133,136 +133,182 @@ function Projects() {
     });
 
   return (
-    <div className="p-6">
-      <div className="flex flex-col md:flex-row justify-between mb-6 gap-4">
-        <div className="w-full md:w-1/2">
-          <h1 className="text-2xl font-bold text-gray-800">Projects</h1>
-          <input
-            type="text"
-            placeholder="Search Projects..."
-            className="mt-2 border border-gray-300 px-4 py-2 rounded w-full shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-        </div>
-        <div className="flex gap-4 items-end">
-          <select
-            className="border border-gray-300 px-3 py-2 rounded shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as "deadline" | "status")}
-          >
-            <option value="deadline">Sort by Deadline</option>
-            <option value="status">Sort by Name</option>
-          </select>
-          <button
-            className="flex items-center bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition duration-200 shadow"
-            onClick={() => {
-              setEditingProject(null);
-              setFormData({
-                name: "",
-                description: "",
-                startDate: "",
-                deadline: "",
-                teamId: "",
-              });
-              setShowModal(true);
-            }}
-          >
-            <PlusCircle className="mr-2 w-5 h-5" /> New Project
-          </button>
-        </div>
-      </div>
-
-      <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-        {sortedProjects.map((project: any) => {
-          const team = teams.find((t) => t.id === project.teamId);
-          const isCreator = project.created_by === user?.uid;
-          const isMember = team?.members?.includes(user?.uid);
-          const roleLabel = isCreator
-            ? "You created this project"
-            : isMember
-            ? "You are a member"
-            : "";
-
-          return (
-            <div
-              key={project.id}
-              className={`p-5 rounded-2xl border-2 shadow-sm transition duration-300 hover:shadow-lg flex flex-col justify-between ${
-                isCreator
-                  ? "bg-white border-blue-300"
-                  : "bg-blue-50 border-blue-400"
-              }`}
+    <div className="min-h-screen bg-gradient-to-br from-cyan-50 via-orange-50 to-cyan-100 dark:bg-gradient-to-br dark:from-purple-900/20 dark:via-purple-800/30 dark:to-purple-900/20 p-6">
+      <div className="max-w-7xl mx-auto">
+        {/* Enhanced Header */}
+        <div className="flex flex-col md:flex-row justify-between mb-8 gap-6">
+          <div className="w-full md:w-1/2">
+            <h1 className="text-4xl font-bold bg-gradient-to-r from-cyan-600 via-orange-500 to-cyan-600 dark:from-purple-400 dark:via-purple-500 dark:to-purple-600 bg-clip-text text-transparent mb-4">
+              🚀 All Projects
+            </h1>
+            <div className="relative">
+              <input
+                type="text"
+                placeholder="Search projects by name..."
+                className="w-full px-4 py-3 pl-10 border border-gray-200 dark:border-purple-500/30 rounded-xl bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 dark:focus:ring-purple-500 focus:border-transparent transition-all shadow-lg"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <svg className="h-5 w-5 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div className="flex gap-4 items-end">
+            <select
+              className="px-4 py-3 border border-gray-200 dark:border-purple-500/30 rounded-xl bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 dark:focus:ring-purple-500 focus:border-transparent transition-all shadow-lg"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as "deadline" | "status")}
             >
-              <div>
-                <div className="flex justify-between items-center mb-2">
-                  <h2 className="font-semibold text-xl text-gray-800">
-                    {project.name}
-                  </h2>
+              <option value="deadline">📅 Sort by Deadline</option>
+              <option value="status">🔤 Sort by Name</option>
+            </select>
+            <button
+              className="flex items-center px-6 py-3 bg-gradient-to-r from-cyan-600 to-orange-600 dark:from-purple-600 dark:to-purple-700 text-white rounded-xl hover:shadow-xl transition-all duration-300 transform hover:scale-105 shadow-lg"
+              onClick={() => {
+                setEditingProject(null);
+                setFormData({
+                  name: "",
+                  description: "",
+                  startDate: "",
+                  deadline: "",
+                  teamId: "",
+                });
+                setShowModal(true);
+              }}
+            >
+              <PlusCircle className="mr-2 w-5 h-5" /> New Project
+            </button>
+          </div>
+        </div>
+
+        {/* Enhanced Project Grid */}
+        <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+          {sortedProjects.map((project: any) => {
+            const team = teams.find((t) => t.id === project.teamId);
+            const isCreator = project.created_by === user?.uid;
+            const isMember = team?.members?.includes(user?.uid);
+            const roleLabel = isCreator
+              ? "You created this project"
+              : isMember
+              ? "You are a member"
+              : "";
+
+            return (
+              <div
+                key={project.id}
+                className={`liquid-glass-card relative overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-2xl ${
+                  isCreator
+                    ? "border-cyan-300 dark:border-purple-500/50 bg-gradient-to-br from-white/90 to-cyan-50/90 dark:from-gray-800/90 dark:to-purple-900/50"
+                    : "border-orange-300 dark:border-purple-400/50 bg-gradient-to-br from-orange-50/90 to-white/90 dark:from-purple-800/50 dark:to-gray-800/90"
+                }`}
+              >
+                {/* Project Status Badge */}
+                <div className="absolute top-4 right-4">
                   {roleLabel && (
                     <span
-                      className={`text-xs px-2 py-1 rounded-full font-medium ${
+                      className={`text-xs px-3 py-1 rounded-full font-medium backdrop-blur-sm ${
                         isCreator
-                          ? "bg-blue-100 text-blue-800"
-                          : "bg-blue-200 text-blue-900"
+                          ? "bg-cyan-100/80 dark:bg-purple-600/40 text-cyan-800 dark:text-purple-200 border border-cyan-300 dark:border-purple-500"
+                          : "bg-orange-100/80 dark:bg-purple-500/40 text-orange-800 dark:text-purple-200 border border-orange-300 dark:border-purple-400"
                       }`}
                     >
-                      {roleLabel}
+                      {isCreator ? "👑 Creator" : "👥 Member"}
                     </span>
                   )}
                 </div>
-                <p className="text-sm text-gray-600 mb-2">
-                  {project.description}
-                </p>
-                <p className="text-sm text-gray-500 mb-1">
-                  <strong>Team:</strong> {team?.teamName || "N/A"}
-                </p>
-                {team?.members && (
-                  <ul className="text-xs text-gray-500 list-disc ml-4 mt-1 max-h-24 overflow-auto">
-                    {team.members.map((member: string, idx: number) => (
-                      <li key={idx}>{getEmployeeName(member)}</li>
-                    ))}
-                  </ul>
-                )}
-                <p className="text-sm text-gray-500 mt-2">
-                  <strong>Start:</strong> {project.startDate}
-                </p>
-                <p className="text-sm text-gray-500">
-                  <strong>Deadline:</strong> {project.deadline}
-                </p>
-                <p className="text-xs text-gray-400 mt-1 italic">
-                  Created by: {getEmployeeNameById(project.created_by)}
-                </p>
-              </div>
 
-              {project.created_by === user?.uid && (
-                <div className="mt-4 flex justify-end space-x-3">
-                  <button
-                    onClick={() => {
-                      setEditingProject(project);
-                      setFormData({
-                        name: project.name,
-                        description: project.description,
-                        startDate: project.startDate,
-                        deadline: project.deadline,
-                        teamId: project.teamId,
-                      });
-                      setShowModal(true);
-                    }}
-                    className="text-blue-600 hover:text-blue-800 transition"
-                  >
-                    <Edit2 className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => deleteProject.mutate(project.id)}
-                    className="text-red-600 hover:text-red-800 transition"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                <div>
+                  <div className="mb-4">
+                    <h2 className="font-bold text-xl text-gray-900 dark:text-white mb-2 pr-20">
+                      {project.name}
+                    </h2>
+                    <p className="text-sm text-gray-600 dark:text-gray-300 mb-3 line-clamp-2">
+                      {project.description}
+                    </p>
+                  </div>
+
+                  {/* Team Info */}
+                  <div className="space-y-3 mb-4">
+                    <div className="flex items-center gap-2">
+                      <span className="text-cyan-600 dark:text-purple-400">👥</span>
+                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                        Team: {team?.teamName || "N/A"}
+                      </span>
+                    </div>
+
+                    {team?.members && (
+                      <div className="ml-6">
+                        <div className="flex flex-wrap gap-1 max-h-16 overflow-y-auto">
+                          {team.members.slice(0, 3).map((member: string, idx: number) => (
+                            <span key={idx} className="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-lg">
+                              {getEmployeeName(member)}
+                            </span>
+                          ))}
+                          {team.members.length > 3 && (
+                            <span className="text-xs px-2 py-1 bg-gray-200 dark:bg-gray-600 text-gray-500 dark:text-gray-400 rounded-lg">
+                              +{team.members.length - 3} more
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Dates */}
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <span className="text-green-600 dark:text-green-400">🚀</span>
+                      <span className="text-gray-600 dark:text-gray-400">Start:</span>
+                      <span className="font-medium text-gray-900 dark:text-white">{project.startDate}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-red-600 dark:text-red-400">⏰</span>
+                      <span className="text-gray-600 dark:text-gray-400">Deadline:</span>
+                      <span className="font-medium text-gray-900 dark:text-white">{project.deadline}</span>
+                    </div>
+                  </div>
+
+                  <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-600">
+                    <p className="text-xs text-gray-500 dark:text-gray-400 italic">
+                      Created by: {getEmployeeNameById(project.created_by)}
+                    </p>
+                  </div>
                 </div>
-              )}
-            </div>
-          );
-        })}
+
+                {/* Action Buttons */}
+                {project.created_by === user?.uid && (
+                  <div className="mt-6 flex justify-end space-x-3">
+                    <button
+                      onClick={() => {
+                        setEditingProject(project);
+                        setFormData({
+                          name: project.name,
+                          description: project.description,
+                          startDate: project.startDate,
+                          deadline: project.deadline,
+                          teamId: project.teamId,
+                        });
+                        setShowModal(true);
+                      }}
+                      className="p-2 rounded-lg bg-cyan-100 dark:bg-purple-600/30 text-cyan-600 dark:text-purple-300 hover:bg-cyan-200 dark:hover:bg-purple-600/50 transition-all duration-200"
+                    >
+                      <Edit2 className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => deleteProject.mutate(project.id)}
+                      className="p-2 rounded-lg bg-red-100 dark:bg-red-600/30 text-red-600 dark:text-red-300 hover:bg-red-200 dark:hover:bg-red-600/50 transition-all duration-200"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
 
       {showModal && (
