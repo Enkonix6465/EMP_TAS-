@@ -587,46 +587,46 @@ export default function EmployeePerformancePage() {
               </h3>
               <div className="overflow-x-auto max-h-[400px] border rounded shadow-inner">
                 <table className="min-w-full divide-y divide-gray-200 text-sm">
-                  <thead className="bg-gray-100 sticky top-0 z-10">
+                  <thead className="bg-gray-800 sticky top-0 z-10">
                     <tr>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
+                      <th className="px-4 py-2 text-left font-semibold text-white">
                         Ticket ID
                       </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
+                      <th className="px-4 py-2 text-left font-semibold text-white">
                         Title
                       </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
+                      <th className="px-4 py-2 text-left font-semibold text-white">
                         Description
                       </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
+                      <th className="px-4 py-2 text-left font-semibold text-white">
                         Status
                       </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
+                      <th className="px-4 py-2 text-left font-semibold text-white">
                         Due Date
                       </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
+                      <th className="px-4 py-2 text-left font-semibold text-white">
                         Created At
                       </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
+                      <th className="px-4 py-2 text-left font-semibold text-white">
                         Updated At
                       </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
+                      <th className="px-4 py-2 text-left font-semibold text-white">
                         Reassigned
                       </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
+                      <th className="px-4 py-2 text-left font-semibold text-white">
                         Completion Status
                       </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
+                      <th className="px-4 py-2 text-left font-semibold text-white">
                         Created By
                       </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
+                      <th className="px-4 py-2 text-left font-semibold text-white">
                         Review
                       </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
+                      <th className="px-4 py-2 text-left font-semibold text-white">
                         Productivity
                       </th>
 
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
+                      <th className="px-4 py-2 text-left font-semibold text-white">
                         Comments
                       </th>
                     </tr>
