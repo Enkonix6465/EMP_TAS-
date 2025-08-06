@@ -910,7 +910,7 @@ export default function EmployeePerformancePage() {
             </div>
           </>
         ) : (
-          <div className="text-gray-500 text-center py-32 text-lg font-medium">
+          <div className="text-gray-600 dark:text-gray-400 text-center py-32 text-lg font-medium">
             Select an employee to view performance.
           </div>
         )}
