@@ -423,7 +423,7 @@ export default function EmployeePerformancePage() {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-4 gap-6 p-6 bg-gray-50 min-h-screen">
+    <div className="grid grid-cols-1 md:grid-cols-4 gap-6 p-6 min-h-screen bg-gradient-to-br from-cyan-50 via-orange-50 to-cyan-100 dark:bg-gradient-to-br dark:from-purple-900/20 dark:via-purple-800/30 dark:to-purple-900/20">
         {/* Enhanced Employee List */}
         <div className="col-span-1 bg-black/95 dark:bg-black/98 rounded-xl border-2 border-gray-800 dark:border-purple-500/50 shadow-2xl p-6 overflow-y-auto h-[85vh] backdrop-blur-sm">
           <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
