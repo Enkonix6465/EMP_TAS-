@@ -409,12 +409,12 @@ export default function EmployeePerformancePage() {
 
     return (
       <div className="relative group">
-        <div className="bg-gray-50 rounded-md shadow-inner p-4 border cursor-default">
-          <p className="text-sm text-gray-500">{label}</p>
-          <p className={`text-xl font-bold ${colorMap[color]}`}>{value}</p>
+        <div className="bg-gray-900/90 rounded-xl shadow-lg p-4 border border-gray-700 cursor-default hover:shadow-xl transition-all duration-300">
+          <p className="text-sm text-gray-300">{label}</p>
+          <p className="text-xl font-bold text-white">{value}</p>
         </div>
         {tooltip && (
-          <div className="absolute z-10 hidden group-hover:block bg-white border shadow rounded p-2 text-xs text-gray-600 w-64 mt-1">
+          <div className="absolute z-10 hidden group-hover:block bg-gray-800/95 border border-gray-600 shadow-xl rounded-lg p-3 text-xs text-gray-200 w-64 mt-2 backdrop-blur-sm">
             {tooltip}
           </div>
         )}
