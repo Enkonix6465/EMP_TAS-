@@ -91,9 +91,9 @@ export function LoginForm({
           </div>
         </div>
 
-        <CardContent className="grid p-0 md:grid-cols-2 min-h-[650px]">
+        <CardContent className="grid p-0 md:grid-cols-2 min-h-[500px]">
           {/* Left Side - Login Form */}
-          <div className="p-8 md:p-12 flex flex-col justify-center bg-gradient-to-br from-cyan-50/95 to-orange-50/90 dark:from-purple-900/95 dark:to-purple-800/90 backdrop-blur-2xl relative rounded-l-3xl">
+          <div className="p-6 md:p-8 flex flex-col justify-center bg-gradient-to-br from-cyan-50/95 to-orange-50/90 dark:from-purple-900/95 dark:to-purple-800/90 backdrop-blur-2xl relative rounded-l-3xl">
             {/* Enhanced background glass elements */}
             <div className="absolute inset-0 pointer-events-none">
               <div className="absolute top-16 right-8 w-16 h-16 bg-gradient-to-br from-purple-200/30 to-indigo-200/30 dark:from-purple-800/30 dark:to-indigo-800/30 rounded-3xl backdrop-blur-sm animate-pulse shadow-xl"></div>
@@ -101,7 +101,7 @@ export function LoginForm({
               <div className="absolute top-1/2 right-4 w-10 h-10 bg-gradient-to-br from-blue-200/25 to-cyan-200/25 dark:from-blue-800/25 dark:to-cyan-800/25 rounded-2xl backdrop-blur-sm animate-pulse shadow-lg" style={{animationDelay: '2s'}}></div>
             </div>
 
-            <div className="max-w-sm mx-auto w-full space-y-8 relative z-10">
+            <div className="max-w-sm mx-auto w-full space-y-6 relative z-10">
               {/* Theme Toggle */}
               <div className="flex justify-end">
                 <button
@@ -118,27 +118,27 @@ export function LoginForm({
               </div>
 
               {/* Header */}
-              <div className="text-center space-y-6">
-                <div className="w-20 h-20 bg-gradient-to-br from-purple-500 via-purple-600 to-indigo-600 rounded-3xl flex items-center justify-center shadow-2xl mx-auto transform rotate-3 hover:rotate-0 transition-all duration-500 backdrop-blur-sm border-2 border-white/30 dark:border-white/20">
-                  <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="text-center space-y-4">
+                <div className="w-16 h-16 bg-gradient-to-br from-purple-500 via-purple-600 to-indigo-600 rounded-2xl flex items-center justify-center shadow-xl mx-auto transform rotate-3 hover:rotate-0 transition-all duration-500 backdrop-blur-sm border-2 border-white/30 dark:border-white/20">
+                  <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                   </svg>
                 </div>
-                <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-200 bg-clip-text text-transparent animate-fade-in">
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-200 bg-clip-text text-transparent animate-fade-in">
                   LOGIN
                 </h1>
-                <p className="text-gray-600 dark:text-gray-400 animate-slide-in text-lg">
+                <p className="text-gray-600 dark:text-gray-400 animate-slide-in text-sm">
                   Find out what's the admin's business management app
                 </p>
               </div>
 
               {/* Form */}
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="space-y-5">
-                  <div className="space-y-3">
-                    <Label htmlFor="email" className="text-sm font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-3">
-                      <div className="w-6 h-6 bg-gradient-to-br from-purple-500/20 to-indigo-500/20 dark:from-purple-400/20 dark:to-indigo-400/20 rounded-xl flex items-center justify-center backdrop-blur-sm border border-purple-300/30 dark:border-purple-400/30">
-                        <svg className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="email" className="text-xs font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-2">
+                      <div className="w-5 h-5 bg-gradient-to-br from-purple-500/20 to-indigo-500/20 dark:from-purple-400/20 dark:to-indigo-400/20 rounded-lg flex items-center justify-center backdrop-blur-sm border border-purple-300/30 dark:border-purple-400/30">
+                        <svg className="w-3 h-3 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                         </svg>
                       </div>
@@ -151,14 +151,14 @@ export function LoginForm({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
-                      className="h-14 px-5 rounded-2xl border-gray-200/60 dark:border-slate-600/60 bg-white/80 dark:bg-slate-800/80 text-gray-900 dark:text-slate-100 placeholder:text-gray-500 dark:placeholder:text-slate-400 focus:border-purple-500 dark:focus:border-purple-400 focus:ring-purple-500/20 backdrop-blur-sm transition-all duration-300 hover:bg-white/90 dark:hover:bg-slate-700/90 shadow-lg focus:shadow-xl"
+                      className="h-10 px-4 rounded-xl border-gray-200/60 dark:border-slate-600/60 bg-white/80 dark:bg-slate-800/80 text-gray-900 dark:text-slate-100 placeholder:text-gray-500 dark:placeholder:text-slate-400 focus:border-purple-500 dark:focus:border-purple-400 focus:ring-purple-500/20 backdrop-blur-sm transition-all duration-300 hover:bg-white/90 dark:hover:bg-slate-700/90 shadow-lg focus:shadow-xl text-sm"
                     />
                   </div>
 
-                  <div className="space-y-3">
-                    <Label htmlFor="password" className="text-sm font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-3">
-                      <div className="w-6 h-6 bg-gradient-to-br from-purple-500/20 to-indigo-500/20 dark:from-purple-400/20 dark:to-indigo-400/20 rounded-xl flex items-center justify-center backdrop-blur-sm border border-purple-300/30 dark:border-purple-400/30">
-                        <svg className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="space-y-2">
+                    <Label htmlFor="password" className="text-xs font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-2">
+                      <div className="w-5 h-5 bg-gradient-to-br from-purple-500/20 to-indigo-500/20 dark:from-purple-400/20 dark:to-indigo-400/20 rounded-lg flex items-center justify-center backdrop-blur-sm border border-purple-300/30 dark:border-purple-400/30">
+                        <svg className="w-3 h-3 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                         </svg>
                       </div>
@@ -171,25 +171,25 @@ export function LoginForm({
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       required
-                      className="h-14 px-5 rounded-2xl border-gray-200/60 dark:border-slate-600/60 bg-white/80 dark:bg-slate-800/80 text-gray-900 dark:text-slate-100 placeholder:text-gray-500 dark:placeholder:text-slate-400 focus:border-purple-500 dark:focus:border-purple-400 focus:ring-purple-500/20 backdrop-blur-sm transition-all duration-300 hover:bg-white/90 dark:hover:bg-slate-700/90 shadow-lg focus:shadow-xl"
+                      className="h-10 px-4 rounded-xl border-gray-200/60 dark:border-slate-600/60 bg-white/80 dark:bg-slate-800/80 text-gray-900 dark:text-slate-100 placeholder:text-gray-500 dark:placeholder:text-slate-400 focus:border-purple-500 dark:focus:border-purple-400 focus:ring-purple-500/20 backdrop-blur-sm transition-all duration-300 hover:bg-white/90 dark:hover:bg-slate-700/90 shadow-lg focus:shadow-xl text-sm"
                     />
                   </div>
                 </div>
 
                 <Button
                   type="submit"
-                  className="w-full h-14 text-white bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-700 hover:from-purple-700 hover:via-purple-800 hover:to-indigo-800 rounded-2xl font-semibold shadow-2xl hover:shadow-purple-500/25 transform hover:scale-[1.02] transition-all duration-300 border-0 backdrop-blur-sm text-lg"
+                  className="w-full h-11 text-white bg-gradient-to-r from-purple-600 via-purple-700 to-indigo-700 hover:from-purple-700 hover:via-purple-800 hover:to-indigo-800 rounded-xl font-semibold shadow-2xl hover:shadow-purple-500/25 transform hover:scale-[1.02] transition-all duration-300 border-0 backdrop-blur-sm text-sm"
                   disabled={isLoading}
                 >
                   {isLoading ? (
-                    <div className="flex items-center justify-center gap-3">
-                      <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <div className="flex items-center justify-center gap-2">
+                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                       <span>Signing In...</span>
                     </div>
                   ) : (
                     <div className="flex items-center justify-center gap-2">
                       <span>Login</span>
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                       </svg>
                     </div>
@@ -205,21 +205,21 @@ export function LoginForm({
             <div className="absolute inset-0 bg-gradient-to-br from-purple-600/90 to-indigo-800/90 dark:from-slate-800/90 dark:to-purple-900/90 backdrop-blur-sm"></div>
 
             {/* Main Content */}
-            <div className="relative z-10 h-full flex flex-col items-center justify-center p-8 text-white">
+            <div className="relative z-10 h-full flex flex-col items-center justify-center p-6 text-white">
               {/* Enhanced Animation Container */}
-              <div className="bg-white/15 backdrop-blur-2xl rounded-[2rem] p-10 mb-8 border-2 border-white/30 shadow-2xl transform hover:scale-105 transition-all duration-500 hover:shadow-purple-500/25">
-                <div className="w-56 h-56 rounded-3xl overflow-hidden shadow-2xl bg-white/10 flex items-center justify-center">
-                  <img 
+              <div className="bg-white/15 backdrop-blur-2xl rounded-[1.5rem] p-6 mb-6 border-2 border-white/30 shadow-2xl transform hover:scale-105 transition-all duration-500 hover:shadow-purple-500/25">
+                <div className="w-40 h-40 rounded-2xl overflow-hidden shadow-2xl bg-white/10 flex items-center justify-center">
+                  <img
                     src="https://cdn.builder.io/api/v1/image/assets%2F521d7f439a4c4ec18c96a5cfadc4e437%2F9c8400acf06348f5bc07e813d78c4800?format=webp&width=800"
                     alt="Project Management"
-                    className="w-full h-full object-cover rounded-3xl"
+                    className="w-full h-full object-cover rounded-2xl"
                   />
                 </div>
               </div>
 
               {/* Enhanced Quote */}
-              <div className="text-center space-y-6 max-w-sm">
-                <p className="text-white/95 text-xl font-medium leading-relaxed backdrop-blur-sm">
+              <div className="text-center space-y-4 max-w-sm">
+                <p className="text-white/95 text-sm font-medium leading-relaxed backdrop-blur-sm">
                   "{currentQuote}"
                 </p>
               </div>
