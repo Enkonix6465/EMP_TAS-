@@ -108,7 +108,7 @@ const CustomTooltip = ({ performanceData, children }) => {
           </div>
           <div className="space-y-1 text-gray-800 dark:text-gray-200">
             <p>
-              ��� <strong>Productivity Score:</strong>{" "}
+              🟦 <strong>Productivity Score:</strong>{" "}
               {performanceData?.productivityScore ?? "0"} / 100
             </p>
             <p>
@@ -202,20 +202,19 @@ export default function EmployeePerformancePage() {
 
         const allEmployees = employeesResult.data || getMockEmployees();
 
-        const grouped = teamsSnap.docs.map((teamDoc) => {
-          const teamData = teamDoc.data();
+        const grouped = teamsResult.data!.map((teamData: any) => {
           const memberIds = teamData.members || [];
 
-          const members = allEmployees.filter((emp) =>
+          const members = allEmployees.filter((emp: any) =>
             memberIds.includes(emp.id)
           );
 
           const lead = allEmployees.find(
-            (emp) => emp.id === teamData.created_by
+            (emp: any) => emp.id === teamData.created_by
           );
 
           return {
-            teamId: teamDoc.id,
+            teamId: teamData.id,
             teamName: teamData.teamName || "Unnamed Team",
             teamLead: lead?.name || "Unknown Lead",
             members,
