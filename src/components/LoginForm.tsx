@@ -61,7 +61,7 @@ export function LoginForm({
 
   return (
     <div className={cn("flex flex-col gap-8", className)} {...props}>
-      <Card className="enhanced-moving-border overflow-hidden p-0 shadow-2xl border-2 border-cyan-300 dark:border-purple-500/40 bg-gradient-to-br from-white/85 to-cyan-50/85 dark:bg-gradient-to-br dark:from-purple-900/90 dark:to-purple-800/90 backdrop-blur-2xl relative rounded-3xl">
+      <Card className="enhanced-moving-border overflow-hidden p-0 shadow-2xl border-2 border-cyan-300 dark:border-purple-500/40 bg-gradient-to-br from-cyan-100/85 to-orange-100/85 dark:bg-gradient-to-br dark:from-purple-900/90 dark:to-purple-800/90 backdrop-blur-2xl relative rounded-3xl">
         {/* Enhanced floating glass icons */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <div className="absolute top-20 left-8 w-12 h-12 bg-gradient-to-br from-white/20 to-white/10 dark:from-white/15 dark:to-white/5 backdrop-blur-xl rounded-2xl flex items-center justify-center shadow-2xl animate-float border border-white/30 dark:border-white/20">
@@ -93,7 +93,7 @@ export function LoginForm({
 
         <CardContent className="grid p-0 md:grid-cols-2 min-h-[500px]">
           {/* Left Side - Login Form */}
-          <div className="p-6 md:p-8 flex flex-col justify-center bg-gradient-to-br from-cyan-50/95 to-orange-50/90 dark:from-purple-900/95 dark:to-purple-800/90 backdrop-blur-2xl relative rounded-l-3xl">
+          <div className="p-6 md:p-8 flex flex-col justify-center bg-gradient-to-br from-cyan-100/95 to-orange-100/90 dark:from-purple-900/95 dark:to-purple-800/90 backdrop-blur-2xl relative rounded-l-3xl">
             {/* Enhanced background glass elements */}
             <div className="absolute inset-0 pointer-events-none">
               <div className="absolute top-16 right-8 w-16 h-16 bg-gradient-to-br from-purple-200/30 to-indigo-200/30 dark:from-purple-800/30 dark:to-indigo-800/30 rounded-3xl backdrop-blur-sm animate-pulse shadow-xl"></div>
@@ -200,20 +200,22 @@ export function LoginForm({
           </div>
 
           {/* Right Side - Animation */}
-          <div className="relative hidden md:block bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-900 dark:from-slate-800 dark:via-purple-800 dark:to-indigo-900 overflow-hidden rounded-r-3xl">
+          <div className="relative hidden md:block bg-gradient-to-br from-cyan-500 via-blue-600 to-orange-500 dark:from-slate-800 dark:via-purple-800 dark:to-indigo-900 overflow-hidden rounded-r-3xl">
             {/* Enhanced glass morphism background */}
-            <div className="absolute inset-0 bg-gradient-to-br from-purple-600/90 to-indigo-800/90 dark:from-slate-800/90 dark:to-purple-900/90 backdrop-blur-sm"></div>
+            <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/90 to-orange-600/90 dark:from-slate-800/90 dark:to-purple-900/90 backdrop-blur-sm"></div>
 
             {/* Main Content */}
             <div className="relative z-10 h-full flex flex-col items-center justify-center p-6 text-white">
               {/* Enhanced Animation Container */}
               <div className="bg-white/15 backdrop-blur-2xl rounded-[1.5rem] p-6 mb-6 border-2 border-white/30 shadow-2xl transform hover:scale-105 transition-all duration-500 hover:shadow-purple-500/25">
                 <div className="w-40 h-40 rounded-2xl overflow-hidden shadow-2xl bg-white/10 flex items-center justify-center">
-                  <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F521d7f439a4c4ec18c96a5cfadc4e437%2F9c8400acf06348f5bc07e813d78c4800?format=webp&width=800"
-                    alt="Project Management"
-                    className="w-full h-full object-cover rounded-2xl"
-                  />
+                  <dotlottie-wc
+                    src="https://lottie.host/0ad4e84c-956e-4d65-a8ff-b38b1504d8a8/i4zaZEmsCm.lottie"
+                    style={{width: '300px', height: '300px'}}
+                    speed={1}
+                    autoplay
+                    loop
+                  ></dotlottie-wc>
                 </div>
               </div>
 
