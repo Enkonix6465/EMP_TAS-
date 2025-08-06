@@ -36,11 +36,11 @@ const CustomTooltip = ({ performanceData, children }) => {
     >
       {children}
       {show && (
-        <div className="absolute z-50 top-full left-1/2 -translate-x-1/2 mt-2 w-[320px] whitespace-pre-line text-sm p-4 bg-white border border-gray-200 rounded-xl shadow-xl">
+        <div className="absolute z-50 top-full left-1/2 -translate-x-1/2 mt-2 w-[320px] whitespace-pre-line text-sm p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-xl shadow-xl">
           <div className="font-semibold mb-2">
             ⭐️ Performance Score Breakdown
           </div>
-          <div className="space-y-1 text-gray-800">
+          <div className="space-y-1 text-gray-800 dark:text-gray-200">
             <p>
               🟦 <strong>Productivity Score:</strong>{" "}
               {performanceData?.productivityScore ?? "0"} / 100
@@ -66,7 +66,7 @@ const CustomTooltip = ({ performanceData, children }) => {
             </p>
           </div>
           <hr className="my-2" />
-          <p className="font-bold text-gray-900">
+          <p className="font-bold text-gray-900 dark:text-white">
             🏁 Final Score: {performanceData?.totalPerformanceScore ?? "0"}% /
             100%
           </p>
@@ -423,16 +423,16 @@ export default function EmployeePerformancePage() {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-4 gap-6 p-6 min-h-screen bg-gradient-to-br from-gray-50 via-gray-100 to-gray-200 dark:bg-gradient-to-br dark:from-black dark:via-gray-900 dark:to-black">
+    <div className="grid grid-cols-1 md:grid-cols-4 gap-6 p-6 min-h-screen bg-gray-50 dark:bg-gray-900">
         {/* Enhanced Employee List */}
-        <div className="col-span-1 bg-white/90 dark:bg-black/95 backdrop-blur-sm rounded-xl border-2 border-gray-200/50 dark:border-gray-600/50 shadow-2xl p-6 overflow-y-auto h-[85vh]">
+        <div className="col-span-1 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-lg p-6 overflow-y-auto h-[85vh]">
           <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
             👥 Team Members
           </h2>
           <div className="space-y-4">
             {groupedEmployees.map((team) => (
               <div key={team.teamId} className="mb-6">
-                <div className="mb-3 p-4 bg-gradient-to-r from-gray-100 to-gray-200 dark:bg-gray-900/80 rounded-xl border-2 border-gray-300/50 dark:border-gray-600/50 shadow-lg">
+                <div className="mb-3 p-4 bg-gray-50 dark:bg-gray-700 rounded-xl border border-gray-200 dark:border-gray-600 shadow-md">
                   <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
                     🏢 Team: {team.teamName}
                   </h3>
@@ -449,16 +449,16 @@ export default function EmployeePerformancePage() {
                     <li
                       key={emp.id}
                       onClick={() => setSelectedEmployee(emp)}
-                      className={`p-3 rounded-xl cursor-pointer border-2 transition-all duration-200 ${
+                      className={`p-3 rounded-xl cursor-pointer border transition-all duration-200 ${
                         selectedEmployee?.id === emp.id
-                          ? "bg-gradient-to-r from-gray-200 to-gray-300 dark:bg-gray-800 border-gray-500 dark:border-gray-400 shadow-lg transform scale-105 ring-2 ring-gray-400/50 dark:ring-gray-400/50"
-                          : "bg-white/80 dark:bg-gray-900/60 border-gray-300/50 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800/80 hover:border-gray-400 dark:hover:border-gray-500"
+                          ? "bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-700 shadow-md"
+                          : "bg-white dark:bg-gray-700 border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-600"
                       }`}
                     >
                         <div className="flex items-center gap-3">
                           <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold ${
                             selectedEmployee?.id === emp.id
-                              ? "bg-gradient-to-r from-gray-600 to-gray-700 dark:from-gray-700 dark:to-gray-800"
+                              ? "bg-blue-500 dark:bg-blue-600"
                               : "bg-gray-400 dark:bg-gray-600"
                           }`}>
                             {emp.name.charAt(0).toUpperCase()}
@@ -470,7 +470,7 @@ export default function EmployeePerformancePage() {
                             <p className="text-xs text-gray-500 dark:text-gray-400">{emp.department}</p>
                           </div>
                           {selectedEmployee?.id === emp.id && (
-                            <div className="w-2 h-2 bg-gray-500 dark:bg-gray-400 rounded-full animate-pulse"></div>
+                            <div className="w-2 h-2 bg-blue-500 dark:bg-blue-400 rounded-full animate-pulse"></div>
                           )}
                         </div>
                       </li>
@@ -482,7 +482,7 @@ export default function EmployeePerformancePage() {
       </div>
 
           {/* Enhanced Main Dashboard */}
-          <div className="col-span-1 md:col-span-3 bg-white/90 dark:bg-black/95 backdrop-blur-sm rounded-xl border-2 border-gray-200/50 dark:border-gray-700 shadow-2xl p-6 space-y-6">
+          <div className="col-span-1 md:col-span-3 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-lg p-6 space-y-6">
         {selectedEmployee ? (
           <>
             <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-gray-100 to-gray-200 dark:bg-gray-900/90 rounded-xl border-2 border-gray-300/50 dark:border-gray-700 shadow-lg">
