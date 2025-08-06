@@ -134,7 +134,7 @@ export default function ProjectTasksViewer() {
                     "Created At",
                     "Due Date",
                     "Progress",
-                    "Description",
+                    "Progress Description",
                     "Link",
                     "Updated At",
                     "Performance %",
