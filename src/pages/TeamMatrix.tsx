@@ -243,19 +243,8 @@ export default function EmployeePerformancePage() {
         const flatEmployees = grouped.flatMap((g) => g.members);
         setEmployees(allEmployees); // 🔁 Use full list for lookups
 
-        let taskSnap;
-        try {
-          taskSnap = await fetchWithTimeout(getDocs(collection(db, "tasks")));
-          const tasksData = taskSnap.docs.map((doc) => ({
-            id: doc.id,
-            ...doc.data(),
-          }));
-          setTasks(tasksData);
-        } catch (fetchError: any) {
-          console.error("❌ Failed to fetch tasks:", fetchError);
-          // Use mock tasks as fallback
-          setTasks(getMockTasks());
-        }
+        const tasksResult = await safeGetCollection<any>("tasks", getMockTasks());
+        setTasks(tasksResult.data || getMockTasks());
       } catch (error: any) {
         console.error("❌ Error loading data:", error);
         // Use mock data as final fallback
