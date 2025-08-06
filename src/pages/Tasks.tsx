@@ -546,10 +546,10 @@ Description: ${description}
                                     <td className="p-3 border border-gray-700 dark:border-purple-600/30 text-white font-semibold">
                                       {task.task_id}
                                     </td>
-                                    <td className="p-2 border">
+                                    <td className="p-3 border border-gray-700 dark:border-purple-600/30 text-gray-200">
                                       {isEditing ? (
                                         <input
-                                          className="border p-1 rounded w-full"
+                                          className="border border-gray-600 dark:border-purple-500/30 p-2 rounded w-full bg-gray-700 dark:bg-gray-800 text-white"
                                           value={editedTask.title || ""}
                                           onChange={(e) =>
                                             setEditedTask((prev) => ({
@@ -559,7 +559,7 @@ Description: ${description}
                                           }
                                         />
                                       ) : (
-                                        task.title
+                                        <span className="text-white font-medium">{task.title}</span>
                                       )}
                                     </td>
                                     <td className="p-2 border">
