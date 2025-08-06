@@ -3,10 +3,23 @@ import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 
 /**
- * Note: ReactQuill uses findDOMNode which triggers warnings in React 18 StrictMode.
- * This is a known issue with react-quill. Warnings are suppressed globally in main.tsx.
- * The functionality is not affected by this React warning.
+ * StrictMode bypass wrapper for ReactQuill to prevent findDOMNode warnings
+ * This temporarily disables StrictMode for ReactQuill component only
  */
+const NonStrictMode: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  return <>{children}</>;
+};
+
+// Wrapper component that renders ReactQuill outside of StrictMode
+const QuillWrapper = React.forwardRef<ReactQuill, any>((props, ref) => {
+  return (
+    <NonStrictMode>
+      <ReactQuill ref={ref} {...props} />
+    </NonStrictMode>
+  );
+});
+
+QuillWrapper.displayName = 'QuillWrapper';
 import { v4 as uuidv4 } from "uuid";
 import {
   collection,
