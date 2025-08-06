@@ -606,7 +606,7 @@ export default function EmployeePerformancePage() {
               <h3 className="relative font-bold text-lg mb-6 text-gray-900 dark:text-white flex items-center gap-2 drop-shadow-sm">
                 📊 Month-wise Task Summary
               </h3>
-              <div className="relative bg-white/70 dark:bg-black/30 rounded-xl p-4 border border-cyan-200/30 dark:border-purple-500/30 backdrop-blur-sm">
+              <div className="relative bg-white/70 dark:bg-black/30 rounded-xl p-4 border border-orange-200/30 dark:border-purple-500/30 backdrop-blur-sm">
                 <ResponsiveContainer width="100%" height={300}>
                   <BarChart data={monthChartData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" className="dark:stroke-purple-500/30" />
