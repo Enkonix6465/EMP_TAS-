@@ -176,7 +176,7 @@ export default function EmployeePerformancePage() {
       } catch (error) {
         console.error("❌ Error loading data", error);
       } finally {
-        setLoading(false); // �� Ensure it ends
+        setLoading(false); // 👈 Ensure it ends
       }
     };
 
@@ -879,13 +879,13 @@ export default function EmployeePerformancePage() {
                             })()}
                           </td>
 
-                          <td className="px-4 py-2 text-gray-500">
+                          <td className="px-4 py-2 text-gray-700 dark:text-gray-400">
                             {task.comments?.length > 0 ? (
                               <div className="relative group cursor-pointer">
                                 <span className="underline text-blue-500">
                                   {task.comments.length} comment(s)
                                 </span>
-                                <div className="absolute z-20 hidden group-hover:block bg-white border rounded shadow p-2 text-xs w-64 mt-1">
+                                <div className="absolute z-20 hidden group-hover:block bg-white/95 dark:bg-gray-800/95 border-2 border-cyan-300/50 dark:border-gray-600 rounded shadow-lg p-2 text-xs w-64 mt-1">
                                   {task.comments.map((c, i) => (
                                     <div key={i} className="mb-1">
                                       <p className="text-gray-700">
