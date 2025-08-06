@@ -134,7 +134,7 @@ const CustomTooltip = ({ performanceData, children }) => {
           </div>
           <hr className="my-2" />
           <p className="font-bold text-gray-900 dark:text-white">
-            �� Final Score: {performanceData?.totalPerformanceScore ?? "0"}% /
+            🏁 Final Score: {performanceData?.totalPerformanceScore ?? "0"}% /
             100%
           </p>
         </div>
@@ -253,7 +253,7 @@ export default function EmployeePerformancePage() {
         const tasksResult = await safeGetCollection<any>("tasks", getMockTasks());
         setTasks(tasksResult.data || getMockTasks());
       } catch (error: any) {
-        console.error("��� Error loading data:", error);
+        console.error("❌ Error loading data:", error);
         // Use mock data as final fallback
         setEmployees(getMockEmployees());
         setGroupedEmployees(getMockTeams());
@@ -492,7 +492,7 @@ export default function EmployeePerformancePage() {
 
     return (
       <div className="relative group">
-        <div className="bg-gray-50 dark:bg-gray-700 rounded-xl shadow-md p-4 border border-gray-200 dark:border-purple-400 cursor-default hover:shadow-lg transition-all duration-300">
+        <div className="bg-gradient-to-r from-blue-50 to-orange-50 dark:bg-gray-700 rounded-xl shadow-md p-4 border border-blue-200 dark:border-purple-400 cursor-default hover:shadow-lg transition-all duration-300">
           <p className="text-sm text-gray-700 dark:text-gray-300">{label}</p>
           <p className="text-xl font-bold text-gray-900 dark:text-white">{value}</p>
         </div>
