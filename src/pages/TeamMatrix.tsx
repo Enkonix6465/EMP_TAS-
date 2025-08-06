@@ -570,7 +570,7 @@ export default function EmployeePerformancePage() {
             </div>
 
             {/* Date Wise Chart */}
-            <div className="bg-gradient-to-r from-gray-50 to-gray-100 dark:bg-gray-900/60 p-4 rounded-xl border-2 border-gray-200/50 dark:border-gray-700 shadow-lg">
+            <div className="bg-gray-50 dark:bg-gray-700 p-4 rounded-xl border border-gray-200 dark:border-gray-600 shadow-md">
               <h3 className="font-semibold text-lg mb-4 text-gray-900 dark:text-white flex items-center gap-2">
                 📈 Date-wise Performance
               </h3>
