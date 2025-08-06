@@ -421,7 +421,7 @@ Description: ${description}
                               e.target.value
                             )
                           }
-                          className="border border-gray-300 dark:border-gray-600 p-2 rounded-lg col-span-full bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-400"
+                          className="border border-gray-300 dark:border-purple-400 p-2 rounded-lg col-span-full bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-400"
                         />
                         <label className="flex items-center gap-2 mt-2">
                           <input
