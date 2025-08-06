@@ -23,6 +23,7 @@ import {
   Bar,
 } from "recharts";
 import { useAuthStore } from "../store/authStore";
+import { ConnectionStatus } from "../components/ConnectionStatus";
 const CustomTooltip = ({ performanceData, children }) => {
   const [show, setShow] = useState(false);
 
