@@ -169,37 +169,17 @@ const Calendar = () => {
                       : "text-gray-700 dark:text-purple-200 hover:bg-cyan-100 dark:hover:bg-purple-700/40"
                   }`}
                 >
-                  Board
+                  Month
                 </button>
                 <button
-                  onClick={() => setViewMode("table")}
+                  onClick={() => setViewMode("week")}
                   className={`px-4 py-2 text-sm rounded-lg font-medium transition-all ${
-                    viewMode === "table"
+                    viewMode === "week"
                       ? "bg-gradient-to-r from-cyan-500 to-orange-500 dark:from-purple-500 dark:to-purple-600 text-white shadow-lg"
                       : "text-gray-700 dark:text-purple-200 hover:bg-cyan-100 dark:hover:bg-purple-700/40"
                   }`}
                 >
-                  Table
-                </button>
-                <button
-                  onClick={() => setViewMode("calendar")}
-                  className={`px-4 py-2 text-sm rounded-lg font-medium transition-all ${
-                    viewMode === "calendar"
-                      ? "bg-gradient-to-r from-cyan-500 to-orange-500 dark:from-purple-500 dark:to-purple-600 text-white shadow-lg"
-                      : "text-gray-700 dark:text-purple-200 hover:bg-cyan-100 dark:hover:bg-purple-700/40"
-                  }`}
-                >
-                  Calendar
-                </button>
-                <button
-                  onClick={() => setViewMode("timeline")}
-                  className={`px-4 py-2 text-sm rounded-lg font-medium transition-all ${
-                    viewMode === "timeline"
-                      ? "bg-gradient-to-r from-cyan-500 to-orange-500 dark:from-purple-500 dark:to-purple-600 text-white shadow-lg"
-                      : "text-gray-700 dark:text-purple-200 hover:bg-cyan-100 dark:hover:bg-purple-700/40"
-                  }`}
-                >
-                  Timeline
+                  Week
                 </button>
               </div>
             </div>
