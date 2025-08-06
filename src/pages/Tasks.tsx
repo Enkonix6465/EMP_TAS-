@@ -535,10 +535,10 @@ Description: ${description}
                                   new Date(task.due_date) < new Date();
                                 const isEditing = editingTaskId === task.id;
                                 const rowBg =
-                                  idx % 2 === 0 ? "bg-white" : "bg-gray-50";
+                                  idx % 2 === 0 ? "bg-gray-800/80" : "bg-gray-900/60";
 
                                 return (
-                                  <tr key={task.id} className={rowBg}>
+                                  <tr key={task.id} className={`${rowBg} text-white hover:bg-gray-700/70 transition-colors border-b border-gray-700 dark:border-purple-600/30`}>
                                     <td className="p-2 border text-blue-600 font-medium text-xs">
                                       {task.linked_ticket || "-"}
                                     </td>
