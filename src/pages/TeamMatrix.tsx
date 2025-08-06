@@ -642,7 +642,7 @@ export default function EmployeePerformancePage() {
                     {tasks
                       .filter((t) => t.assigned_to === selectedEmployee.id)
                       .map((task) => (
-                        <tr key={task.id} className="hover:bg-gray-100/50 dark:hover:bg-gray-800/60">
+                        <tr key={task.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
                           <td className="px-4 py-2 font-medium text-gray-900 dark:text-white">
                             {task.task_id}
                           </td>
