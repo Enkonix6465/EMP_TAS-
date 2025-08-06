@@ -562,7 +562,7 @@ Description: ${description}
                                         <span className="text-white font-medium">{task.title}</span>
                                       )}
                                     </td>
-                                    <td className="p-2 border">
+                                    <td className="p-3 border border-gray-700 dark:border-purple-600/30 text-white font-medium">
                                       {getEmployeeName(task.assigned_to)}
                                     </td>
                                     <td
