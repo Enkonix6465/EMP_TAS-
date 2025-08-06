@@ -423,23 +423,23 @@ export default function EmployeePerformancePage() {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-4 gap-6 p-6 min-h-screen bg-gradient-to-br from-cyan-50 via-orange-50 to-cyan-100 dark:bg-gradient-to-br dark:from-purple-900/20 dark:via-purple-800/30 dark:to-purple-900/20">
+    <div className="grid grid-cols-1 md:grid-cols-4 gap-6 p-6 min-h-screen bg-gradient-to-br from-gray-50 via-gray-100 to-gray-200 dark:bg-gradient-to-br dark:from-black dark:via-gray-900 dark:to-black">
         {/* Enhanced Employee List */}
-        <div className="col-span-1 bg-white/90 dark:bg-black/95 backdrop-blur-sm rounded-xl border-2 border-cyan-200/50 dark:border-purple-500/50 shadow-2xl p-6 overflow-y-auto h-[85vh]">
+        <div className="col-span-1 bg-white/90 dark:bg-black/95 backdrop-blur-sm rounded-xl border-2 border-gray-200/50 dark:border-gray-600/50 shadow-2xl p-6 overflow-y-auto h-[85vh]">
           <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
             👥 Team Members
           </h2>
           <div className="space-y-4">
             {groupedEmployees.map((team) => (
               <div key={team.teamId} className="mb-6">
-                <div className="mb-3 p-4 bg-gradient-to-r from-cyan-100 to-orange-100 dark:bg-gray-900/80 rounded-xl border-2 border-cyan-300/50 dark:border-purple-600/50 shadow-lg">
+                <div className="mb-3 p-4 bg-gradient-to-r from-gray-100 to-gray-200 dark:bg-gray-900/80 rounded-xl border-2 border-gray-300/50 dark:border-gray-600/50 shadow-lg">
                   <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
                     🏢 Team: {team.teamName}
                   </h3>
                   <p className="text-xs text-gray-700 dark:text-gray-300 mb-1">
                     👤 Lead: {team.teamLead}
                   </p>
-                  <p className="text-xs text-cyan-600 dark:text-purple-300">
+                  <p className="text-xs text-gray-600 dark:text-gray-300">
                     📋 {teamTasks[team.teamId] || 0} tasks
                   </p>
                 </div>
@@ -451,14 +451,14 @@ export default function EmployeePerformancePage() {
                       onClick={() => setSelectedEmployee(emp)}
                       className={`p-3 rounded-xl cursor-pointer border-2 transition-all duration-200 ${
                         selectedEmployee?.id === emp.id
-                          ? "bg-gradient-to-r from-cyan-200 to-orange-200 dark:bg-gray-800 border-cyan-500 dark:border-purple-400 shadow-lg transform scale-105 ring-2 ring-cyan-400/50 dark:ring-purple-400/50"
-                          : "bg-white/80 dark:bg-gray-900/60 border-cyan-300/50 dark:border-gray-600 hover:bg-cyan-100 dark:hover:bg-gray-800/80 hover:border-cyan-400 dark:hover:border-purple-500"
+                          ? "bg-gradient-to-r from-gray-200 to-gray-300 dark:bg-gray-800 border-gray-500 dark:border-gray-400 shadow-lg transform scale-105 ring-2 ring-gray-400/50 dark:ring-gray-400/50"
+                          : "bg-white/80 dark:bg-gray-900/60 border-gray-300/50 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800/80 hover:border-gray-400 dark:hover:border-gray-500"
                       }`}
                     >
                         <div className="flex items-center gap-3">
                           <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold ${
                             selectedEmployee?.id === emp.id
-                              ? "bg-gradient-to-r from-cyan-500 to-orange-500 dark:from-purple-500 dark:to-purple-600"
+                              ? "bg-gradient-to-r from-gray-600 to-gray-700 dark:from-gray-700 dark:to-gray-800"
                               : "bg-gray-400 dark:bg-gray-600"
                           }`}>
                             {emp.name.charAt(0).toUpperCase()}
@@ -470,7 +470,7 @@ export default function EmployeePerformancePage() {
                             <p className="text-xs text-gray-500 dark:text-gray-400">{emp.department}</p>
                           </div>
                           {selectedEmployee?.id === emp.id && (
-                            <div className="w-2 h-2 bg-cyan-500 dark:bg-purple-400 rounded-full animate-pulse"></div>
+                            <div className="w-2 h-2 bg-gray-500 dark:bg-gray-400 rounded-full animate-pulse"></div>
                           )}
                         </div>
                       </li>
@@ -482,11 +482,11 @@ export default function EmployeePerformancePage() {
       </div>
 
           {/* Enhanced Main Dashboard */}
-          <div className="col-span-1 md:col-span-3 bg-white/90 dark:bg-black/95 backdrop-blur-sm rounded-xl border-2 border-cyan-200/50 dark:border-gray-700 shadow-2xl p-6 space-y-6">
+          <div className="col-span-1 md:col-span-3 bg-white/90 dark:bg-black/95 backdrop-blur-sm rounded-xl border-2 border-gray-200/50 dark:border-gray-700 shadow-2xl p-6 space-y-6">
         {selectedEmployee ? (
           <>
-            <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-cyan-100 to-orange-100 dark:bg-gray-900/90 rounded-xl border-2 border-cyan-300/50 dark:border-gray-700 shadow-lg">
-              <div className="w-16 h-16 bg-gradient-to-r from-cyan-500 to-orange-500 dark:from-purple-500 dark:to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+            <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-gray-100 to-gray-200 dark:bg-gray-900/90 rounded-xl border-2 border-gray-300/50 dark:border-gray-700 shadow-lg">
+              <div className="w-16 h-16 bg-gradient-to-r from-gray-600 to-gray-700 dark:from-gray-700 dark:to-gray-800 rounded-full flex items-center justify-center text-white font-bold text-xl">
                 {selectedEmployee.name.charAt(0).toUpperCase()}
               </div>
               <div>
