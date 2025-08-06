@@ -406,7 +406,7 @@ Description: ${description}
                                 e.target.value
                               )
                             }
-                            className="border border-gray-300 dark:border-gray-600 p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-400"
+                            className="border border-gray-300 dark:border-purple-400 p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-400"
                             placeholder="Enter due date and time"
                           />
                         </div>
