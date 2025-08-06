@@ -26,10 +26,53 @@ const firebaseConfig = {
   appId: "1:45780204594:web:24c9b2ffaf6b0ad05f102b",
   measurementId: "G-KR98Y1EEK3",
 };
-const app = initializeApp(firebaseConfig);
-export const analytics = getAnalytics(app);
-export const auth = getAuth(app);
-export const db = getFirestore(app);
+// Initialize Firebase with error handling
+let app;
+let analytics;
+let auth;
+let db;
+
+try {
+  app = initializeApp(firebaseConfig);
+  analytics = getAnalytics(app);
+  auth = getAuth(app);
+  db = getFirestore(app);
+
+  console.log("✅ Firebase initialized successfully");
+} catch (error) {
+  console.error("❌ Firebase initialization failed:", error);
+
+  // Create mock implementations for development
+  const mockDb = {
+    collection: () => ({ docs: [] }),
+    doc: () => ({}),
+  };
+
+  db = mockDb as any;
+  auth = {} as any;
+  analytics = {} as any;
+}
+
+export { analytics, auth, db };
+
+// Helper function to check Firebase connection
+export const checkFirebaseConnection = async (): Promise<boolean> => {
+  try {
+    if (!db) return false;
+
+    // Try a simple read operation with timeout
+    const testPromise = getDocs(collection(db, "connection-test"));
+    const timeoutPromise = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('Connection timeout')), 5000)
+    );
+
+    await Promise.race([testPromise, timeoutPromise]);
+    return true;
+  } catch (error) {
+    console.warn("🔗 Firebase connection check failed:", error);
+    return false;
+  }
+};
 
 export const ROLES = {
   SUPER_ADMIN: "super_admin",
