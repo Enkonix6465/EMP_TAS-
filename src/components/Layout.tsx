@@ -112,7 +112,7 @@ function Layout() {
       } md:translate-x-0 fixed md:static inset-y-0 left-0 z-50 w-[200px] lg:w-[220px] bg-gradient-to-b from-blue-100/95 to-orange-100/95 dark:bg-gradient-to-b dark:from-black/95 dark:to-gray-900/90 backdrop-blur-xl border-r border-blue-300 dark:border-gray-600/40 transition-all duration-300 ease-in-out flex flex-col`}>
 
         {/* Compact Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-gray-300 dark:border-purple-500/40 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-black/95 dark:to-gray-900/90">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-blue-300 dark:border-purple-500/40 bg-gradient-to-r from-blue-50 to-orange-50 dark:from-black/95 dark:to-gray-900/90">
           <div className="relative workspace-dropdown">
             <button
               onClick={() => setWorkspaceOpen(!workspaceOpen)}
