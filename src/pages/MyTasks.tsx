@@ -166,24 +166,10 @@ const KanbanPage = () => {
     const getMockEmployees = () => [
       {
         id: user?.uid || "mock-user",
-        name: "You",
+        name: user?.email?.split('@')[0] || "You",
         email: user?.email || "you@example.com",
         avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.uid || 'You'}`,
         role: "Developer"
-      },
-      {
-        id: "mock-user-2",
-        name: "Bob Smith",
-        email: "bob@example.com",
-        avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Bob",
-        role: "Full Stack Developer"
-      },
-      {
-        id: "mock-user-3",
-        name: "Carol Davis",
-        email: "carol@example.com",
-        avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Carol",
-        role: "QA Engineer"
       }
     ];
 
@@ -233,8 +219,14 @@ const KanbanPage = () => {
 
     const setupRealtimeListeners = () => {
       try {
-        const tasksUnsub = onSnapshot(
+        // Query tasks assigned to the current user only
+        const tasksQuery = query(
           collection(db, "tasks"),
+          where("assigned_to", "==", user?.uid || "")
+        );
+
+        const tasksUnsub = onSnapshot(
+          tasksQuery,
           (snapshot) => {
             if (mounted) {
               hasConnected = true;
