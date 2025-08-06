@@ -593,7 +593,7 @@ export default function EmployeePerformancePage() {
                 📋 Detailed Task Information
               </h3>
               <div className="overflow-x-auto max-h-[400px] border border-gray-200 dark:border-gray-600 rounded shadow-inner">
-                <table className="min-w-full divide-y divide-gray-200 text-sm">
+                <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-600 text-sm">
                   <thead className="bg-gradient-to-r from-gray-200 to-gray-300 dark:bg-gray-800 sticky top-0 z-10">
                     <tr>
                       <th className="px-4 py-2 text-left font-semibold text-gray-900 dark:text-white">
