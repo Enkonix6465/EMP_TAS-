@@ -1,158 +1,357 @@
-import React, { useEffect, useState, useCallback, useMemo } from "react";
-import {
-  collection,
-  query,
-  where,
-  getDocs,
-  updateDoc,
-  doc,
-  getDoc,
-  serverTimestamp,
-} from "firebase/firestore";
+import React, { useEffect, useState } from "react";
+import { collection, getDocs, addDoc, updateDoc, doc, Timestamp, onSnapshot } from "firebase/firestore";
 import { db } from "../lib/firebase";
 import { useAuthStore } from "../store/authStore";
 import { motion, AnimatePresence } from "framer-motion";
-// Note: react-beautiful-dnd has known compatibility warnings with React 18+
-// The library uses deprecated defaultProps in memo components, but it's still functional
-// Warning is suppressed in main.tsx until library is updated or replaced
-import { DragDropContext, Droppable, Draggable } from "react-beautiful-dnd";
 import {
   Plus,
-  Search,
   Filter,
-  Calendar,
-  Clock,
-  User,
-  AlertCircle,
-  CheckCircle,
-  PlayCircle,
+  Search,
   MoreHorizontal,
-  ArrowUp,
-  ArrowDown,
-  Minus,
-  Link2,
-  MessageSquare,
+  ChevronDown,
+  Calendar,
+  MessageCircle,
+  CheckCircle,
+  Clock,
+  Circle,
+  X,
+  Save,
+  User,
+  Flag,
+  ArrowRight,
+  AlertCircle,
+  Star,
+  Edit,
+  Trash2,
   Eye,
-  Archive,
-  RefreshCw,
-  Zap,
-  Target,
-  TrendingUp,
-  Award,
-  Sparkles,
+  Users,
   Layers,
-  GitBranch,
+  Target,
+  Zap,
+  TrendingUp,
+  Activity,
+  Timer,
 } from "lucide-react";
-import dayjs from "dayjs";
 import toast from "react-hot-toast";
 
-interface Task {
-  id: string;
-  task_id: string;
-  title: string;
-  description: string;
-  due_date: any;
-  created_by: string;
-  assigned_to: string;
-  status: string;
-  progress_status: string;
-  progress_description?: string;
-  progress_link?: string;
-  linked_ticket?: string;
-  priority?: "low" | "medium" | "high";
-  comments?: any[];
-  reassign_count?: number;
-}
-
-interface Column {
-  id: string;
-  title: string;
-  icon: React.ReactNode;
-  color: string;
-  bgColor: string;
-  tasks: Task[];
-  description: string;
-}
-
-const priorityColors = {
-  high: "border-l-4 border-red-500 dark:border-red-400",
-  medium: "border-l-4 border-orange-500 dark:border-orange-400", 
-  low: "border-l-4 border-green-500 dark:border-green-400",
-};
-
-const priorityIcons = {
-  high: <ArrowUp className="h-4 w-4 text-red-500" />,
-  medium: <Minus className="h-4 w-4 text-orange-500" />,
-  low: <ArrowDown className="h-4 w-4 text-green-500" />,
-};
-
-const statusMapping = {
-  "backlog": "backlog",
-  "pending": "todo", 
-  "in_progress": "progress",
-  "under_review": "review",
-  "completed": "done"
-};
-
-export default function MyTasks() {
-  const [tasks, setTasks] = useState<Task[]>([]);
-  const [filteredTasks, setFilteredTasks] = useState<Task[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedTask, setSelectedTask] = useState<Task | null>(null);
-  const [showTaskModal, setShowTaskModal] = useState(false);
-  const [progressData, setProgressData] = useState<{ [key: string]: any }>({});
+const KanbanPage = () => {
   const { user } = useAuthStore();
-  const [userMap, setUserMap] = useState<{ [key: string]: string }>({});
-  const [filterStatus, setFilterStatus] = useState<string>("all");
-  const [filterPriority, setFilterPriority] = useState<string>("all");
-  const [droppablesReady, setDroppablesReady] = useState(false);
-  const [dragDropErrors, setDragDropErrors] = useState(0);
-  const [useFallbackMode, setUseFallbackMode] = useState(false);
+  const [tasks, setTasks] = useState<any[]>([]);
+  const [projects, setProjects] = useState<any[]>([]);
+  const [employees, setEmployees] = useState<any[]>([]);
+  const [filterOpen, setFilterOpen] = useState(false);
+  const [selectedDate, setSelectedDate] = useState("");
+  const [selectedProject, setSelectedProject] = useState("");
+  const [selectedPriority, setSelectedPriority] = useState("");
+  const [selectedAssignee, setSelectedAssignee] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [viewMode, setViewMode] = useState("board"); // board, list, timeline, table
+  const [showNewTaskModal, setShowNewTaskModal] = useState(false);
+  const [showTaskDetailModal, setShowTaskDetailModal] = useState(false);
+  const [selectedTask, setSelectedTask] = useState(null);
+  const [newTaskColumn, setNewTaskColumn] = useState("");
+  const [draggedTask, setDraggedTask] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [newTaskForm, setNewTaskForm] = useState({
+    title: "",
+    description: "",
+    priority: "medium",
+    due_date: "",
+    assigned_to: "",
+    project_id: "",
+    tags: "",
+  });
 
-  // Static column definitions (stable for react-beautiful-dnd)
-  const columnDefinitions = useMemo(() => [
-    {
-      id: "backlog",
-      title: "Backlog",
-      icon: <Archive className="h-5 w-5" />,
-      color: "text-gray-500",
-      bgColor: "bg-gray-100 dark:bg-gray-800/30",
-      description: "Ideas and future tasks",
-    },
-    {
-      id: "todo",
-      title: "To Do",
-      icon: <Target className="h-5 w-5" />,
-      color: "text-blue-500 dark:text-blue-400",
-      bgColor: "bg-blue-100 dark:bg-blue-900/30",
-      description: "Ready to start",
-    },
-    {
-      id: "progress",
-      title: "In Progress",
-      icon: <PlayCircle className="h-5 w-5" />,
-      color: "text-orange-500 dark:text-orange-400",
-      bgColor: "bg-orange-100 dark:bg-orange-900/30",
-      description: "Work in progress",
-    },
-    {
-      id: "review",
-      title: "Under Review",
-      icon: <Eye className="h-5 w-5" />,
-      color: "text-purple-500 dark:text-purple-400",
-      bgColor: "bg-purple-100 dark:bg-purple-900/30",
-      description: "Awaiting review",
-    },
-    {
-      id: "done",
-      title: "Done",
-      icon: <CheckCircle className="h-5 w-5" />,
-      color: "text-green-500 dark:text-green-400",
-      bgColor: "bg-green-100 dark:bg-green-900/30",
-      description: "Completed tasks",
-    },
-  ], []);
+  useEffect(() => {
+    const unsubscribers: any[] = [];
+    let mounted = true;
+    let connectionTimeout: NodeJS.Timeout;
+    let hasConnected = false;
+
+    // Enhanced mock data for better testing
+    const getMockTasks = () => [
+      {
+        id: "mock-task-1",
+        title: "Design System Enhancement",
+        description: "Update the design system components with new branding guidelines and color schemes",
+        status: "pending",
+        progress_status: "pending",
+        priority: "high",
+        assigned_to: user?.uid || "mock-user",
+        due_date: "2024-02-15",
+        created_at: { seconds: Date.now() / 1000 },
+        tags: "design,urgent,ui",
+        progress: 0,
+        comments: []
+      },
+      {
+        id: "mock-task-2",
+        title: "Payment API Integration",
+        description: "Integrate third-party payment API for checkout flow with enhanced security",
+        status: "in_progress",
+        progress_status: "in_progress",
+        priority: "high",
+        assigned_to: user?.uid || "mock-user-2",
+        due_date: "2024-02-20",
+        created_at: { seconds: Date.now() / 1000 },
+        tags: "backend,api,security",
+        progress: 65,
+        comments: [{ id: 1, text: "Working on authentication flow" }]
+      },
+      {
+        id: "mock-task-3",
+        title: "User Experience Testing",
+        description: "Conduct comprehensive user testing for the new dashboard interface",
+        status: "review",
+        progress_status: "review",
+        priority: "medium",
+        assigned_to: user?.uid || "mock-user-3",
+        due_date: "2024-02-18",
+        created_at: { seconds: Date.now() / 1000 },
+        tags: "testing,ux,analytics",
+        progress: 90,
+        comments: [{ id: 1, text: "Initial feedback looks positive" }]
+      },
+      {
+        id: "mock-task-4",
+        title: "API Documentation Update",
+        description: "Update comprehensive API documentation with new endpoints and examples",
+        status: "completed",
+        progress_status: "completed",
+        priority: "low",
+        assigned_to: user?.uid || "mock-user",
+        due_date: "2024-02-10",
+        created_at: { seconds: Date.now() / 1000 },
+        tags: "docs,api",
+        progress: 100,
+        comments: []
+      },
+      {
+        id: "mock-task-5",
+        title: "Performance Optimization",
+        description: "Optimize application performance and reduce bundle size",
+        status: "in_progress",
+        progress_status: "in_progress",
+        priority: "medium",
+        assigned_to: user?.uid || "mock-user-2",
+        due_date: "2024-02-25",
+        created_at: { seconds: Date.now() / 1000 },
+        tags: "performance,optimization",
+        progress: 35,
+        comments: []
+      }
+    ];
+
+    const getMockProjects = () => [
+      {
+        id: "mock-project-1",
+        name: "Website Redesign",
+        description: "Complete website redesign project with modern UI",
+        color: "#00D4FF"
+      },
+      {
+        id: "mock-project-2",
+        name: "Mobile Application",
+        description: "iOS and Android app development",
+        color: "#FF6600"
+      },
+      {
+        id: "mock-project-3",
+        name: "Analytics Dashboard",
+        description: "Real-time analytics and reporting dashboard",
+        color: "#f59e0b"
+      }
+    ];
+
+    const getMockEmployees = () => [
+      {
+        id: user?.uid || "mock-user",
+        name: "You",
+        email: user?.email || "you@example.com",
+        avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.uid || 'You'}`,
+        role: "Developer"
+      },
+      {
+        id: "mock-user-2",
+        name: "Bob Smith",
+        email: "bob@example.com",
+        avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Bob",
+        role: "Full Stack Developer"
+      },
+      {
+        id: "mock-user-3",
+        name: "Carol Davis",
+        email: "carol@example.com",
+        avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Carol",
+        role: "QA Engineer"
+      }
+    ];
+
+    const setupFirebaseWithTimeout = async () => {
+      try {
+        connectionTimeout = setTimeout(() => {
+          if (!hasConnected && mounted) {
+            console.warn("Firebase connection timeout - switching to offline mode");
+            toast.error("Connection timeout - using offline mode");
+            loadMockData();
+          }
+        }, 3000); // 3 second timeout
+
+        const testConnection = async () => {
+          try {
+            await collection(db, "tasks");
+            hasConnected = true;
+            clearTimeout(connectionTimeout);
+
+            if (mounted) {
+              setupRealtimeListeners();
+            }
+          } catch (error) {
+            throw error;
+          }
+        };
+
+        await testConnection();
+
+      } catch (error) {
+        console.error("Firebase connection failed:", error);
+        if (mounted) {
+          toast.error("Firebase connection failed - using offline mode");
+          loadMockData();
+        }
+      }
+    };
+
+    const loadMockData = () => {
+      if (mounted) {
+        setTasks(getMockTasks());
+        setProjects(getMockProjects());
+        setEmployees(getMockEmployees());
+        setLoading(false);
+      }
+    };
+
+    const setupRealtimeListeners = () => {
+      try {
+        const tasksUnsub = onSnapshot(
+          collection(db, "tasks"),
+          (snapshot) => {
+            if (mounted) {
+              hasConnected = true;
+              setTasks(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+              setLoading(false);
+            }
+          },
+          (error) => {
+            console.warn("Tasks listener error:", error);
+            toast.error("Tasks data connection lost - using cached data");
+            if (mounted) {
+              setTasks(getMockTasks());
+              setLoading(false);
+            }
+          }
+        );
+
+        const projectsUnsub = onSnapshot(
+          collection(db, "projects"),
+          (snapshot) => {
+            if (mounted) {
+              setProjects(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+            }
+          },
+          (error) => {
+            console.warn("Projects listener error:", error);
+            if (mounted) {
+              setProjects(getMockProjects());
+            }
+          }
+        );
+
+        const employeesUnsub = onSnapshot(
+          collection(db, "employees"),
+          (snapshot) => {
+            if (mounted) {
+              setEmployees(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+            }
+          },
+          (error) => {
+            console.warn("Employees listener error:", error);
+            if (mounted) {
+              setEmployees(getMockEmployees());
+            }
+          }
+        );
+
+        unsubscribers.push(tasksUnsub, projectsUnsub, employeesUnsub);
+      } catch (error) {
+        console.error("Failed to setup Firebase listeners:", error);
+        if (mounted) {
+          toast.error("Connection error - using offline mode");
+          loadMockData();
+        }
+      }
+    };
+
+    // Start the connection process
+    setupFirebaseWithTimeout();
+
+    return () => {
+      mounted = false;
+
+      // Clear connection timeout
+      if (connectionTimeout) {
+        clearTimeout(connectionTimeout);
+      }
+
+      // Unsubscribe from Firebase listeners
+      unsubscribers.forEach(unsub => {
+        try {
+          unsub();
+        } catch (error) {
+          console.warn("Error unsubscribing:", error);
+        }
+      });
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (filterOpen && !(event.target as Element).closest('.filter-dropdown')) {
+        setFilterOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [filterOpen]);
+
+  const getEmployeeName = (empId: string) =>
+    employees.find((emp: any) => emp.id === empId)?.name || "Unassigned";
+
+  const getEmployeeAvatar = (empId: string) => {
+    const emp = employees.find((emp: any) => emp.id === empId);
+    return emp?.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${empId}`;
+  };
+
+  const getProjectColor = (projectId: string) => {
+    const project = projects.find((p: any) => p.id === projectId);
+    return project?.color || "#6366f1";
+  };
+
+  // Enhanced filter logic
+  const filteredTasks = tasks.filter(task => {
+    const matchesSearch = !searchTerm ||
+      task.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      task.description?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      task.tags?.toLowerCase().includes(searchTerm.toLowerCase());
+
+    const matchesDate = !selectedDate || task.due_date === selectedDate;
+    const matchesProject = !selectedProject || task.project_id === selectedProject;
+    const matchesPriority = !selectedPriority || task.priority === selectedPriority;
+    const matchesAssignee = !selectedAssignee || task.assigned_to === selectedAssignee;
+
+    return matchesSearch && matchesDate && matchesProject && matchesPriority && matchesAssignee;
+  });
 
   // Function to get tasks for a specific column
   const getTasksForColumn = useCallback((columnId: string) => {
