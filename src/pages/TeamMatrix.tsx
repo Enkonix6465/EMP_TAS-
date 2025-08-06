@@ -582,8 +582,8 @@ export default function EmployeePerformancePage() {
 
             {/* Task Detail Table */}
             <div>
-              <h3 className="font-semibold text-lg mb-2">
-                Detailed Task Information
+              <h3 className="font-semibold text-lg mb-4 text-white flex items-center gap-2">
+                📋 Detailed Task Information
               </h3>
               <div className="overflow-x-auto max-h-[400px] border rounded shadow-inner">
                 <table className="min-w-full divide-y divide-gray-200 text-sm">
