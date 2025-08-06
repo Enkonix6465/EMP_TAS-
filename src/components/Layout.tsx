@@ -414,7 +414,7 @@ function Layout() {
             <div className="flex items-center gap-2">
               <button
                 onClick={toggleSidebar}
-                className="md:hidden p-1 rounded hover:bg-gray-100 dark:hover:bg-gray-700"
+                className="md:hidden p-1 rounded hover:bg-blue-100 dark:hover:bg-gray-700"
               >
                 <Menu className="h-4 w-4" />
               </button>
