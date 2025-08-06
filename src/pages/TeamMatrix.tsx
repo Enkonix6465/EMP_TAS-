@@ -482,7 +482,7 @@ export default function EmployeePerformancePage() {
       </div>
 
           {/* Enhanced Main Dashboard */}
-          <div className="col-span-1 md:col-span-3 bg-black/95 dark:bg-black/98 rounded-xl border-2 border-gray-800 dark:border-gray-700 shadow-2xl p-6 space-y-6 backdrop-blur-sm">
+          <div className="col-span-1 md:col-span-3 bg-white/90 dark:bg-black/95 backdrop-blur-sm rounded-xl border-2 border-cyan-200/50 dark:border-gray-700 shadow-2xl p-6 space-y-6">
         {selectedEmployee ? (
           <>
             <div className="flex items-center gap-4 p-4 bg-gray-900/90 rounded-xl border border-gray-700">
