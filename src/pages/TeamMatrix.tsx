@@ -253,7 +253,7 @@ export default function EmployeePerformancePage() {
     const avgWorkload =
       peerMembers.length > 0 ? peerTasks.length / peerMembers.length : 0;
 
-    let penalty = perf.reassigned * 0.5; // ��� Each reassigned task deducts 0.5%
+    let penalty = perf.reassigned * 0.5; // 🔁 Each reassigned task deducts 0.5%
 
     // 👇 Move reviewScore calculation here
     const empReviews = empTasks
@@ -482,10 +482,10 @@ export default function EmployeePerformancePage() {
       </div>
 
           {/* Enhanced Main Dashboard */}
-          <div className="col-span-1 md:col-span-3 bg-white/90 dark:bg-black/95 backdrop-blur-sm rounded-xl border-2 border-cyan-200/50 dark:border-gray-700 shadow-2xl p-6 space-y-6">
+          <div className="col-span-1 md:col-span-3 bg-white/90 dark:bg-black/95 backdrop-blur-sm rounded-xl border-2 border-cyan-200/50 dark:border-purple-500/50 shadow-2xl p-6 space-y-6">
         {selectedEmployee ? (
           <>
-            <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-cyan-100 to-orange-100 dark:bg-gray-900/90 rounded-xl border-2 border-cyan-300/50 dark:border-gray-700 shadow-lg">
+            <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-cyan-100 to-orange-100 dark:bg-gradient-to-r dark:from-purple-900/80 dark:to-purple-800/80 rounded-xl border-2 border-cyan-300/50 dark:border-purple-500/50 shadow-lg backdrop-blur-sm">
               <div className="w-16 h-16 bg-gradient-to-r from-cyan-500 to-orange-500 dark:from-purple-500 dark:to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
                 {selectedEmployee.name.charAt(0).toUpperCase()}
               </div>
@@ -494,7 +494,7 @@ export default function EmployeePerformancePage() {
                   {selectedEmployee.name}
                 </h2>
                 <p className="text-sm text-gray-700 dark:text-gray-300">
-                  🏢 {selectedEmployee.department}
+                  �� {selectedEmployee.department}
                 </p>
               </div>
             </div>
