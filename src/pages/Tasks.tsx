@@ -593,7 +593,7 @@ Description: ${description}
                                         task.due_date
                                       )}
                                     </td>
-                                    <td className="p-2 border">
+                                    <td className="p-3 border border-gray-700 dark:border-purple-600/30">
                                       <select
                                         value={task.status}
                                         onChange={(e) =>
@@ -602,7 +602,7 @@ Description: ${description}
                                             status: e.target.value,
                                           })
                                         }
-                                        className="border rounded px-2 py-1"
+                                        className="border border-gray-600 dark:border-purple-500/30 rounded px-3 py-2 bg-gray-700 dark:bg-gray-800 text-white font-medium"
                                       >
                                         <option value="pending">Pending</option>
                                         <option value="in_progress">
