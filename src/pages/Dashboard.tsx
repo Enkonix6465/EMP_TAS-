@@ -31,7 +31,7 @@ import {
   Award,
   BarChart3,
 } from "lucide-react";
-import { collection, getDocs, addDoc, updateDoc, doc, Timestamp, onSnapshot } from "firebase/firestore";
+import { collection, getDocs, addDoc, updateDoc, doc, Timestamp, onSnapshot, query, where } from "firebase/firestore";
 import { db } from "../lib/firebase";
 import { useAuthStore } from "../store/authStore";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isSameDay, isToday, addMonths, subMonths, startOfWeek, endOfWeek, addDays, startOfDay } from "date-fns";
@@ -62,7 +62,7 @@ export default function Dashboard() {
     let connectionTimeout: NodeJS.Timeout;
     let hasConnected = false;
 
-    // Enhanced mock data for better testing
+    // Enhanced mock data for better testing - Only user's tasks
     const getMockTasks = () => [
       {
         id: "mock-task-1",
@@ -74,28 +74,34 @@ export default function Dashboard() {
         priority: "high",
         project_id: "proj-1",
         assigned_to: user?.uid || "mock-user",
+        created_by: "admin",
+        due_date: new Date(Date.now() + 86400000),
       },
       {
-        id: "mock-task-2", 
-        title: "Task status review",
-        description: "Review and update task statuses across all projects",
+        id: "mock-task-2",
+        title: "API Integration Testing",
+        description: "Test and validate all API endpoints for the new payment system",
         date: new Date(Date.now() + 86400000),
         type: "task",
         status: "in_progress",
-        priority: "medium",
+        priority: "high",
         project_id: "proj-1",
         assigned_to: user?.uid || "mock-user",
+        created_by: "admin",
+        due_date: new Date(Date.now() + 172800000),
       },
       {
         id: "mock-task-3",
-        title: "Developer services",
-        description: "Setup development environment and deploy services",
+        title: "Code Review & Documentation",
+        description: "Review code changes and update project documentation",
         date: new Date(Date.now() + 172800000),
         type: "task",
         status: "completed",
-        priority: "low",
+        priority: "medium",
         project_id: "proj-2",
         assigned_to: user?.uid || "mock-user",
+        created_by: "admin",
+        due_date: new Date(Date.now() - 86400000),
       }
     ];
 
@@ -153,8 +159,14 @@ export default function Dashboard() {
 
     const setupRealtimeListeners = () => {
       try {
-        const tasksUnsub = onSnapshot(
+        // Query tasks assigned to the current user only
+        const tasksQuery = query(
           collection(db, "tasks"),
+          where("assigned_to", "==", user?.uid || "")
+        );
+
+        const tasksUnsub = onSnapshot(
+          tasksQuery,
           (snapshot) => {
             if (mounted) {
               hasConnected = true;
