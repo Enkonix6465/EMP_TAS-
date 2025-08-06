@@ -365,9 +365,9 @@ Description: ${description}
                 });
 
               return (
-                <div key={project.id} className="border-t pt-4 mt-6">
+                <div key={project.id} className="border-t border-cyan-200/50 dark:border-purple-500/50 pt-4 mt-6">
                   <h3
-                    className="text-lg font-semibold text-blue-700 cursor-pointer hover:underline mb-1"
+                    className="text-lg font-semibold text-blue-700 dark:text-purple-400 cursor-pointer hover:underline mb-1"
                     onClick={() =>
                       setExpandedProject((p) =>
                         p === project.id ? null : project.id
@@ -376,7 +376,7 @@ Description: ${description}
                   >
                     📁 {project.name}
                   </h3>
-                  <p className="text-sm text-gray-600 mb-3">
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
                     {project.description}
                   </p>
 
@@ -390,7 +390,7 @@ Description: ${description}
                           onChange={(e) =>
                             updateTaskForm(project.id, "title", e.target.value)
                           }
-                          className="border p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                          className="border p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border-gray-300 dark:border-gray-600"
                         />
                         <div className="flex flex-col">
                           <label className="text-sm text-gray-600 mb-1">
