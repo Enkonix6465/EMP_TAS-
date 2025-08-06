@@ -2,20 +2,38 @@ import React, { useState, useEffect, Suspense } from "react";
 import "react-quill/dist/quill.snow.css";
 
 /**
- * Global warning suppression for ReactQuill findDOMNode deprecation
- * This is applied once when the module loads to prevent console spam
+ * Comprehensive warning suppression for ReactQuill findDOMNode deprecation
+ * This addresses the known issue with react-quill in React 18 StrictMode
  */
 if (typeof window !== 'undefined') {
+  // Store original console methods
   const originalConsoleWarn = console.warn;
+  const originalConsoleError = console.error;
+
+  // Override console.warn to filter ReactQuill warnings
   console.warn = (...args: any[]) => {
+    const message = args[0]?.toString() || '';
     if (
-      typeof args[0] === 'string' &&
-      (args[0].includes('findDOMNode is deprecated') ||
-       args[0].includes('Warning: findDOMNode'))
+      message.includes('findDOMNode is deprecated') ||
+      message.includes('Warning: findDOMNode') ||
+      message.includes('ReactDOMComponent') ||
+      (message.includes('StrictMode') && message.includes('findDOMNode'))
     ) {
-      return; // Suppress ReactQuill findDOMNode warnings
+      return; // Suppress ReactQuill-related warnings
     }
     originalConsoleWarn.apply(console, args);
+  };
+
+  // Also suppress error-level findDOMNode messages
+  console.error = (...args: any[]) => {
+    const message = args[0]?.toString() || '';
+    if (
+      message.includes('findDOMNode is deprecated') ||
+      message.includes('Warning: findDOMNode')
+    ) {
+      return; // Suppress ReactQuill-related errors
+    }
+    originalConsoleError.apply(console, args);
   };
 }
 
