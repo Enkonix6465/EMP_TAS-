@@ -24,6 +24,7 @@ import {
   Bar,
 } from "recharts";
 import { useAuthStore } from "../store/authStore";
+import toast from "react-hot-toast";
 
 // Mock data functions for fallback when Firebase is unavailable
 const getMockEmployees = () => [
