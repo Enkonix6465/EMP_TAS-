@@ -180,6 +180,12 @@ export default function EmployeePerformancePage() {
 
         if (!teamsResult.success || teamsResult.isOffline) {
           console.warn("⚠️ Using offline/mock data for teams");
+          if (teamsResult.isOffline) {
+            toast.error("🔒 Working in offline mode - displaying sample data", {
+              duration: 5000,
+              position: 'top-right'
+            });
+          }
           setEmployees(getMockEmployees());
           setGroupedEmployees(getMockTeams());
           setLoading(false);
