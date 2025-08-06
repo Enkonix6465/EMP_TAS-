@@ -545,9 +545,9 @@ export default function EmployeePerformancePage() {
             </div>
 
             {/* Month Wise Tasks Chart */}
-            <div>
-              <h3 className="font-semibold text-lg mb-2">
-                Month-wise Task Summary
+            <div className="bg-gray-900/60 p-4 rounded-xl border border-gray-700">
+              <h3 className="font-semibold text-lg mb-4 text-white flex items-center gap-2">
+                📊 Month-wise Task Summary
               </h3>
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={monthChartData}>
