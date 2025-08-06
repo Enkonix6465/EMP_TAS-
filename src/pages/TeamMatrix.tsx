@@ -23,6 +23,71 @@ import {
   Bar,
 } from "recharts";
 import { useAuthStore } from "../store/authStore";
+
+// Mock data functions for fallback when Firebase is unavailable
+const getMockEmployees = () => [
+  {
+    id: "emp-1",
+    name: "John Doe",
+    email: "john.doe@company.com",
+    department: "Engineering",
+    role: "Senior Developer"
+  },
+  {
+    id: "emp-2",
+    name: "Jane Smith",
+    email: "jane.smith@company.com",
+    department: "Design",
+    role: "UI/UX Designer"
+  },
+  {
+    id: "emp-3",
+    name: "Mike Johnson",
+    email: "mike.johnson@company.com",
+    department: "Engineering",
+    role: "Frontend Developer"
+  }
+];
+
+const getMockTeams = () => [
+  {
+    teamId: "team-1",
+    teamName: "Development Team Alpha",
+    teamLead: "John Doe",
+    members: getMockEmployees()
+  }
+];
+
+const getMockTasks = () => [
+  {
+    id: "task-1",
+    title: "Homepage Design Mockup",
+    description: "Create wireframes and high-fidelity mockups for the new homepage",
+    assigned_to: "emp-1",
+    due_date: "2024-02-15",
+    created_at: { toDate: () => new Date('2024-01-15') },
+    progress_status: "completed",
+    status: "completed",
+    reviewpoints: 85,
+    comments: [{ text: "Great work on the design!", timestamp: Date.now() }],
+    progress_updated_at: { toDate: () => new Date('2024-02-10') },
+    reassign_history: []
+  },
+  {
+    id: "task-2",
+    title: "API Integration Setup",
+    description: "Set up backend API endpoints for user authentication",
+    assigned_to: "emp-2",
+    due_date: "2024-02-20",
+    created_at: { toDate: () => new Date('2024-01-20') },
+    progress_status: "in_progress",
+    status: "in_progress",
+    reviewpoints: 70,
+    comments: [],
+    progress_updated_at: { toDate: () => new Date('2024-02-05') },
+    reassign_history: []
+  }
+];
 const CustomTooltip = ({ performanceData, children }) => {
   const [show, setShow] = useState(false);
 
