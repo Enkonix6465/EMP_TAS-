@@ -534,8 +534,8 @@ export default function EmployeePerformancePage() {
                       onClick={() => setSelectedEmployee(emp)}
                       className={`p-3 rounded-xl cursor-pointer border transition-all duration-200 ${
                         selectedEmployee?.id === emp.id
-                          ? "bg-blue-50 dark:bg-purple-900/20 border-blue-200 dark:border-purple-400 shadow-md"
-                          : "bg-white dark:bg-gray-700 border-gray-200 dark:border-purple-300 hover:bg-gray-50 dark:hover:bg-gray-600"
+                          ? "bg-gradient-to-r from-blue-100 to-orange-100 dark:bg-purple-900/20 border-blue-300 dark:border-purple-400 shadow-md"
+                          : "bg-white dark:bg-gray-700 border-blue-200 dark:border-purple-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-orange-50 dark:hover:bg-gray-600"
                       }`}
                     >
                         <div className="flex items-center gap-3">
