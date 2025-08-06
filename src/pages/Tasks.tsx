@@ -343,7 +343,7 @@ Description: ${description}
         return (
           <div
             key={team.id}
-            className="border border-gray-200 dark:border-gray-600 rounded-xl p-6 bg-white dark:bg-gray-800 shadow-md"
+            className="border border-gray-200 dark:border-purple-500 rounded-xl p-6 bg-white dark:bg-gray-800 shadow-md"
           >
             <h2 className="text-2xl font-semibold text-gray-800 dark:text-white mb-1">
               Team: {team.teamName}
