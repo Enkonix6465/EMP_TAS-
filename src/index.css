@@ -59,6 +59,67 @@ body {
   min-height: 100vh;
   background: var(--gradient-light-bg);
   transition: all 0.3s ease;
+  font-size: 14px; /* Reduced from default 16px */
+}
+
+/* Global text size reductions */
+h1 {
+  font-size: 1.75rem; /* Reduced from 2.25rem */
+}
+
+h2 {
+  font-size: 1.4rem; /* Reduced from 1.875rem */
+}
+
+h3 {
+  font-size: 1.1rem; /* Reduced from 1.25rem */
+}
+
+h4 {
+  font-size: 1rem; /* Reduced from 1.125rem */
+}
+
+p {
+  font-size: 0.875rem; /* Reduced from 1rem */
+}
+
+.text-lg {
+  font-size: 1rem !important; /* Reduced from 1.125rem */
+}
+
+.text-xl {
+  font-size: 1.125rem !important; /* Reduced from 1.25rem */
+}
+
+.text-2xl {
+  font-size: 1.375rem !important; /* Reduced from 1.5rem */
+}
+
+.text-3xl {
+  font-size: 1.75rem !important; /* Reduced from 1.875rem */
+}
+
+.text-4xl {
+  font-size: 2rem !important; /* Reduced from 2.25rem */
+}
+
+.text-5xl {
+  font-size: 2.5rem !important; /* Reduced from 3rem */
+}
+
+/* Smaller text for buttons */
+button {
+  font-size: 0.875rem; /* Reduced from 1rem */
+}
+
+/* Smaller input text */
+input, select, textarea {
+  font-size: 0.875rem; /* Reduced from 1rem */
+}
+
+/* Smaller labels */
+label {
+  font-size: 0.8125rem; /* Reduced from 0.875rem */
 }
 
 .dark body {
