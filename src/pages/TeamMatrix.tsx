@@ -409,7 +409,7 @@ export default function EmployeePerformancePage() {
 
     return (
       <div className="relative group">
-        <div className="bg-gray-50 dark:bg-gray-700 rounded-xl shadow-md p-4 border border-gray-200 dark:border-gray-600 cursor-default hover:shadow-lg transition-all duration-300">
+        <div className="bg-gray-50 dark:bg-gray-700 rounded-xl shadow-md p-4 border border-gray-200 dark:border-purple-400 cursor-default hover:shadow-lg transition-all duration-300">
           <p className="text-sm text-gray-700 dark:text-gray-300">{label}</p>
           <p className="text-xl font-bold text-gray-900 dark:text-white">{value}</p>
         </div>
@@ -425,14 +425,14 @@ export default function EmployeePerformancePage() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-4 gap-6 p-6 min-h-screen bg-gray-50 dark:bg-gray-900">
         {/* Enhanced Employee List */}
-        <div className="col-span-1 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-lg p-6 overflow-y-auto h-[85vh]">
+        <div className="col-span-1 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-purple-500 shadow-lg p-6 overflow-y-auto h-[85vh]">
           <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
             👥 Team Members
           </h2>
           <div className="space-y-4">
             {groupedEmployees.map((team) => (
               <div key={team.teamId} className="mb-6">
-                <div className="mb-3 p-4 bg-gray-50 dark:bg-gray-700 rounded-xl border border-gray-200 dark:border-gray-600 shadow-md">
+                <div className="mb-3 p-4 bg-gray-50 dark:bg-gray-700 rounded-xl border border-gray-200 dark:border-purple-400 shadow-md">
                   <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
                     🏢 Team: {team.teamName}
                   </h3>
@@ -451,14 +451,14 @@ export default function EmployeePerformancePage() {
                       onClick={() => setSelectedEmployee(emp)}
                       className={`p-3 rounded-xl cursor-pointer border transition-all duration-200 ${
                         selectedEmployee?.id === emp.id
-                          ? "bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-700 shadow-md"
-                          : "bg-white dark:bg-gray-700 border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-600"
+                          ? "bg-blue-50 dark:bg-purple-900/20 border-blue-200 dark:border-purple-400 shadow-md"
+                          : "bg-white dark:bg-gray-700 border-gray-200 dark:border-purple-300 hover:bg-gray-50 dark:hover:bg-gray-600"
                       }`}
                     >
                         <div className="flex items-center gap-3">
                           <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold ${
                             selectedEmployee?.id === emp.id
-                              ? "bg-blue-500 dark:bg-blue-600"
+                              ? "bg-blue-500 dark:bg-purple-600"
                               : "bg-gray-400 dark:bg-gray-600"
                           }`}>
                             {emp.name.charAt(0).toUpperCase()}
@@ -470,7 +470,7 @@ export default function EmployeePerformancePage() {
                             <p className="text-xs text-gray-500 dark:text-gray-400">{emp.department}</p>
                           </div>
                           {selectedEmployee?.id === emp.id && (
-                            <div className="w-2 h-2 bg-blue-500 dark:bg-blue-400 rounded-full animate-pulse"></div>
+                            <div className="w-2 h-2 bg-blue-500 dark:bg-purple-400 rounded-full animate-pulse"></div>
                           )}
                         </div>
                       </li>
@@ -482,11 +482,11 @@ export default function EmployeePerformancePage() {
       </div>
 
           {/* Enhanced Main Dashboard */}
-          <div className="col-span-1 md:col-span-3 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-lg p-6 space-y-6">
+          <div className="col-span-1 md:col-span-3 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-purple-500 shadow-lg p-6 space-y-6">
         {selectedEmployee ? (
           <>
-            <div className="flex items-center gap-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-xl border border-gray-200 dark:border-gray-600 shadow-md">
-              <div className="w-16 h-16 bg-blue-500 dark:bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+            <div className="flex items-center gap-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-xl border border-gray-200 dark:border-purple-400 shadow-md">
+              <div className="w-16 h-16 bg-blue-500 dark:bg-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
                 {selectedEmployee.name.charAt(0).toUpperCase()}
               </div>
               <div>
