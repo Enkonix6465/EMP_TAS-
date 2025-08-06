@@ -450,7 +450,7 @@ Description: ${description}
                               )
                             }
                           />
-                          <label className="text-sm">Assign to all</label>
+                          <label className="text-sm text-gray-700 dark:text-gray-300">Assign to all</label>
                         </div>
                         {!form.assignToAll && (
                           <select
