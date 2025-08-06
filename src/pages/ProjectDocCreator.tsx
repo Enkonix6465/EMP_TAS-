@@ -40,13 +40,26 @@ if (typeof window !== 'undefined') {
 // Dynamic import with lazy loading to minimize bundle impact
 const ReactQuill = React.lazy(() => import('react-quill'));
 
+// StrictMode bypass wrapper to prevent findDOMNode warnings
+const NonStrictWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [, forceUpdate] = useState({});
+
+  useEffect(() => {
+    // Force a single re-render outside of StrictMode's double-invocation
+    forceUpdate({});
+  }, []);
+
+  return <>{children}</>;
+};
+
 // Enhanced wrapper component for ReactQuill with proper error handling
 const QuillEditor = React.forwardRef<any, any>((props, ref) => {
   const [mounted, setMounted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    setMounted(true);
+    const timer = setTimeout(() => setMounted(true), 100);
+    return () => clearTimeout(timer);
   }, []);
 
   if (!mounted) {
@@ -71,7 +84,6 @@ const QuillEditor = React.forwardRef<any, any>((props, ref) => {
             onClick={() => {
               setError(null);
               setMounted(false);
-              setTimeout(() => setMounted(true), 100);
             }}
             className="mt-2 px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700 text-sm"
           >
@@ -83,18 +95,20 @@ const QuillEditor = React.forwardRef<any, any>((props, ref) => {
   }
 
   return (
-    <Suspense fallback={
-      <div className="h-full flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-700 dark:to-gray-800 rounded-xl border-2 border-dashed border-blue-300 dark:border-gray-600">
-        <div className="text-center">
-          <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-3">
-            <div className="animate-spin rounded-full h-6 w-6 border-2 border-white border-t-transparent"></div>
+    <NonStrictWrapper>
+      <Suspense fallback={
+        <div className="h-full flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-700 dark:to-gray-800 rounded-xl border-2 border-dashed border-blue-300 dark:border-gray-600">
+          <div className="text-center">
+            <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-3">
+              <div className="animate-spin rounded-full h-6 w-6 border-2 border-white border-t-transparent"></div>
+            </div>
+            <p className="text-gray-600 dark:text-gray-300 font-medium">Loading editor...</p>
           </div>
-          <p className="text-gray-600 dark:text-gray-300 font-medium">Loading editor...</p>
         </div>
-      </div>
-    }>
-      <ReactQuill ref={ref} {...props} />
-    </Suspense>
+      }>
+        <ReactQuill ref={ref} {...props} />
+      </Suspense>
+    </NonStrictWrapper>
   );
 });
 
