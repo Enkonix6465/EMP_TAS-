@@ -540,9 +540,9 @@ export default function EmployeePerformancePage() {
               <p className="text-sm font-semibold text-gray-800 dark:text-gray-300">
                 Completion Rate
               </p>
-              <div className="w-full bg-gray-200 h-4 rounded-full">
+              <div className="w-full bg-gray-200 dark:bg-gray-800 h-4 rounded-full shadow-inner">
                 <div
-                  className="bg-blue-500 h-4 rounded-full"
+                  className="bg-gradient-to-r from-cyan-500 to-blue-500 dark:from-purple-500 dark:to-purple-600 h-4 rounded-full shadow-lg transition-all duration-500"
                   style={{ width: `${performanceData.completionRate}%` }}
                 />
               </div>
