@@ -393,7 +393,7 @@ Description: ${description}
                           className="border p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border-gray-300 dark:border-gray-600"
                         />
                         <div className="flex flex-col">
-                          <label className="text-sm text-gray-600 mb-1">
+                          <label className="text-sm text-gray-600 dark:text-gray-400 mb-1">
                             Due Date & Time
                           </label>
                           <input
@@ -406,7 +406,7 @@ Description: ${description}
                                 e.target.value
                               )
                             }
-                            className="border p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                            className="border p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border-gray-300 dark:border-gray-600"
                             placeholder="Enter due date and time"
                           />
                         </div>
@@ -421,7 +421,7 @@ Description: ${description}
                               e.target.value
                             )
                           }
-                          className="border p-2 rounded-lg col-span-full focus:outline-none focus:ring-2 focus:ring-blue-400"
+                          className="border p-2 rounded-lg col-span-full focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border-gray-300 dark:border-gray-600"
                         />
                         <label className="flex items-center gap-2 mt-2">
                           <input
