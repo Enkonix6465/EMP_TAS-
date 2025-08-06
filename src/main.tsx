@@ -25,18 +25,23 @@ if (import.meta.env.DEV) {
       typeof arg === 'string' ? arg : String(arg)
     ).join(' ');
 
-    // Check for react-beautiful-dnd defaultProps warnings
+    // Check for react-beautiful-dnd defaultProps warnings and ReactQuill findDOMNode warnings
     if (
       fullMessage.includes('Support for defaultProps will be removed from memo components') ||
       fullMessage.includes('defaultProps will be removed') ||
       fullMessage.includes('Connect(Droppable)') ||
       fullMessage.includes('Connect(Draggable)') ||
-      (fullMessage.includes('defaultProps') && fullMessage.includes('memo'))
+      (fullMessage.includes('defaultProps') && fullMessage.includes('memo')) ||
+      // ReactQuill findDOMNode warnings
+      fullMessage.includes('findDOMNode is deprecated') ||
+      fullMessage.includes('Warning: findDOMNode') ||
+      (fullMessage.includes('StrictMode') && fullMessage.includes('findDOMNode')) ||
+      fullMessage.includes('ReactDOMComponent')
     ) {
       // Log once that we're suppressing these warnings
       if (!window.__rbdWarningLogged) {
         window.__rbdWarningLogged = true;
-        console.info('🔇 Suppressing react-beautiful-dnd defaultProps warnings (known React 18+ compatibility issue)');
+        console.info('🔇 Suppressing known library warnings (react-beautiful-dnd, ReactQuill - React 18+ compatibility issues)');
       }
       return;
     }
