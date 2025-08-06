@@ -539,11 +539,11 @@ Description: ${description}
 
                                 return (
                                   <tr key={task.id} className={`${rowBg} text-white hover:bg-gray-700/70 transition-colors border-b border-gray-700 dark:border-purple-600/30`}>
-                                    <td className="p-2 border text-blue-600 font-medium text-xs">
+                                    <td className="p-3 border border-gray-700 dark:border-purple-600/30 text-cyan-300 dark:text-purple-300 font-medium">
                                       {task.linked_ticket || "-"}
                                     </td>
 
-                                    <td className="p-2 border">
+                                    <td className="p-3 border border-gray-700 dark:border-purple-600/30 text-white font-semibold">
                                       {task.task_id}
                                     </td>
                                     <td className="p-2 border">
