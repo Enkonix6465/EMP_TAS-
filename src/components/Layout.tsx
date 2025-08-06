@@ -124,7 +124,7 @@ function Layout() {
                 </div>
                 <span className="text-base font-bold bg-gradient-to-r from-blue-600 to-orange-600 dark:from-gray-300 dark:to-gray-200 bg-clip-text text-transparent">TAS Enkonix</span>
               </div>
-              <ChevronDown className="w-4 h-4 text-gray-400 dark:text-gray-300" />
+              <ChevronDown className="w-4 h-4 text-blue-500 dark:text-gray-300" />
             </button>
             {workspaceOpen && (
               <div className="absolute top-full left-0 mt-1 w-44 bg-white dark:bg-black/95 border border-gray-200 dark:border-purple-500/30 rounded-lg backdrop-blur-xl z-[9999] p-2">
