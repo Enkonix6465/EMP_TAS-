@@ -409,7 +409,7 @@ function Layout() {
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Compact Top Header */}
-        <header className="bg-gradient-to-r from-gray-100/95 to-gray-200/95 dark:bg-gradient-to-r dark:from-black/95 dark:to-gray-900/90 backdrop-blur-xl border-b border-gray-300 dark:border-purple-500/40 px-4 py-2 shadow-lg shadow-gray-500/20 dark:shadow-purple-500/20 relative z-dropdown">
+        <header className="bg-gradient-to-r from-blue-100/95 to-orange-100/95 dark:bg-gradient-to-r dark:from-black/95 dark:to-gray-900/90 backdrop-blur-xl border-b border-blue-300 dark:border-purple-500/40 px-4 py-2 shadow-lg shadow-blue-500/20 dark:shadow-purple-500/20 relative z-dropdown">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <button
