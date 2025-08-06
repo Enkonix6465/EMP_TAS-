@@ -444,17 +444,17 @@ export default function EmployeePerformancePage() {
                   </p>
                 </div>
 
-              <ul className="space-y-1">
-                {team.members.map((emp) => (
-                  <li
-                    key={emp.id}
-                    onClick={() => setSelectedEmployee(emp)}
-                    className={`p-2 rounded cursor-pointer border ${
-                      selectedEmployee?.id === emp.id
-                        ? "bg-blue-100 border-blue-500"
-                        : "hover:bg-blue-50"
-                    }`}
-                  >
+                <ul className="space-y-2">
+                  {team.members.map((emp) => (
+                    <li
+                      key={emp.id}
+                      onClick={() => setSelectedEmployee(emp)}
+                      className={`p-3 rounded-xl cursor-pointer border-2 transition-all duration-200 ${
+                        selectedEmployee?.id === emp.id
+                          ? "bg-gray-800 border-cyan-400 dark:border-purple-400 shadow-lg transform scale-105 ring-2 ring-cyan-400/50 dark:ring-purple-400/50"
+                          : "bg-gray-900/60 border-gray-600 hover:bg-gray-800/80 hover:border-cyan-300 dark:hover:border-purple-500"
+                      }`}
+                    >
                         <div className="flex items-center gap-3">
                           <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold ${
                             selectedEmployee?.id === emp.id
