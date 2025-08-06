@@ -414,7 +414,7 @@ export default function EmployeePerformancePage() {
           <p className="text-xl font-bold text-gray-900 dark:text-white">{value}</p>
         </div>
         {tooltip && (
-          <div className="absolute z-10 hidden group-hover:block bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 shadow-xl rounded-lg p-3 text-xs text-gray-800 dark:text-gray-200 w-64 mt-2">
+          <div className="absolute z-10 hidden group-hover:block bg-white dark:bg-gray-800 border border-gray-200 dark:border-purple-400 shadow-xl rounded-lg p-3 text-xs text-gray-800 dark:text-gray-200 w-64 mt-2">
             {tooltip}
           </div>
         )}
