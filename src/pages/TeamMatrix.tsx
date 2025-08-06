@@ -515,7 +515,7 @@ export default function EmployeePerformancePage() {
           <div className="space-y-4">
             {groupedEmployees.map((team) => (
               <div key={team.teamId} className="mb-6">
-                <div className="mb-3 p-4 bg-gray-50 dark:bg-gray-700 rounded-xl border border-gray-200 dark:border-purple-400 shadow-md">
+                <div className="mb-3 p-4 bg-gradient-to-r from-blue-50 to-orange-50 dark:bg-gray-700 rounded-xl border border-blue-200 dark:border-purple-400 shadow-md">
                   <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
                     🏢 Team: {team.teamName}
                   </h3>
