@@ -1019,6 +1019,377 @@ const KanbanPage = () => {
           ))}
         </div>
       </div>
+
+      {/* Enhanced Responsive New Task Modal */}
+      <AnimatePresence>
+        {showNewTaskModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+              onClick={() => setShowNewTaskModal(false)}
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 50 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 50 }}
+              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-gradient-to-br from-white/95 via-cyan-50/90 to-orange-50/90 dark:from-black/95 dark:via-purple-900/90 dark:to-purple-800/90 rounded-3xl shadow-2xl border-2 border-cyan-200/50 dark:border-purple-500/30 backdrop-blur-xl"
+            >
+              {/* Modal Header */}
+              <div className="sticky top-0 bg-gradient-to-r from-cyan-500/10 via-orange-500/10 to-cyan-500/10 dark:from-purple-500/10 dark:via-purple-600/10 dark:to-purple-500/10 p-6 border-b border-cyan-200/30 dark:border-purple-500/30 backdrop-blur-xl z-10">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <motion.div
+                      whileHover={{ scale: 1.1, rotate: 10 }}
+                      className="w-12 h-12 bg-gradient-to-r from-cyan-500 to-orange-500 dark:from-purple-500 dark:to-purple-600 rounded-2xl flex items-center justify-center shadow-xl"
+                    >
+                      <Plus className="w-6 h-6 text-white" />
+                    </motion.div>
+                    <div>
+                      <h2 className="text-2xl font-bold bg-gradient-to-r from-cyan-600 to-orange-600 dark:from-purple-400 dark:to-purple-500 bg-clip-text text-transparent">
+                        Create New Task
+                      </h2>
+                      <p className="text-sm text-gray-600 dark:text-gray-300">
+                        Add a task to your personal board
+                      </p>
+                    </div>
+                  </div>
+                  <motion.button
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.9 }}
+                    onClick={() => setShowNewTaskModal(false)}
+                    className="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700"
+                  >
+                    <X className="w-5 h-5" />
+                  </motion.button>
+                </div>
+              </div>
+
+              {/* Modal Content - Responsive Grid */}
+              <div className="p-6 space-y-6">
+                {/* Column Selection */}
+                {newTaskColumn && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="bg-gradient-to-r from-blue-50/80 to-cyan-50/80 dark:from-blue-900/20 dark:to-purple-900/20 p-4 rounded-2xl border border-blue-200/50 dark:border-blue-500/30"
+                  >
+                    <div className="flex items-center gap-3">
+                      <Target className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                      <div>
+                        <p className="text-sm font-medium text-blue-700 dark:text-blue-300">
+                          Adding to: <span className="font-bold">{columns.find(c => c.id === newTaskColumn)?.title}</span>
+                        </p>
+                        <p className="text-xs text-blue-600/70 dark:text-blue-400/70">
+                          This task will be created in the selected column
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+
+                {/* Form Fields - Responsive Grid */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {/* Task Title */}
+                  <div className="lg:col-span-2">
+                    <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
+                      Task Title *
+                    </label>
+                    <motion.input
+                      whileFocus={{ scale: 1.02 }}
+                      type="text"
+                      value={newTaskForm.title}
+                      onChange={(e) => setNewTaskForm(prev => ({ ...prev, title: e.target.value }))}
+                      className="w-full px-4 py-3 border-2 border-gray-200/50 dark:border-gray-600/50 rounded-xl bg-white/80 dark:bg-gray-800/80 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 dark:focus:ring-purple-500 focus:border-cyan-500 dark:focus:border-purple-500 transition-all duration-300 backdrop-blur-sm shadow-lg hover:shadow-xl"
+                      placeholder="Enter a clear, actionable task title..."
+                      autoFocus
+                    />
+                  </div>
+
+                  {/* Priority */}
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
+                      Priority
+                    </label>
+                    <motion.select
+                      whileFocus={{ scale: 1.02 }}
+                      value={newTaskForm.priority}
+                      onChange={(e) => setNewTaskForm(prev => ({ ...prev, priority: e.target.value }))}
+                      className="w-full px-4 py-3 border-2 border-gray-200/50 dark:border-gray-600/50 rounded-xl bg-white/80 dark:bg-gray-800/80 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 dark:focus:ring-purple-500 transition-all duration-300 backdrop-blur-sm shadow-lg hover:shadow-xl"
+                    >
+                      <option value="low">🟢 Low Priority</option>
+                      <option value="medium">🟡 Medium Priority</option>
+                      <option value="high">🔴 High Priority</option>
+                    </motion.select>
+                  </div>
+
+                  {/* Due Date */}
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
+                      Due Date
+                    </label>
+                    <motion.input
+                      whileFocus={{ scale: 1.02 }}
+                      type="date"
+                      value={newTaskForm.due_date}
+                      onChange={(e) => setNewTaskForm(prev => ({ ...prev, due_date: e.target.value }))}
+                      className="w-full px-4 py-3 border-2 border-gray-200/50 dark:border-gray-600/50 rounded-xl bg-white/80 dark:bg-gray-800/80 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 dark:focus:ring-purple-500 transition-all duration-300 backdrop-blur-sm shadow-lg hover:shadow-xl"
+                    />
+                  </div>
+
+                  {/* Project */}
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
+                      Project
+                    </label>
+                    <motion.select
+                      whileFocus={{ scale: 1.02 }}
+                      value={newTaskForm.project_id}
+                      onChange={(e) => setNewTaskForm(prev => ({ ...prev, project_id: e.target.value }))}
+                      className="w-full px-4 py-3 border-2 border-gray-200/50 dark:border-gray-600/50 rounded-xl bg-white/80 dark:bg-gray-800/80 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 dark:focus:ring-purple-500 transition-all duration-300 backdrop-blur-sm shadow-lg hover:shadow-xl"
+                    >
+                      <option value="">📁 Select project...</option>
+                      {projects.map((project: any) => (
+                        <option key={project.id} value={project.id}>
+                          {project.name}
+                        </option>
+                      ))}
+                    </motion.select>
+                  </div>
+
+                  {/* Tags */}
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
+                      Tags
+                    </label>
+                    <motion.input
+                      whileFocus={{ scale: 1.02 }}
+                      type="text"
+                      value={newTaskForm.tags}
+                      onChange={(e) => setNewTaskForm(prev => ({ ...prev, tags: e.target.value }))}
+                      className="w-full px-4 py-3 border-2 border-gray-200/50 dark:border-gray-600/50 rounded-xl bg-white/80 dark:bg-gray-800/80 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 dark:focus:ring-purple-500 transition-all duration-300 backdrop-blur-sm shadow-lg hover:shadow-xl"
+                      placeholder="frontend, api, urgent..."
+                    />
+                  </div>
+
+                  {/* Description */}
+                  <div className="lg:col-span-2">
+                    <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
+                      Description
+                    </label>
+                    <motion.textarea
+                      whileFocus={{ scale: 1.02 }}
+                      value={newTaskForm.description}
+                      onChange={(e) => setNewTaskForm(prev => ({ ...prev, description: e.target.value }))}
+                      rows={4}
+                      className="w-full px-4 py-3 border-2 border-gray-200/50 dark:border-gray-600/50 rounded-xl bg-white/80 dark:bg-gray-800/80 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 dark:focus:ring-purple-500 transition-all duration-300 backdrop-blur-sm shadow-lg hover:shadow-xl resize-none"
+                      placeholder="Provide context and details for this task..."
+                    />
+                  </div>
+                </div>
+
+                {/* Action Buttons - Responsive */}
+                <div className="flex flex-col sm:flex-row gap-3 pt-6 border-t border-gray-200/30 dark:border-gray-700/30">
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => setShowNewTaskModal(false)}
+                    className="flex-1 sm:flex-none px-6 py-3 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 transition-colors font-medium border border-gray-300 dark:border-gray-600 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700"
+                  >
+                    Cancel
+                  </motion.button>
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={handleAddTask}
+                    disabled={!newTaskForm.title.trim()}
+                    className="flex-1 sm:flex-auto flex items-center justify-center gap-3 px-6 py-3 bg-gradient-to-r from-cyan-500 via-orange-500 to-cyan-600 dark:from-purple-600 dark:via-purple-700 dark:to-purple-800 text-white rounded-xl hover:from-cyan-600 hover:via-orange-600 hover:to-cyan-700 dark:hover:from-purple-700 dark:hover:via-purple-800 dark:hover:to-purple-900 transition-all shadow-xl hover:shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed font-semibold"
+                  >
+                    <Save className="w-5 h-5" />
+                    Create Task
+                  </motion.button>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Enhanced Task Detail Modal */}
+      <AnimatePresence>
+        {showTaskDetailModal && selectedTask && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 bg-black/60 backdrop-blur-md"
+              onClick={() => setShowTaskDetailModal(false)}
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 40 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 40 }}
+              transition={{ type: "spring", damping: 20, stiffness: 300 }}
+              className="relative w-full max-w-4xl bg-gradient-to-br from-white/95 to-gray-50/95 dark:from-black/95 dark:to-black/90 rounded-3xl shadow-2xl max-h-[90vh] overflow-y-auto border-2 border-cyan-200/50 dark:border-purple-500/30 backdrop-blur-xl"
+            >
+              {/* Task Detail Header */}
+              <div className="bg-gradient-to-r from-cyan-500/20 via-orange-500/20 to-cyan-500/20 dark:from-purple-600/20 dark:via-purple-700/20 dark:to-purple-600/20 p-6 border-b border-cyan-200/30 dark:border-purple-500/30">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ delay: 0.2 }}
+                      className="w-12 h-12 bg-gradient-to-r from-cyan-500 to-orange-500 dark:from-purple-500 dark:to-purple-600 rounded-2xl flex items-center justify-center relative overflow-hidden shadow-xl"
+                    >
+                      <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent animate-pulse" />
+                      {getPriorityIcon((selectedTask as any).priority)}
+                    </motion.div>
+                    <div>
+                      <motion.h2
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        className="text-2xl font-bold text-gray-900 dark:text-white"
+                      >
+                        {(selectedTask as any).title}
+                      </motion.h2>
+                      <motion.p
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.1 }}
+                        className="text-cyan-600 dark:text-purple-400 text-sm font-medium"
+                      >
+                        Task #{(selectedTask as any).id?.slice(-8)} • {(selectedTask as any).status?.replace('_', ' ').toUpperCase()}
+                      </motion.p>
+                    </div>
+                  </div>
+                  <motion.button
+                    initial={{ opacity: 0, rotate: -90 }}
+                    animate={{ opacity: 1, rotate: 0 }}
+                    whileHover={{ scale: 1.1, rotate: 90 }}
+                    onClick={() => setShowTaskDetailModal(false)}
+                    className="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700"
+                  >
+                    <X className="w-5 h-5" />
+                  </motion.button>
+                </div>
+              </div>
+
+              {/* Task Detail Content */}
+              <div className="p-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {/* Main Content */}
+                  <div className="md:col-span-2 space-y-6">
+                    <div>
+                      <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-3 flex items-center gap-2">
+                        <MessageCircle className="w-5 h-5" />
+                        Description
+                      </h3>
+                      <div className="p-4 bg-gray-50/80 dark:bg-gray-800/50 rounded-xl border border-gray-200/50 dark:border-gray-700/50 backdrop-blur-sm">
+                        <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+                          {(selectedTask as any).description || "No description provided."}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Progress Bar */}
+                    {(selectedTask as any).progress > 0 && (
+                      <div>
+                        <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-3 flex items-center gap-2">
+                          <TrendingUp className="w-5 h-5" />
+                          Progress
+                        </h3>
+                        <div className="flex items-center gap-3">
+                          <div className="flex-1 bg-gray-200/60 dark:bg-gray-700/50 rounded-full h-3 backdrop-blur-sm">
+                            <div
+                              className="bg-gradient-to-r from-cyan-500 to-orange-500 dark:from-purple-500 dark:to-purple-600 h-3 rounded-full transition-all duration-300 shadow-sm"
+                              style={{ width: `${(selectedTask as any).progress}%` }}
+                            />
+                          </div>
+                          <span className="text-sm font-medium text-gray-900 dark:text-gray-100">
+                            {(selectedTask as any).progress}%
+                          </span>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Tags */}
+                    {(selectedTask as any).tags && (
+                      <div>
+                        <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-3 flex items-center gap-2">
+                          <Flag className="w-5 h-5" />
+                          Tags
+                        </h3>
+                        <div className="flex flex-wrap gap-2">
+                          {(selectedTask as any).tags.split(',').map((tag: string, index: number) => (
+                            <span
+                              key={index}
+                              className="px-3 py-1 text-sm bg-gradient-to-r from-cyan-100/80 to-orange-100/80 dark:from-purple-900/40 dark:to-purple-800/40 text-cyan-700 dark:text-purple-300 rounded-lg border border-cyan-200/50 dark:border-purple-400/30 backdrop-blur-sm"
+                            >
+                              #{tag.trim()}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Sidebar */}
+                  <div className="space-y-4">
+                    <div className="p-4 bg-gray-50/80 dark:bg-gray-800/50 rounded-xl border border-gray-200/50 dark:border-gray-700/50 backdrop-blur-sm">
+                      <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Status</h3>
+                      <span className={`px-3 py-1 text-sm rounded-lg ${
+                        (selectedTask as any).status === "completed" ? "bg-green-100 text-green-700 border border-green-200" :
+                        (selectedTask as any).status === "in_progress" ? "bg-blue-100 text-blue-700 border border-blue-200" :
+                        (selectedTask as any).status === "review" ? "bg-yellow-100 text-yellow-700 border border-yellow-200" :
+                        "bg-gray-100 text-gray-700 border border-gray-200"
+                      }`}>
+                        {(selectedTask as any).status?.replace('_', ' ').toUpperCase()}
+                      </span>
+                    </div>
+
+                    <div className="p-4 bg-gray-50/80 dark:bg-gray-800/50 rounded-xl border border-gray-200/50 dark:border-gray-700/50 backdrop-blur-sm">
+                      <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Priority</h3>
+                      <span className={`px-3 py-1 text-sm rounded-lg border ${getPriorityBadge((selectedTask as any).priority)}`}>
+                        {(selectedTask as any).priority?.toUpperCase()}
+                      </span>
+                    </div>
+
+                    <div className="p-4 bg-gray-50/80 dark:bg-gray-800/50 rounded-xl border border-gray-200/50 dark:border-gray-700/50 backdrop-blur-sm">
+                      <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Assignee</h3>
+                      <div className="flex items-center gap-2">
+                        <img
+                          src={getEmployeeAvatar((selectedTask as any).assigned_to)}
+                          alt="avatar"
+                          className="w-8 h-8 rounded-full border-2 border-white dark:border-gray-600 shadow-lg"
+                        />
+                        <span className="text-sm text-gray-900 dark:text-gray-100">
+                          {getEmployeeName((selectedTask as any).assigned_to)}
+                        </span>
+                      </div>
+                    </div>
+
+                    {(selectedTask as any).due_date && (
+                      <div className="p-4 bg-gray-50/80 dark:bg-gray-800/50 rounded-xl border border-gray-200/50 dark:border-gray-700/50 backdrop-blur-sm">
+                        <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Due Date</h3>
+                        <div className="flex items-center gap-2">
+                          <Calendar className="w-4 h-4 text-gray-500" />
+                          <span className="text-sm text-gray-900 dark:text-gray-100">
+                            {new Date((selectedTask as any).due_date).toLocaleDateString()}
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
