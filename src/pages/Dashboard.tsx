@@ -333,7 +333,7 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <div className="h-screen flex justify-center items-center bg-gradient-to-br from-cyan-50 via-orange-50 to-cyan-100 dark:bg-gradient-to-br dark:from-purple-900/20 dark:via-purple-800/30 dark:to-purple-900/20">
+      <div className="h-screen flex justify-center items-center bg-gradient-to-br from-blue-50 via-orange-50 to-blue-100 dark:bg-gradient-to-br dark:from-purple-900/20 dark:via-purple-800/30 dark:to-purple-900/20">
         <div className="text-center">
           <div className="relative">
             <div className="animate-spin rounded-full h-16 w-16 border-4 border-blue-200 border-t-blue-600 dark:border-blue-400 dark:border-t-blue-300 mx-auto mb-4"></div>
