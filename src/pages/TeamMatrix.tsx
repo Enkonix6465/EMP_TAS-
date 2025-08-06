@@ -598,10 +598,10 @@ export default function EmployeePerformancePage() {
             </div>
 
             {/* Month Wise Tasks Chart */}
-            <div className="bg-gradient-to-r from-cyan-50 to-orange-50 dark:bg-gray-900/80 p-4 rounded-xl border-2 border-cyan-200/50 dark:border-purple-500/50 shadow-lg backdrop-blur-sm">
+            <div className="relative bg-gradient-to-br from-cyan-50/90 via-orange-50/80 to-cyan-100/90 dark:bg-gradient-to-br dark:from-indigo-900/90 dark:via-purple-800/85 dark:to-purple-900/90 p-6 rounded-2xl border-2 border-cyan-200/60 dark:border-purple-500/60 shadow-xl dark:shadow-purple-900/40 backdrop-blur-md overflow-hidden">
               {/* Background decoration */}
-              <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent dark:from-purple-400/5 dark:to-purple-600/10 pointer-events-none"></div>
-              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-cyan-300/20 to-orange-300/20 dark:from-purple-500/20 dark:to-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+              <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent dark:from-purple-400/5 dark:to-indigo-600/10 pointer-events-none"></div>
+              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-cyan-300/20 to-orange-300/20 dark:from-indigo-500/20 dark:to-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
 
               <h3 className="relative font-bold text-lg mb-6 text-gray-900 dark:text-white flex items-center gap-2 drop-shadow-sm">
                 📊 Month-wise Task Summary
