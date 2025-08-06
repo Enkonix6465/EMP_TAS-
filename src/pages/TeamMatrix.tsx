@@ -253,7 +253,7 @@ export default function EmployeePerformancePage() {
     const avgWorkload =
       peerMembers.length > 0 ? peerTasks.length / peerMembers.length : 0;
 
-    let penalty = perf.reassigned * 0.5; // 🔁 Each reassigned task deducts 0.5%
+    let penalty = perf.reassigned * 0.5; // ��� Each reassigned task deducts 0.5%
 
     // 👇 Move reviewScore calculation here
     const empReviews = empTasks
@@ -409,12 +409,12 @@ export default function EmployeePerformancePage() {
 
     return (
       <div className="relative group">
-        <div className="bg-gradient-to-r from-cyan-100 to-orange-100 dark:bg-gray-900/90 rounded-xl shadow-lg p-4 border-2 border-cyan-300/50 dark:border-gray-700 cursor-default hover:shadow-xl transition-all duration-300">
-          <p className="text-sm text-gray-700 dark:text-gray-300">{label}</p>
-          <p className="text-xl font-bold text-gray-900 dark:text-white">{value}</p>
+        <div className="bg-gradient-to-r from-cyan-100 to-orange-100 dark:bg-gradient-to-r dark:from-purple-900/80 dark:to-purple-800/80 rounded-xl shadow-lg p-4 border-2 border-cyan-300/50 dark:border-purple-500/50 cursor-default hover:shadow-xl transition-all duration-300 backdrop-blur-sm">
+          <p className="text-sm text-gray-700 dark:text-purple-200 font-semibold">{label}</p>
+          <p className="text-xl font-bold text-gray-900 dark:text-white drop-shadow-sm">{value}</p>
         </div>
         {tooltip && (
-          <div className="absolute z-10 hidden group-hover:block bg-white/95 dark:bg-gray-800/95 border-2 border-cyan-300/50 dark:border-gray-600 shadow-xl rounded-lg p-3 text-xs text-gray-800 dark:text-gray-200 w-64 mt-2 backdrop-blur-sm">
+          <div className="absolute z-10 hidden group-hover:block bg-white/95 dark:bg-purple-900/95 border-2 border-cyan-300/50 dark:border-purple-500/80 shadow-xl rounded-lg p-3 text-xs text-gray-800 dark:text-purple-100 w-64 mt-2 backdrop-blur-sm">
             {tooltip}
           </div>
         )}
