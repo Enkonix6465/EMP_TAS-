@@ -108,7 +108,7 @@ const CustomTooltip = ({ performanceData, children }) => {
           </div>
           <div className="space-y-1 text-gray-800 dark:text-gray-200">
             <p>
-              🟦 <strong>Productivity Score:</strong>{" "}
+              ��� <strong>Productivity Score:</strong>{" "}
               {performanceData?.productivityScore ?? "0"} / 100
             </p>
             <p>
@@ -171,31 +171,22 @@ export default function EmployeePerformancePage() {
           return;
         }
 
-        // Add connection timeout and retry logic
-        const fetchWithTimeout = (promise: Promise<any>, timeout: number = 10000) => {
-          return Promise.race([
-            promise,
-            new Promise((_, reject) =>
-              setTimeout(() => reject(new Error('Connection timeout')), timeout)
-            )
-          ]);
-        };
+        // Use safer Firebase operations with automatic fallbacks
+        const teamsResult = await safeGetCollection<any>(
+          "teams",
+          getMockTeams(),
+          [where("created_by", "==", user.uid)]
+        );
 
-        let teamsSnap;
-        try {
-          teamsSnap = await fetchWithTimeout(
-            getDocs(query(collection(db, "teams"), where("created_by", "==", user.uid)))
-          );
-        } catch (fetchError: any) {
-          console.error("❌ Firebase connection failed:", fetchError);
-          // Use mock data as fallback
+        if (!teamsResult.success || teamsResult.isOffline) {
+          console.warn("⚠️ Using offline/mock data for teams");
           setEmployees(getMockEmployees());
           setGroupedEmployees(getMockTeams());
           setLoading(false);
           return;
         }
 
-        if (teamsSnap.empty) {
+        if (teamsResult.data!.length === 0) {
           console.warn("❌ No teams found for this user");
           setEmployees([]);
           setGroupedEmployees([]);
@@ -204,22 +195,12 @@ export default function EmployeePerformancePage() {
           return;
         }
 
-        let empSnap;
-        try {
-          empSnap = await fetchWithTimeout(getDocs(collection(db, "employees")));
-        } catch (fetchError: any) {
-          console.error("❌ Failed to fetch employees:", fetchError);
-          // Use mock employees as fallback
-          setEmployees(getMockEmployees());
-          setGroupedEmployees(getMockTeams());
-          setLoading(false);
-          return;
-        }
+        const employeesResult = await safeGetCollection<any>(
+          "employees",
+          getMockEmployees()
+        );
 
-        const allEmployees = empSnap.docs.map((doc) => ({
-          id: doc.id,
-          ...doc.data(),
-        }));
+        const allEmployees = employeesResult.data || getMockEmployees();
 
         const grouped = teamsSnap.docs.map((teamDoc) => {
           const teamData = teamDoc.data();
