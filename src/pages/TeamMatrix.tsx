@@ -54,7 +54,7 @@ const CustomTooltip = ({ performanceData, children }) => {
               {performanceData?.onTimeRate?.toFixed(1) ?? "0.0"}% / 100%
             </p>
             <p>
-              🟪 <strong>Review Score:</strong>{" "}
+              ���� <strong>Review Score:</strong>{" "}
               {performanceData?.reviewScore ?? "0"} / 100
             </p>
             <p>
@@ -727,7 +727,7 @@ export default function EmployeePerformancePage() {
                               }
                             })()}
                           </td>
-                          <td className="px-4 py-2 text-gray-800 dark:text-gray-300 text-sm">
+                          <td className="px-4 py-2 text-gray-800 dark:text-white text-sm">
                             {(() => {
                               const creator = employees.find(
                                 (emp) =>
