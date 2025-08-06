@@ -122,7 +122,7 @@ function Layout() {
                 <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-orange-500 dark:from-gray-700 dark:to-gray-800 rounded-lg flex items-center justify-center">
                   <Zap className="w-4 h-4 text-white" />
                 </div>
-                <span className="text-base font-bold bg-gradient-to-r from-gray-700 to-gray-800 dark:from-gray-300 dark:to-gray-200 bg-clip-text text-transparent">TAS Enkonix</span>
+                <span className="text-base font-bold bg-gradient-to-r from-blue-600 to-orange-600 dark:from-gray-300 dark:to-gray-200 bg-clip-text text-transparent">TAS Enkonix</span>
               </div>
               <ChevronDown className="w-4 h-4 text-gray-400 dark:text-gray-300" />
             </button>
