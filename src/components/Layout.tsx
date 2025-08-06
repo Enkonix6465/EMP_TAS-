@@ -427,7 +427,7 @@ function Layout() {
                   <ChevronDown className="w-4 h-4" />
                 </button>
                 {projectOpen && (
-                  <div className="absolute top-full left-0 mt-1 w-48 bg-white dark:bg-black/95 border border-gray-200 dark:border-purple-500/30 rounded shadow-lg z-max p-2">
+                  <div className="absolute top-full left-0 mt-1 w-48 bg-white dark:bg-black/95 border border-blue-200 dark:border-purple-500/30 rounded shadow-lg z-max p-2">
                     <div className="space-y-1">
                       <div className="px-2 py-1 text-xs font-medium text-gray-700 dark:text-purple-200">Recent Projects</div>
                       <Link
