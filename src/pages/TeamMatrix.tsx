@@ -563,9 +563,9 @@ export default function EmployeePerformancePage() {
             </div>
 
             {/* Date Wise Chart */}
-            <div>
-              <h3 className="font-semibold text-lg mb-2">
-                Date-wise Performance
+            <div className="bg-gray-900/60 p-4 rounded-xl border border-gray-700">
+              <h3 className="font-semibold text-lg mb-4 text-white flex items-center gap-2">
+                📈 Date-wise Performance
               </h3>
               <ResponsiveContainer width="100%" height={300}>
                 <LineChart data={dateChartData}>
