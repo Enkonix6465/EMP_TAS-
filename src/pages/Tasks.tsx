@@ -423,7 +423,7 @@ Description: ${description}
                           }
                           className="border p-2 rounded-lg col-span-full focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border-gray-300 dark:border-gray-600"
                         />
-                        <label className="flex items-center gap-2 mt-2">
+                        <label className="flex items-center gap-2 mt-2 text-gray-700 dark:text-gray-300">
                           <input
                             type="checkbox"
                             checked={getTaskForm(project.id).sendEmailOnAssign}
@@ -450,7 +450,7 @@ Description: ${description}
                               )
                             }
                           />
-                          <label className="text-sm">Assign to all</label>
+                          <label className="text-sm text-gray-700 dark:text-gray-300">Assign to all</label>
                         </div>
                         {!form.assignToAll && (
                           <select
@@ -462,7 +462,7 @@ Description: ${description}
                                 e.target.value
                               )
                             }
-                            className="border p-2 rounded-lg"
+                            className="border p-2 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white border-gray-300 dark:border-gray-600"
                           >
                             <option value="">Select Member</option>
                             {team.members.map((id) => (
@@ -482,7 +482,7 @@ Description: ${description}
                                 e.target.value
                               )
                             }
-                            className="border p-2 rounded-lg"
+                            className="border p-2 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white border-gray-300 dark:border-gray-600"
                           >
                             <option value="">Link to Ticket (optional)</option>
                             {projectTickets.map((ticket) => (
