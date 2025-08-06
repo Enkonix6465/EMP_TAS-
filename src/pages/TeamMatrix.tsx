@@ -592,9 +592,9 @@ export default function EmployeePerformancePage() {
               <h3 className="font-semibold text-lg mb-4 text-gray-900 dark:text-white flex items-center gap-2">
                 📋 Detailed Task Information
               </h3>
-              <div className="overflow-x-auto max-h-[400px] border rounded shadow-inner">
-                <table className="min-w-full divide-y divide-gray-200 text-sm">
-                  <thead className="bg-gradient-to-r from-cyan-200 to-orange-200 dark:bg-gray-800 sticky top-0 z-10">
+              <div className="overflow-x-auto max-h-[400px] border border-cyan-200/50 dark:border-purple-500/50 rounded-xl shadow-inner bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm">
+                <table className="min-w-full divide-y divide-cyan-200/50 dark:divide-purple-500/50 text-sm">
+                  <thead className="bg-gradient-to-r from-cyan-200 to-orange-200 dark:bg-gradient-to-r dark:from-purple-900/90 dark:to-purple-800/90 sticky top-0 z-10 backdrop-blur-sm">
                     <tr>
                       <th className="px-4 py-2 text-left font-semibold text-gray-900 dark:text-white">
                         Ticket ID
@@ -638,11 +638,11 @@ export default function EmployeePerformancePage() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-cyan-200/50 dark:divide-gray-600 bg-white/80 dark:bg-gray-900/80">
+                  <tbody className="divide-y divide-cyan-200/50 dark:divide-purple-500/30 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm">
                     {tasks
                       .filter((t) => t.assigned_to === selectedEmployee.id)
                       .map((task) => (
-                        <tr key={task.id} className="hover:bg-cyan-100/50 dark:hover:bg-gray-800/60">
+                        <tr key={task.id} className="hover:bg-cyan-100/50 dark:hover:bg-purple-900/40 transition-colors duration-200">
                           <td className="px-4 py-2 font-medium text-gray-900 dark:text-white">
                             {task.task_id}
                           </td>
