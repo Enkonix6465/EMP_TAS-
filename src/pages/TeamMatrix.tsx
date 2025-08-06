@@ -429,15 +429,20 @@ export default function EmployeePerformancePage() {
           <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
             👥 Team Members
           </h2>
-        <div className="space-y-4">
-          {groupedEmployees.map((team) => (
-            <div key={team.teamId}>
-              <h3 className="text-sm font-semibold text-blue-600 mb-1">
-                {team.teamName}
-              </h3>
-              <p className="text-xs text-gray-500 mb-2">
-                Lead: {team.teamLead}
-              </p>
+          <div className="space-y-4">
+            {groupedEmployees.map((team) => (
+              <div key={team.teamId} className="mb-6">
+                <div className="mb-3 p-4 bg-gray-900/80 dark:bg-gray-800/80 rounded-xl border border-gray-700 dark:border-purple-600/50">
+                  <h3 className="text-sm font-bold text-white mb-2 flex items-center gap-2">
+                    🏢 Team: {team.teamName}
+                  </h3>
+                  <p className="text-xs text-gray-300 mb-1">
+                    👤 Lead: {team.teamLead}
+                  </p>
+                  <p className="text-xs text-cyan-300 dark:text-purple-300">
+                    📋 {teamTasks[team.teamId] || 0} tasks
+                  </p>
+                </div>
 
               <ul className="space-y-1">
                 {team.members.map((emp) => (
