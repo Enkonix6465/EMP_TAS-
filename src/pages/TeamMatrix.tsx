@@ -432,14 +432,14 @@ export default function EmployeePerformancePage() {
           <div className="space-y-4">
             {groupedEmployees.map((team) => (
               <div key={team.teamId} className="mb-6">
-                <div className="mb-3 p-4 bg-gradient-to-r from-cyan-100 to-orange-100 dark:bg-gray-900/80 rounded-xl border-2 border-cyan-300/50 dark:border-purple-600/50 shadow-lg">
-                  <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
+                <div className="mb-3 p-4 bg-gradient-to-r from-cyan-100 to-orange-100 dark:bg-gradient-to-r dark:from-purple-900/90 dark:to-purple-800/90 rounded-xl border-2 border-cyan-300/50 dark:border-purple-500/60 shadow-lg backdrop-blur-sm">
+                  <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2 drop-shadow-sm">
                     🏢 Team: {team.teamName}
                   </h3>
-                  <p className="text-xs text-gray-700 dark:text-gray-300 mb-1">
+                  <p className="text-xs text-gray-700 dark:text-purple-200 mb-1 font-medium">
                     👤 Lead: {team.teamLead}
                   </p>
-                  <p className="text-xs text-cyan-600 dark:text-purple-300">
+                  <p className="text-xs text-cyan-600 dark:text-purple-300 font-semibold">
                     📋 {teamTasks[team.teamId] || 0} tasks
                   </p>
                 </div>
