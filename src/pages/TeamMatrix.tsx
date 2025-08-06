@@ -439,7 +439,7 @@ export default function EmployeePerformancePage() {
                   <p className="text-xs text-gray-700 dark:text-gray-300 mb-1">
                     👤 Lead: {team.teamLead}
                   </p>
-                  <p className="text-xs text-cyan-300 dark:text-purple-300">
+                  <p className="text-xs text-cyan-600 dark:text-purple-300">
                     📋 {teamTasks[team.teamId] || 0} tasks
                   </p>
                 </div>
