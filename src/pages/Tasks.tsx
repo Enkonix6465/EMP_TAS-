@@ -574,12 +574,12 @@ Description: ${description}
                                     >
                                       {isEditing ? (
                                         <div className="flex flex-col">
-                                          <label className="text-xs text-gray-500 mb-0.5">
+                                          <label className="text-xs text-gray-300 mb-1 font-medium">
                                             Due Date & Time
                                           </label>
                                           <input
                                             type="datetime-local"
-                                            className="border p-1 rounded"
+                                            className="border border-gray-600 dark:border-purple-500/30 p-2 rounded bg-gray-700 dark:bg-gray-800 text-white"
                                             value={editedTask.due_date || ""}
                                             onChange={(e) =>
                                               setEditedTask((prev) => ({
