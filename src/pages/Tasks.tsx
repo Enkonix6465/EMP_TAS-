@@ -501,8 +501,8 @@ Description: ${description}
                           disabled={assigningProjectId === project.id}
                           className={`col-span-full py-2 px-4 rounded-md transition text-white ${
                             assigningProjectId === project.id
-                              ? "bg-gray-400 cursor-not-allowed"
-                              : "bg-blue-600 hover:bg-blue-700"
+                              ? "bg-gray-400 dark:bg-gray-600 cursor-not-allowed"
+                              : "bg-blue-600 dark:bg-blue-700 hover:bg-blue-700 dark:hover:bg-blue-800"
                           }`}
                         >
                           {assigningProjectId === project.id
