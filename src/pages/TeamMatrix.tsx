@@ -888,10 +888,10 @@ export default function EmployeePerformancePage() {
                                 <div className="absolute z-20 hidden group-hover:block bg-white/95 dark:bg-gray-800/95 border-2 border-cyan-300/50 dark:border-gray-600 rounded shadow-lg p-2 text-xs w-64 mt-1">
                                   {task.comments.map((c, i) => (
                                     <div key={i} className="mb-1">
-                                      <p className="text-gray-700">
+                                      <p className="text-gray-800 dark:text-gray-200">
                                         • {c.text}
                                       </p>
-                                      <p className="text-gray-400 text-[10px]">
+                                      <p className="text-gray-600 dark:text-gray-400 text-[10px]">
                                         {new Date(c.timestamp).toLocaleString()}
                                       </p>
                                     </div>
