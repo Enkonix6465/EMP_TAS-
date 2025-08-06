@@ -563,64 +563,6 @@ export default function Performance() {
           </div>
         </motion.div>
 
-        {/* Quick Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="performance-card performance-card-light dark:performance-card-dark text-center"
-          >
-            <div className="flex items-center justify-center mb-4">
-              <div className="p-3 bg-cyan-100 dark:bg-cyan-900/30 rounded-xl">
-                <Briefcase className="h-8 w-8 text-cyan-600 dark:text-cyan-400" />
-              </div>
-            </div>
-            <div className="text-3xl font-bold text-cyan-800 dark:text-white mb-2">
-              {projects.length}
-            </div>
-            <div className="text-sm text-gray-700 dark:text-gray-200">
-              Total Projects
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.1 }}
-            className="performance-card performance-card-light dark:performance-card-dark text-center"
-          >
-            <div className="flex items-center justify-center mb-4">
-              <div className="p-3 bg-orange-100 dark:bg-orange-900/30 rounded-xl">
-                <Users className="h-8 w-8 text-orange-600 dark:text-orange-400" />
-              </div>
-            </div>
-            <div className="text-3xl font-bold text-orange-800 dark:text-white mb-2">
-              {teams.length}
-            </div>
-            <div className="text-sm text-gray-700 dark:text-gray-200">
-              Active Teams
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2 }}
-            className="performance-card performance-card-light dark:performance-card-dark text-center"
-          >
-            <div className="flex items-center justify-center mb-4">
-              <div className="p-3 bg-purple-100 dark:bg-purple-900/30 rounded-xl">
-                <Zap className="h-8 w-8 text-purple-600 dark:text-purple-400" />
-              </div>
-            </div>
-            <div className="text-3xl font-bold text-purple-800 dark:text-white mb-2">
-              {Math.round((completionRate + onTimeRate) / 2)}%
-            </div>
-            <div className="text-sm text-gray-700 dark:text-gray-200">
-              Efficiency Score
-            </div>
-          </motion.div>
-        </div>
       </div>
     </div>
   );
