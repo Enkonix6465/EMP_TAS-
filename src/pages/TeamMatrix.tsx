@@ -594,7 +594,7 @@ export default function EmployeePerformancePage() {
               </h3>
               <div className="overflow-x-auto max-h-[400px] border rounded shadow-inner">
                 <table className="min-w-full divide-y divide-gray-200 text-sm">
-                  <thead className="bg-gray-800 sticky top-0 z-10">
+                  <thead className="bg-gradient-to-r from-cyan-200 to-orange-200 dark:bg-gray-800 sticky top-0 z-10">
                     <tr>
                       <th className="px-4 py-2 text-left font-semibold text-white">
                         Ticket ID
