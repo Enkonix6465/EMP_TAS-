@@ -885,7 +885,7 @@ export default function EmployeePerformancePage() {
                                 <span className="underline text-blue-500">
                                   {task.comments.length} comment(s)
                                 </span>
-                                <div className="absolute z-20 hidden group-hover:block bg-white/95 dark:bg-gray-800/95 border-2 border-cyan-300/50 dark:border-gray-600 rounded shadow-lg p-2 text-xs w-64 mt-1">
+                                <div className="absolute z-20 hidden group-hover:block bg-white dark:bg-gray-800 border border-gray-200 dark:border-purple-400 rounded shadow-lg p-2 text-xs w-64 mt-1">
                                   {task.comments.map((c, i) => (
                                     <div key={i} className="mb-1">
                                       <p className="text-gray-800 dark:text-gray-200">
