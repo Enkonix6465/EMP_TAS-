@@ -566,10 +566,10 @@ Description: ${description}
                                       {getEmployeeName(task.assigned_to)}
                                     </td>
                                     <td
-                                      className={`p-2 border ${
+                                      className={`p-3 border border-gray-700 dark:border-purple-600/30 font-medium ${
                                         isOverdue
-                                          ? "text-red-600 font-semibold"
-                                          : ""
+                                          ? "text-red-400 font-bold"
+                                          : "text-gray-200"
                                       }`}
                                     >
                                       {isEditing ? (
