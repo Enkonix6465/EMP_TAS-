@@ -436,7 +436,7 @@ export default function EmployeePerformancePage() {
                   <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-2 flex items-center gap-2">
                     🏢 Team: {team.teamName}
                   </h3>
-                  <p className="text-xs text-gray-300 mb-1">
+                  <p className="text-xs text-gray-700 dark:text-gray-300 mb-1">
                     👤 Lead: {team.teamLead}
                   </p>
                   <p className="text-xs text-cyan-300 dark:text-purple-300">
