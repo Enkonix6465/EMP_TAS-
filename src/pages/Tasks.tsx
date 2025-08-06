@@ -514,8 +514,8 @@ Description: ${description}
                       {/* Task Table */}
                       {tasks.length > 0 && (
                         <div className="overflow-x-auto mt-6">
-                          <table className="w-full border text-sm text-left rounded-lg overflow-hidden shadow-sm">
-                            <thead className="bg-gray-100 text-gray-700 uppercase">
+                          <table className="w-full border-2 border-gray-800 dark:border-purple-500/50 text-sm text-left rounded-xl overflow-hidden shadow-2xl bg-black/90 dark:bg-black/95">
+                            <thead className="bg-gray-900/90 dark:bg-purple-900/80 text-white uppercase">
                               <tr>
                                 <th className="p-3 border">Linked Ticket</th>
 
