@@ -1,3 +1,4 @@
+import React from 'react';
 import { collection, getDocs, query, where, addDoc, updateDoc, doc, deleteDoc, onSnapshot } from 'firebase/firestore';
 import { db, checkFirebaseConnection } from './firebase';
 import toast from 'react-hot-toast';
