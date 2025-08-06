@@ -563,8 +563,8 @@ export default function EmployeePerformancePage() {
                   <YAxis />
                   <Tooltip />
                   <Legend />
-                  <Bar dataKey="Completed" fill="#10b981" />
-                  <Bar dataKey="Reassigned" fill="#f59e0b" />
+                  <Bar dataKey="Completed" fill="#06b6d4" className="dark:fill-purple-500" />
+                  <Bar dataKey="Reassigned" fill="#fb923c" className="dark:fill-purple-400" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -581,8 +581,8 @@ export default function EmployeePerformancePage() {
                   <YAxis />
                   <Tooltip />
                   <Legend />
-                  <Line type="monotone" dataKey="Completed" stroke="#3b82f6" />
-                  <Line type="monotone" dataKey="Reassigned" stroke="#f59e0b" />
+                  <Line type="monotone" dataKey="Completed" stroke="#06b6d4" strokeWidth={3} className="dark:stroke-purple-400" />
+                  <Line type="monotone" dataKey="Reassigned" stroke="#fb923c" strokeWidth={3} className="dark:stroke-purple-300" />
                 </LineChart>
               </ResponsiveContainer>
             </div>
