@@ -103,24 +103,6 @@ const ProjectDocManager = () => {
   const [previewMode, setPreviewMode] = useState(false);
   const [userEmail, setUserEmail] = useState("");
 
-  // Suppress ReactQuill findDOMNode warning
-  useEffect(() => {
-    const originalConsoleWarn = console.warn;
-    console.warn = (...args) => {
-      if (
-        typeof args[0] === 'string' &&
-        args[0].includes('findDOMNode is deprecated')
-      ) {
-        return;
-      }
-      originalConsoleWarn.apply(console, args);
-    };
-
-    return () => {
-      console.warn = originalConsoleWarn;
-    };
-  }, []);
-
   // Get user email
   useEffect(() => {
     const unsub = auth.onAuthStateChanged((user) => {
