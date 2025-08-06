@@ -100,7 +100,7 @@ export default function EmployeePerformancePage() {
         console.log("👤 Current user:", user);
 
         if (!user?.uid) {
-          console.warn("⚠️ User UID not available yet");
+          console.warn("⚠�� User UID not available yet");
           setLoading(false);
           return;
         }
@@ -642,15 +642,15 @@ export default function EmployeePerformancePage() {
                     {tasks
                       .filter((t) => t.assigned_to === selectedEmployee.id)
                       .map((task) => (
-                        <tr key={task.id} className="hover:bg-gray-800/60">
-                          <td className="px-4 py-2 font-medium text-white">
+                        <tr key={task.id} className="hover:bg-cyan-100/50 dark:hover:bg-gray-800/60">
+                          <td className="px-4 py-2 font-medium text-gray-900 dark:text-white">
                             {task.task_id}
                           </td>
 
-                          <td className="px-4 py-2 text-gray-200">
+                          <td className="px-4 py-2 text-gray-800 dark:text-gray-200">
                             {task.title}
                           </td>
-                          <td className="px-4 py-2 text-gray-300">
+                          <td className="px-4 py-2 text-gray-700 dark:text-gray-300">
                             {task.description || "-"}
                           </td>
                           <td className="px-4 py-2">
