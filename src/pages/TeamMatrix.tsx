@@ -490,7 +490,7 @@ export default function EmployeePerformancePage() {
                 {selectedEmployee.name.charAt(0).toUpperCase()}
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-white">
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
                   {selectedEmployee.name}
                 </h2>
                 <p className="text-sm text-gray-300">
