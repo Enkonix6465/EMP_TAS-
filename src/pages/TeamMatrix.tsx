@@ -176,7 +176,7 @@ export default function EmployeePerformancePage() {
       } catch (error) {
         console.error("❌ Error loading data", error);
       } finally {
-        setLoading(false); // 👈 Ensure it ends
+        setLoading(false); // �� Ensure it ends
       }
     };
 
@@ -727,7 +727,7 @@ export default function EmployeePerformancePage() {
                               }
                             })()}
                           </td>
-                          <td className="px-4 py-2 text-gray-700 text-sm">
+                          <td className="px-4 py-2 text-gray-800 dark:text-gray-300 text-sm">
                             {(() => {
                               const creator = employees.find(
                                 (emp) =>
