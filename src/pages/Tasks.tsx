@@ -343,12 +343,12 @@ Description: ${description}
         return (
           <div
             key={team.id}
-            className="border rounded-xl p-6 bg-white shadow-md"
+            className="border border-gray-200 dark:border-gray-600 rounded-xl p-6 bg-white dark:bg-gray-800 shadow-md"
           >
-            <h2 className="text-2xl font-semibold text-gray-800 mb-1">
+            <h2 className="text-2xl font-semibold text-gray-800 dark:text-white mb-1">
               Team: {team.teamName}
             </h2>
-            <p className="text-sm text-gray-500 mb-4">
+            <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
               Members: {team.members.map(getEmployeeName).join(", ")}
             </p>
 
@@ -367,7 +367,7 @@ Description: ${description}
               return (
                 <div key={project.id} className="border-t pt-4 mt-6">
                   <h3
-                    className="text-lg font-semibold text-blue-700 cursor-pointer hover:underline mb-1"
+                    className="text-lg font-semibold text-blue-700 dark:text-blue-400 cursor-pointer hover:underline mb-1"
                     onClick={() =>
                       setExpandedProject((p) =>
                         p === project.id ? null : project.id
@@ -376,7 +376,7 @@ Description: ${description}
                   >
                     📁 {project.name}
                   </h3>
-                  <p className="text-sm text-gray-600 mb-3">
+                  <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">
                     {project.description}
                   </p>
 
@@ -390,10 +390,10 @@ Description: ${description}
                           onChange={(e) =>
                             updateTaskForm(project.id, "title", e.target.value)
                           }
-                          className="border p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                          className="border border-gray-300 dark:border-gray-600 p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-400"
                         />
                         <div className="flex flex-col">
-                          <label className="text-sm text-gray-600 mb-1">
+                          <label className="text-sm text-gray-600 dark:text-gray-300 mb-1">
                             Due Date & Time
                           </label>
                           <input
@@ -406,7 +406,7 @@ Description: ${description}
                                 e.target.value
                               )
                             }
-                            className="border p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+                            className="border border-gray-300 dark:border-gray-600 p-2 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-400"
                             placeholder="Enter due date and time"
                           />
                         </div>
