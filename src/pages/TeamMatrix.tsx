@@ -474,8 +474,8 @@ export default function EmployeePerformancePage() {
             </div>
       </div>
 
-      {/* Dashboard */}
-      <div className="col-span-1 md:col-span-3 bg-white rounded-lg shadow p-6 space-y-6">
+          {/* Enhanced Main Dashboard */}
+          <div className="col-span-1 md:col-span-3 liquid-glass-card space-y-6">
         {selectedEmployee ? (
           <>
             <div>
