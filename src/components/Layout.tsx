@@ -421,7 +421,7 @@ function Layout() {
               <div className="relative project-dropdown z-dropdown">
                 <button
                   onClick={() => setProjectOpen(!projectOpen)}
-                  className="flex items-center gap-1 text-xs text-gray-600 dark:text-purple-200 hover:bg-gray-100 dark:hover:bg-purple-700/40 rounded-lg px-2 py-1.5 transition-all duration-200 hover:shadow-sm relative z-dropdown"
+                  className="flex items-center gap-1 text-xs text-blue-600 dark:text-purple-200 hover:bg-blue-100 dark:hover:bg-purple-700/40 rounded-lg px-2 py-1.5 transition-all duration-200 hover:shadow-sm relative z-dropdown"
                 >
                   <span>Project Board </span>
                   <ChevronDown className="w-4 h-4" />
