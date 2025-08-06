@@ -36,11 +36,11 @@ const CustomTooltip = ({ performanceData, children }) => {
     >
       {children}
       {show && (
-        <div className="absolute z-50 top-full left-1/2 -translate-x-1/2 mt-2 w-[320px] whitespace-pre-line text-sm p-4 bg-white border border-gray-200 rounded-xl shadow-xl">
+        <div className="absolute z-50 top-full left-1/2 -translate-x-1/2 mt-2 w-[320px] whitespace-pre-line text-sm p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-xl shadow-xl">
           <div className="font-semibold mb-2">
             ⭐️ Performance Score Breakdown
           </div>
-          <div className="space-y-1 text-gray-800">
+          <div className="space-y-1 text-gray-800 dark:text-gray-200">
             <p>
               🟦 <strong>Productivity Score:</strong>{" "}
               {performanceData?.productivityScore ?? "0"} / 100
@@ -66,7 +66,7 @@ const CustomTooltip = ({ performanceData, children }) => {
             </p>
           </div>
           <hr className="my-2" />
-          <p className="font-bold text-gray-900">
+          <p className="font-bold text-gray-900 dark:text-white">
             🏁 Final Score: {performanceData?.totalPerformanceScore ?? "0"}% /
             100%
           </p>
@@ -385,7 +385,7 @@ export default function EmployeePerformancePage() {
               d="M4 12a8 8 0 018-8v8H4z"
             />
           </svg>
-          <p className="text-gray-600 font-medium">Loading data...</p>
+          <p className="text-gray-600 dark:text-gray-300 font-medium">Loading data...</p>
         </div>
       </div>
     );
@@ -394,7 +394,7 @@ export default function EmployeePerformancePage() {
   if (noTeam) {
     return (
       <div className="flex items-center justify-center h-screen">
-        <p className="text-gray-600 text-lg font-semibold">
+        <p className="text-gray-600 dark:text-gray-300 text-lg font-semibold">
           You are not a team leader.
         </p>
       </div>
