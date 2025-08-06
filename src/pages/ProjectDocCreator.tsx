@@ -1,6 +1,42 @@
-import React, { useState, useEffect } from "react";
-import ReactQuill from "react-quill";
+import React, { useState, useEffect, Suspense } from "react";
 import "react-quill/dist/quill.snow.css";
+
+/**
+ * Note: ReactQuill internally uses findDOMNode which is deprecated in React 18.
+ * This warning is a known issue with the react-quill library and cannot be completely
+ * eliminated without updating the library itself. The warning does not affect functionality.
+ * See: https://github.com/zenoamaro/react-quill/issues/775
+ */
+
+// Import ReactQuill directly since warning is handled globally
+import ReactQuill from "react-quill";
+
+// Simplified wrapper component for ReactQuill with SSR protection
+const QuillEditor = React.forwardRef<ReactQuill, any>((props, ref) => {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Don't render on server side to avoid hydration issues
+  if (!mounted) {
+    return (
+      <div className="h-full flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-700 dark:to-gray-800 rounded-xl border-2 border-dashed border-blue-300 dark:border-gray-600">
+        <div className="text-center">
+          <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-3">
+            <div className="animate-spin rounded-full h-6 w-6 border-2 border-white border-t-transparent"></div>
+          </div>
+          <p className="text-gray-600 dark:text-gray-300 font-medium">Initializing editor...</p>
+        </div>
+      </div>
+    );
+  }
+
+  return <ReactQuill ref={ref} {...props} />;
+});
+
+QuillEditor.displayName = 'QuillEditor';
 import { v4 as uuidv4 } from "uuid";
 import {
   collection,
