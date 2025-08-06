@@ -517,16 +517,15 @@ Description: ${description}
                           <table className="w-full border-2 border-gray-800 dark:border-purple-500/50 text-sm text-left rounded-xl overflow-hidden shadow-2xl bg-black/90 dark:bg-black/95">
                             <thead className="bg-gray-900/90 dark:bg-purple-900/80 text-white uppercase">
                               <tr>
-                                <th className="p-3 border">Linked Ticket</th>
-
-                                <th className="p-3 border">Task ID</th>
-                                <th className="p-3 border">Title</th>
-                                <th className="p-3 border">Assigned To</th>
-                                <th className="p-3 border">Due Date</th>
-                                <th className="p-3 border">Status</th>
-                                <th className="p-3 border">Progress</th>
-                                <th className="p-3 border text-center">
-                                  Actions
+                                <th className="p-4 border border-gray-700 dark:border-purple-600/50 font-bold text-white">🎫 Linked Ticket</th>
+                                <th className="p-4 border border-gray-700 dark:border-purple-600/50 font-bold text-white">🆔 Task ID</th>
+                                <th className="p-4 border border-gray-700 dark:border-purple-600/50 font-bold text-white">📝 Title</th>
+                                <th className="p-4 border border-gray-700 dark:border-purple-600/50 font-bold text-white">👤 Assigned To</th>
+                                <th className="p-4 border border-gray-700 dark:border-purple-600/50 font-bold text-white">📅 Due Date</th>
+                                <th className="p-4 border border-gray-700 dark:border-purple-600/50 font-bold text-white">📊 Status</th>
+                                <th className="p-4 border border-gray-700 dark:border-purple-600/50 font-bold text-white">📈 Progress</th>
+                                <th className="p-4 border border-gray-700 dark:border-purple-600/50 text-center font-bold text-white">
+                                  ⚙️ Actions
                                 </th>
                               </tr>
                             </thead>
