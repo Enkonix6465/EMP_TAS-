@@ -448,16 +448,30 @@ export default function EmployeePerformancePage() {
                         : "hover:bg-blue-50"
                     }`}
                   >
-                    <p className="font-semibold text-sm text-gray-800">
-                      {emp.name}
-                    </p>
-                    <p className="text-xs text-gray-500">{emp.department}</p>
-                  </li>
-                ))}
-              </ul>
+                        <div className="flex items-center gap-3">
+                          <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold ${
+                            selectedEmployee?.id === emp.id
+                              ? "bg-gradient-to-r from-cyan-500 to-orange-500 dark:from-purple-500 dark:to-purple-600"
+                              : "bg-gray-400 dark:bg-gray-600"
+                          }`}>
+                            {emp.name.charAt(0).toUpperCase()}
+                          </div>
+                          <div className="flex-1">
+                            <p className="font-semibold text-sm text-gray-900 dark:text-white">
+                              {emp.name}
+                            </p>
+                            <p className="text-xs text-gray-500 dark:text-gray-400">{emp.department}</p>
+                          </div>
+                          {selectedEmployee?.id === emp.id && (
+                            <div className="w-2 h-2 bg-cyan-500 dark:bg-purple-400 rounded-full animate-pulse"></div>
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
       </div>
 
       {/* Dashboard */}
