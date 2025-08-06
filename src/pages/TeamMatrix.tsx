@@ -879,7 +879,7 @@ export default function EmployeePerformancePage() {
                             })()}
                           </td>
 
-                          <td className="px-4 py-2 text-gray-700 dark:text-gray-400">
+                          <td className="px-4 py-2 text-gray-700 dark:text-white">
                             {task.comments?.length > 0 ? (
                               <div className="relative group cursor-pointer">
                                 <span className="underline text-blue-500">
