@@ -657,19 +657,19 @@ export default function EmployeePerformancePage() {
                               {task.progress_status}
                             </span>
                           </td>
-                          <td className="px-4 py-2 text-gray-600">
+                          <td className="px-4 py-2 text-gray-300">
                             {task.due_date || "-"}
                           </td>
-                          <td className="px-4 py-2 text-gray-500">
+                          <td className="px-4 py-2 text-gray-300">
                             {task.created_at?.toDate?.().toLocaleString() ||
                               "-"}
                           </td>
-                          <td className="px-4 py-2 text-gray-500">
+                          <td className="px-4 py-2 text-gray-300">
                             {task.progress_updated_at
                               ?.toDate?.()
                               .toLocaleString() || "-"}
                           </td>
-                          <td className="px-4 py-2 text-center text-gray-600">
+                          <td className="px-4 py-2 text-center text-gray-200">
                             {task.reassign_history?.length || 0}
                           </td>
                           <td className="px-4 py-2 text-sm font-medium">
