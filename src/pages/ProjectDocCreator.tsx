@@ -42,6 +42,33 @@ const ProjectDocManager = () => {
   const [previewMode, setPreviewMode] = useState(false);
   const [userEmail, setUserEmail] = useState("");
 
+  // Aggressive warning suppression for ReactQuill
+  useEffect(() => {
+    const originalConsoleWarn = console.warn;
+    const originalConsoleError = console.error;
+
+    console.warn = (...args: any[]) => {
+      const message = String(args[0] || '');
+      if (message.includes('findDOMNode')) {
+        return; // Completely suppress findDOMNode warnings
+      }
+      originalConsoleWarn.apply(console, args);
+    };
+
+    console.error = (...args: any[]) => {
+      const message = String(args[0] || '');
+      if (message.includes('findDOMNode')) {
+        return; // Completely suppress findDOMNode errors
+      }
+      originalConsoleError.apply(console, args);
+    };
+
+    return () => {
+      console.warn = originalConsoleWarn;
+      console.error = originalConsoleError;
+    };
+  }, []);
+
   // Get user email
   useEffect(() => {
     const unsub = auth.onAuthStateChanged((user) => {
