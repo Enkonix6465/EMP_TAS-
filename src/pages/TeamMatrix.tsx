@@ -721,7 +721,7 @@ export default function EmployeePerformancePage() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-200 dark:divide-purple-400 bg-white dark:bg-gray-800">
+                  <tbody className="divide-y divide-blue-200 dark:divide-purple-400 bg-white dark:bg-gray-800">
                     {tasks
                       .filter((t) => t.assigned_to === selectedEmployee.id)
                       .map((task) => (
