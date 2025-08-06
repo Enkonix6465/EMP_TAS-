@@ -104,35 +104,35 @@ function Layout() {
   };
 
   return (
-    <div className="min-h-screen h-screen bg-gradient-to-br from-cyan-50 to-orange-50 dark:bg-gradient-to-br dark:from-purple-900/20 dark:via-purple-800/30 dark:to-purple-900/20 flex overflow-hidden">
+    <div className="min-h-screen h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:bg-gradient-to-br dark:from-black dark:via-gray-900 dark:to-black flex overflow-hidden">
       <FirebaseConnectionStatus />
       {/* Compact Sidebar */}
       <div className={`${
         isSidebarOpen ? "translate-x-0" : "-translate-x-full"
-      } md:translate-x-0 fixed md:static inset-y-0 left-0 z-50 w-[200px] lg:w-[220px] bg-gradient-to-b from-cyan-100/95 to-orange-100/95 dark:bg-gradient-to-b dark:from-black/95 dark:to-black/90 backdrop-blur-xl border-r border-cyan-300 dark:border-purple-500/40 transition-all duration-300 ease-in-out flex flex-col`}>
+      } md:translate-x-0 fixed md:static inset-y-0 left-0 z-50 w-[200px] lg:w-[220px] bg-gradient-to-b from-gray-100/95 to-gray-200/95 dark:bg-gradient-to-b dark:from-black/95 dark:to-gray-900/90 backdrop-blur-xl border-r border-gray-300 dark:border-gray-600/40 transition-all duration-300 ease-in-out flex flex-col`}>
 
         {/* Compact Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-cyan-300 dark:border-purple-500/40 bg-gradient-to-r from-cyan-50 to-orange-50 dark:from-black/95 dark:to-black/90">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-gray-300 dark:border-gray-600/40 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-black/95 dark:to-gray-900/90">
           <div className="relative workspace-dropdown">
             <button
               onClick={() => setWorkspaceOpen(!workspaceOpen)}
-              className="flex items-center gap-2 hover:bg-gray-100 dark:hover:bg-purple-500/20 rounded-lg px-3 py-2 transition-all duration-200"
+              className="flex items-center gap-2 hover:bg-gray-100 dark:hover:bg-gray-700/20 rounded-lg px-3 py-2 transition-all duration-200"
             >
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-gradient-to-r from-cyan-500 to-orange-500 dark:from-purple-500 dark:to-purple-600 rounded-lg flex items-center justify-center">
+                <div className="w-8 h-8 bg-gradient-to-r from-gray-600 to-gray-700 dark:from-gray-700 dark:to-gray-800 rounded-lg flex items-center justify-center">
                   <Zap className="w-4 h-4 text-white" />
                 </div>
-                <span className="text-base font-bold bg-gradient-to-r from-cyan-600 to-orange-600 dark:from-purple-400 dark:to-purple-300 bg-clip-text text-transparent">TAS Enkonix</span>
+                <span className="text-base font-bold bg-gradient-to-r from-gray-700 to-gray-800 dark:from-gray-300 dark:to-gray-200 bg-clip-text text-transparent">TAS Enkonix</span>
               </div>
-              <ChevronDown className="w-4 h-4 text-gray-400 dark:text-purple-300" />
+              <ChevronDown className="w-4 h-4 text-gray-400 dark:text-gray-300" />
             </button>
             {workspaceOpen && (
-              <div className="absolute top-full left-0 mt-1 w-44 bg-white dark:bg-black/95 border border-gray-200 dark:border-purple-500/30 rounded-lg backdrop-blur-xl z-[9999] p-2">
+              <div className="absolute top-full left-0 mt-1 w-44 bg-white dark:bg-black/95 border border-gray-200 dark:border-gray-600/30 rounded-lg backdrop-blur-xl z-[9999] p-2">
                 <div className="space-y-1">
-                  <div className="px-2 py-1 text-xs font-medium text-gray-700 dark:text-purple-200">Workspaces</div>
+                  <div className="px-2 py-1 text-xs font-medium text-gray-700 dark:text-gray-200">Workspaces</div>
                   <button
                     onClick={() => setWorkspaceOpen(false)}
-                    className="w-full text-left px-2 py-1 text-xs hover:bg-gray-100 dark:hover:bg-purple-500/20 rounded dark:text-purple-200"
+                    className="w-full text-left px-2 py-1 text-xs hover:bg-gray-100 dark:hover:bg-gray-700/20 rounded dark:text-gray-200"
                   >
                     + Create workspace
                   </button>
@@ -409,7 +409,7 @@ function Layout() {
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Compact Top Header */}
-        <header className="bg-gradient-to-r from-cyan-100/95 to-orange-100/95 dark:bg-gradient-to-r dark:from-black/95 dark:to-black/90 backdrop-blur-xl border-b border-cyan-300 dark:border-purple-500/40 px-4 py-2 shadow-lg shadow-cyan-500/20 dark:shadow-purple-500/20 relative z-dropdown">
+        <header className="bg-gradient-to-r from-gray-100/95 to-gray-200/95 dark:bg-gradient-to-r dark:from-black/95 dark:to-gray-900/90 backdrop-blur-xl border-b border-gray-300 dark:border-gray-600/40 px-4 py-2 shadow-lg shadow-gray-500/20 dark:shadow-gray-700/20 relative z-dropdown">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <button
@@ -597,7 +597,7 @@ function Layout() {
         </header>
 
         {/* Page Content */}
-        <main className="flex-1 flex flex-col min-h-0 bg-stone-50/50 dark:bg-gradient-to-br dark:from-black/90 dark:via-black/80 dark:to-black/90 m-2 rounded-xl backdrop-blur-sm border dark:border-purple-500/20">
+        <main className="flex-1 flex flex-col min-h-0 bg-gray-50/50 dark:bg-gradient-to-br dark:from-black/90 dark:via-gray-900/80 dark:to-black/90 m-2 rounded-xl backdrop-blur-sm border dark:border-gray-600/20">
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}
