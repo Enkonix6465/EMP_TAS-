@@ -871,7 +871,7 @@ export default function EmployeePerformancePage() {
                                   <span className={`${colorClass}`}>
                                     {score}
                                   </span>
-                                  <div className="absolute z-50 hidden group-hover:block bg-white/95 dark:bg-gray-800/95 border-2 border-cyan-300/50 dark:border-gray-600 shadow-lg rounded-lg px-4 py-2 text-xs max-w-xs w-fit min-w-[200px] whitespace-pre-wrap left-1/2 -translate-x-1/2 top-full mt-2 transition-all duration-200">
+                                  <div className="absolute z-50 hidden group-hover:block bg-white dark:bg-gray-800 border border-gray-200 dark:border-purple-400 shadow-lg rounded-lg px-4 py-2 text-xs max-w-xs w-fit min-w-[200px] whitespace-pre-wrap left-1/2 -translate-x-1/2 top-full mt-2 transition-all duration-200">
                                     {explanation}
                                   </div>
                                 </div>
