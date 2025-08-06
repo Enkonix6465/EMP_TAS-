@@ -485,7 +485,7 @@ export default function EmployeePerformancePage() {
           <div className="col-span-1 md:col-span-3 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-lg p-6 space-y-6">
         {selectedEmployee ? (
           <>
-            <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-gray-100 to-gray-200 dark:bg-gray-900/90 rounded-xl border-2 border-gray-300/50 dark:border-gray-700 shadow-lg">
+            <div className="flex items-center gap-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-xl border border-gray-200 dark:border-gray-600 shadow-md">
               <div className="w-16 h-16 bg-gradient-to-r from-gray-600 to-gray-700 dark:from-gray-700 dark:to-gray-800 rounded-full flex items-center justify-center text-white font-bold text-xl">
                 {selectedEmployee.name.charAt(0).toUpperCase()}
               </div>
