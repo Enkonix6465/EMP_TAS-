@@ -537,7 +537,7 @@ export default function EmployeePerformancePage() {
 
             {/* Completion Bars */}
             <div className="space-y-4">
-              <p className="text-sm font-semibold text-gray-600">
+              <p className="text-sm font-semibold text-gray-800 dark:text-gray-300">
                 Completion Rate
               </p>
               <div className="w-full bg-gray-200 h-4 rounded-full">
