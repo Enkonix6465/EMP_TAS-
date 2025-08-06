@@ -422,10 +422,26 @@ export default function EmployeePerformancePage() {
 
   if (noTeam) {
     return (
-      <div className="flex items-center justify-center h-screen">
-        <p className="text-gray-600 dark:text-gray-300 text-lg font-semibold">
-          You are not a team leader.
-        </p>
+      <div className="flex items-center justify-center h-screen bg-gradient-to-br from-cyan-50 via-orange-50 to-cyan-100 dark:bg-gradient-to-br dark:from-purple-900/20 dark:via-purple-800/30 dark:to-purple-900/20">
+        <div className="text-center p-8 bg-white/90 dark:bg-black/95 rounded-xl border-2 border-cyan-200/50 dark:border-purple-500/50 shadow-2xl backdrop-blur-sm">
+          <div className="mb-4">
+            <svg className="w-16 h-16 mx-auto text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <p className="text-gray-600 dark:text-gray-300 text-lg font-semibold mb-2">
+            No Team Data Available
+          </p>
+          <p className="text-sm text-gray-500 dark:text-gray-400 max-w-md mx-auto">
+            This could be because you are not a team leader, or there may be a connection issue. Please check your internet connection and try refreshing the page.
+          </p>
+          <button
+            onClick={() => window.location.reload()}
+            className="mt-4 px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 dark:from-purple-500 dark:to-purple-600 text-white rounded-lg hover:shadow-lg transition-all duration-200"
+          >
+            Refresh Page
+          </button>
+        </div>
       </div>
     );
   }
