@@ -451,8 +451,8 @@ export default function EmployeePerformancePage() {
                       onClick={() => setSelectedEmployee(emp)}
                       className={`p-3 rounded-xl cursor-pointer border-2 transition-all duration-200 ${
                         selectedEmployee?.id === emp.id
-                          ? "bg-gradient-to-r from-cyan-200 to-orange-200 dark:bg-gray-800 border-cyan-500 dark:border-purple-400 shadow-lg transform scale-105 ring-2 ring-cyan-400/50 dark:ring-purple-400/50"
-                          : "bg-white/80 dark:bg-gray-900/60 border-cyan-300/50 dark:border-gray-600 hover:bg-cyan-100 dark:hover:bg-gray-800/80 hover:border-cyan-400 dark:hover:border-purple-500"
+                          ? "bg-gradient-to-r from-cyan-200 to-orange-200 dark:bg-gradient-to-r dark:from-purple-800/90 dark:to-purple-700/90 border-cyan-500 dark:border-purple-400 shadow-lg transform scale-105 ring-2 ring-cyan-400/50 dark:ring-purple-400/50 backdrop-blur-sm"
+                          : "bg-white/80 dark:bg-gray-900/70 border-cyan-300/50 dark:border-purple-600/50 hover:bg-cyan-100 dark:hover:bg-purple-900/60 hover:border-cyan-400 dark:hover:border-purple-500 backdrop-blur-sm"
                       }`}
                     >
                         <div className="flex items-center gap-3">
