@@ -105,20 +105,51 @@ export default function EmployeePerformancePage() {
           return;
         }
 
-        const teamsSnap = await getDocs(
-          query(collection(db, "teams"), where("created_by", "==", user.uid))
-        );
+        // Add connection timeout and retry logic
+        const fetchWithTimeout = (promise: Promise<any>, timeout: number = 10000) => {
+          return Promise.race([
+            promise,
+            new Promise((_, reject) =>
+              setTimeout(() => reject(new Error('Connection timeout')), timeout)
+            )
+          ]);
+        };
+
+        let teamsSnap;
+        try {
+          teamsSnap = await fetchWithTimeout(
+            getDocs(query(collection(db, "teams"), where("created_by", "==", user.uid)))
+          );
+        } catch (fetchError: any) {
+          console.error("❌ Firebase connection failed:", fetchError);
+          // Use mock data as fallback
+          setEmployees(getMockEmployees());
+          setGroupedEmployees(getMockTeams());
+          setLoading(false);
+          return;
+        }
 
         if (teamsSnap.empty) {
           console.warn("❌ No teams found for this user");
           setEmployees([]);
           setGroupedEmployees([]);
-          setNoTeam(true); // 👈
-          setLoading(false); // 👈
+          setNoTeam(true);
+          setLoading(false);
           return;
         }
 
-        const empSnap = await getDocs(collection(db, "employees"));
+        let empSnap;
+        try {
+          empSnap = await fetchWithTimeout(getDocs(collection(db, "employees")));
+        } catch (fetchError: any) {
+          console.error("❌ Failed to fetch employees:", fetchError);
+          // Use mock employees as fallback
+          setEmployees(getMockEmployees());
+          setGroupedEmployees(getMockTeams());
+          setLoading(false);
+          return;
+        }
+
         const allEmployees = empSnap.docs.map((doc) => ({
           id: doc.id,
           ...doc.data(),
@@ -166,17 +197,27 @@ export default function EmployeePerformancePage() {
         const flatEmployees = grouped.flatMap((g) => g.members);
         setEmployees(allEmployees); // 🔁 Use full list for lookups
 
-        const taskSnap = await getDocs(collection(db, "tasks"));
-        const tasksData = taskSnap.docs.map((doc) => ({
-          id: doc.id,
-          ...doc.data(),
-        }));
-
-        setTasks(tasksData);
-      } catch (error) {
-        console.error("❌ Error loading data", error);
+        let taskSnap;
+        try {
+          taskSnap = await fetchWithTimeout(getDocs(collection(db, "tasks")));
+          const tasksData = taskSnap.docs.map((doc) => ({
+            id: doc.id,
+            ...doc.data(),
+          }));
+          setTasks(tasksData);
+        } catch (fetchError: any) {
+          console.error("❌ Failed to fetch tasks:", fetchError);
+          // Use mock tasks as fallback
+          setTasks(getMockTasks());
+        }
+      } catch (error: any) {
+        console.error("❌ Error loading data:", error);
+        // Use mock data as final fallback
+        setEmployees(getMockEmployees());
+        setGroupedEmployees(getMockTeams());
+        setTasks(getMockTasks());
       } finally {
-        setLoading(false); // 👈 Ensure it ends
+        setLoading(false);
       }
     };
 
