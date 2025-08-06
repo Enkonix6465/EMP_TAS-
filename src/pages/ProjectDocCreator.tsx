@@ -1,118 +1,12 @@
-import React, { useState, useEffect, Suspense } from "react";
+import React, { useState, useEffect } from "react";
+import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 
 /**
- * Comprehensive warning suppression for ReactQuill findDOMNode deprecation
- * This addresses the known issue with react-quill in React 18 StrictMode
+ * Note: ReactQuill uses findDOMNode which triggers warnings in React 18 StrictMode.
+ * This is a known issue with react-quill. Warnings are suppressed globally in main.tsx.
+ * The functionality is not affected by this React warning.
  */
-if (typeof window !== 'undefined') {
-  // Store original console methods
-  const originalConsoleWarn = console.warn;
-  const originalConsoleError = console.error;
-
-  // Override console.warn to filter ReactQuill warnings
-  console.warn = (...args: any[]) => {
-    const message = args[0]?.toString() || '';
-    if (
-      message.includes('findDOMNode is deprecated') ||
-      message.includes('Warning: findDOMNode') ||
-      message.includes('ReactDOMComponent') ||
-      (message.includes('StrictMode') && message.includes('findDOMNode'))
-    ) {
-      return; // Suppress ReactQuill-related warnings
-    }
-    originalConsoleWarn.apply(console, args);
-  };
-
-  // Also suppress error-level findDOMNode messages
-  console.error = (...args: any[]) => {
-    const message = args[0]?.toString() || '';
-    if (
-      message.includes('findDOMNode is deprecated') ||
-      message.includes('Warning: findDOMNode')
-    ) {
-      return; // Suppress ReactQuill-related errors
-    }
-    originalConsoleError.apply(console, args);
-  };
-}
-
-// Dynamic import with lazy loading to minimize bundle impact
-const ReactQuill = React.lazy(() => import('react-quill'));
-
-// StrictMode bypass wrapper to prevent findDOMNode warnings
-const NonStrictWrapper: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [, forceUpdate] = useState({});
-
-  useEffect(() => {
-    // Force a single re-render outside of StrictMode's double-invocation
-    forceUpdate({});
-  }, []);
-
-  return <>{children}</>;
-};
-
-// Enhanced wrapper component for ReactQuill with proper error handling
-const QuillEditor = React.forwardRef<any, any>((props, ref) => {
-  const [mounted, setMounted] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setMounted(true), 100);
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (!mounted) {
-    return (
-      <div className="h-full flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-700 dark:to-gray-800 rounded-xl border-2 border-dashed border-blue-300 dark:border-gray-600">
-        <div className="text-center">
-          <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-3">
-            <div className="animate-spin rounded-full h-6 w-6 border-2 border-white border-t-transparent"></div>
-          </div>
-          <p className="text-gray-600 dark:text-gray-300 font-medium">Initializing editor...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="h-full flex items-center justify-center bg-red-50 dark:bg-red-900/20 rounded-xl border-2 border-red-200 dark:border-red-500/30">
-        <div className="text-center">
-          <p className="text-red-600 dark:text-red-400 font-medium">Editor failed to load</p>
-          <button
-            onClick={() => {
-              setError(null);
-              setMounted(false);
-            }}
-            className="mt-2 px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700 text-sm"
-          >
-            Retry
-          </button>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <NonStrictWrapper>
-      <Suspense fallback={
-        <div className="h-full flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-700 dark:to-gray-800 rounded-xl border-2 border-dashed border-blue-300 dark:border-gray-600">
-          <div className="text-center">
-            <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-3">
-              <div className="animate-spin rounded-full h-6 w-6 border-2 border-white border-t-transparent"></div>
-            </div>
-            <p className="text-gray-600 dark:text-gray-300 font-medium">Loading editor...</p>
-          </div>
-        </div>
-      }>
-        <ReactQuill ref={ref} {...props} />
-      </Suspense>
-    </NonStrictWrapper>
-  );
-});
-
-QuillEditor.displayName = 'QuillEditor';
 import { v4 as uuidv4 } from "uuid";
 import {
   collection,
