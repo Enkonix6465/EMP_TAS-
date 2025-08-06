@@ -630,21 +630,51 @@ export default function EmployeePerformancePage() {
             </div>
 
             {/* Date Wise Chart */}
-            <div className="bg-gradient-to-r from-cyan-50 to-orange-50 dark:bg-gray-900/80 p-4 rounded-xl border-2 border-cyan-200/50 dark:border-purple-500/50 shadow-lg backdrop-blur-sm">
-              <h3 className="font-semibold text-lg mb-4 text-gray-900 dark:text-white flex items-center gap-2">
+            <div className="relative bg-gradient-to-br from-orange-50/90 via-cyan-50/80 to-orange-100/90 dark:bg-gradient-to-br dark:from-indigo-900/90 dark:via-purple-800/85 dark:to-purple-900/90 p-6 rounded-2xl border-2 border-orange-200/60 dark:border-purple-500/60 shadow-xl dark:shadow-purple-900/40 backdrop-blur-md overflow-hidden">
+              {/* Background decoration */}
+              <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent dark:from-purple-400/5 dark:to-indigo-600/10 pointer-events-none"></div>
+              <div className="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-br from-orange-300/20 to-cyan-300/20 dark:from-indigo-500/20 dark:to-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+              <h3 className="relative font-bold text-lg mb-6 text-gray-900 dark:text-white flex items-center gap-2 drop-shadow-sm">
                 📈 Date-wise Performance
               </h3>
-              <ResponsiveContainer width="100%" height={300}>
-                <LineChart data={dateChartData}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="date" />
-                  <YAxis />
-                  <Tooltip />
-                  <Legend />
-                  <Line type="monotone" dataKey="Completed" stroke="#06b6d4" strokeWidth={3} className="dark:stroke-purple-400" />
-                  <Line type="monotone" dataKey="Reassigned" stroke="#fb923c" strokeWidth={3} className="dark:stroke-purple-300" />
-                </LineChart>
-              </ResponsiveContainer>
+              <div className="relative bg-white/70 dark:bg-black/30 rounded-xl p-4 border border-orange-200/30 dark:border-purple-500/30 backdrop-blur-sm">
+                <ResponsiveContainer width="100%" height={300}>
+                  <LineChart data={dateChartData}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" className="dark:stroke-purple-500/30" />
+                    <XAxis dataKey="date" stroke="#6b7280" className="dark:stroke-purple-300" />
+                    <YAxis stroke="#6b7280" className="dark:stroke-purple-300" />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                        border: '1px solid #e5e7eb',
+                        borderRadius: '8px',
+                        boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+                      }}
+                      className="dark:[&>div]:!bg-purple-900/95 dark:[&>div]:!border-purple-500/50 dark:[&>div]:!text-white"
+                    />
+                    <Legend />
+                    <Line
+                      type="monotone"
+                      dataKey="Completed"
+                      stroke="#06b6d4"
+                      strokeWidth={3}
+                      className="dark:stroke-purple-400"
+                      dot={{ fill: '#06b6d4', strokeWidth: 2, r: 4 }}
+                      activeDot={{ r: 6, stroke: '#06b6d4', strokeWidth: 2 }}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="Reassigned"
+                      stroke="#fb923c"
+                      strokeWidth={3}
+                      className="dark:stroke-purple-300"
+                      dot={{ fill: '#fb923c', strokeWidth: 2, r: 4 }}
+                      activeDot={{ r: 6, stroke: '#fb923c', strokeWidth: 2 }}
+                    />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
             </div>
 
             {/* Task Detail Table */}
