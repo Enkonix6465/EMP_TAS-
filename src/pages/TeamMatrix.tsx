@@ -105,9 +105,16 @@ export default function EmployeePerformancePage() {
           return;
         }
 
-        const teamsSnap = await getDocs(
+        // Add timeout to detect connection issues
+        const timeoutPromise = new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('Firebase connection timeout')), 10000)
+        );
+
+        const teamsPromise = getDocs(
           query(collection(db, "teams"), where("created_by", "==", user.uid))
         );
+
+        const teamsSnap = await Promise.race([teamsPromise, timeoutPromise]) as any;
 
         if (teamsSnap.empty) {
           console.warn("❌ No teams found for this user");
@@ -173,8 +180,21 @@ export default function EmployeePerformancePage() {
         }));
 
         setTasks(tasksData);
-      } catch (error) {
+      } catch (error: any) {
         console.error("❌ Error loading data", error);
+
+        // Provide fallback data for offline/connection issues
+        if (error.message?.includes('Failed to fetch') ||
+            error.message?.includes('timeout') ||
+            error.code === 'unavailable') {
+          console.warn("🔌 Firebase connection issue detected, using fallback data");
+
+          // Set fallback empty state with message
+          setGroupedEmployees([]);
+          setEmployees([]);
+          setTasks([]);
+          setNoTeam(true);
+        }
       } finally {
         setLoading(false); // 👈 Ensure it ends
       }
