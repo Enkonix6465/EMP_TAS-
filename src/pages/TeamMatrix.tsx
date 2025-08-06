@@ -599,20 +599,34 @@ export default function EmployeePerformancePage() {
 
             {/* Month Wise Tasks Chart */}
             <div className="bg-gradient-to-r from-cyan-50 to-orange-50 dark:bg-gray-900/80 p-4 rounded-xl border-2 border-cyan-200/50 dark:border-purple-500/50 shadow-lg backdrop-blur-sm">
-              <h3 className="font-semibold text-lg mb-4 text-gray-900 dark:text-white flex items-center gap-2">
+              {/* Background decoration */}
+              <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent dark:from-purple-400/5 dark:to-purple-600/10 pointer-events-none"></div>
+              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-cyan-300/20 to-orange-300/20 dark:from-purple-500/20 dark:to-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+              <h3 className="relative font-bold text-lg mb-6 text-gray-900 dark:text-white flex items-center gap-2 drop-shadow-sm">
                 📊 Month-wise Task Summary
               </h3>
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={monthChartData}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="month" />
-                  <YAxis />
-                  <Tooltip />
-                  <Legend />
-                  <Bar dataKey="Completed" fill="#06b6d4" className="dark:fill-purple-500" />
-                  <Bar dataKey="Reassigned" fill="#fb923c" className="dark:fill-purple-400" />
-                </BarChart>
-              </ResponsiveContainer>
+              <div className="relative bg-white/70 dark:bg-black/30 rounded-xl p-4 border border-cyan-200/30 dark:border-purple-500/30 backdrop-blur-sm">
+                <ResponsiveContainer width="100%" height={300}>
+                  <BarChart data={monthChartData}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" className="dark:stroke-purple-500/30" />
+                    <XAxis dataKey="month" stroke="#6b7280" className="dark:stroke-purple-300" />
+                    <YAxis stroke="#6b7280" className="dark:stroke-purple-300" />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                        border: '1px solid #e5e7eb',
+                        borderRadius: '8px',
+                        boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
+                      }}
+                      className="dark:[&>div]:!bg-purple-900/95 dark:[&>div]:!border-purple-500/50 dark:[&>div]:!text-white"
+                    />
+                    <Legend />
+                    <Bar dataKey="Completed" fill="#06b6d4" className="dark:fill-purple-500" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="Reassigned" fill="#fb923c" className="dark:fill-purple-400" radius={[4, 4, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
             </div>
 
             {/* Date Wise Chart */}
