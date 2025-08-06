@@ -105,7 +105,7 @@ const CustomTooltip = ({ performanceData, children }) => {
       {show && (
         <div className="absolute z-50 top-full left-1/2 -translate-x-1/2 mt-2 w-[320px] whitespace-pre-line text-sm p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-purple-400 rounded-xl shadow-xl">
           <div className="font-semibold mb-2">
-            ⭐️ Performance Score Breakdown
+            ��️ Performance Score Breakdown
           </div>
           <div className="space-y-1 text-gray-800 dark:text-gray-200">
             <p>
@@ -725,7 +725,7 @@ export default function EmployeePerformancePage() {
                     {tasks
                       .filter((t) => t.assigned_to === selectedEmployee.id)
                       .map((task) => (
-                        <tr key={task.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
+                        <tr key={task.id} className="hover:bg-gradient-to-r hover:from-blue-50 hover:to-orange-50 dark:hover:bg-gray-700">
                           <td className="px-4 py-2 font-medium text-gray-900 dark:text-white">
                             {task.task_id}
                           </td>
