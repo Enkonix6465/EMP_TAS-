@@ -37,7 +37,7 @@ interface Task {
 
 const Calendar = () => {
   const [currentDate, setCurrentDate] = useState(dayjs());
-  const [viewMode, setViewMode] = useState<"month" | "week" | "table">("month");
+  const [viewMode, setViewMode] = useState<"month" | "week">("month");
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
