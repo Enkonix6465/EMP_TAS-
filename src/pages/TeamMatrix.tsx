@@ -440,7 +440,7 @@ export default function EmployeePerformancePage() {
                     👤 Lead: {team.teamLead}
                   </p>
                   <p className="text-xs text-cyan-600 dark:text-purple-300">
-                    ��� {teamTasks[team.teamId] || 0} tasks
+                    📋 {teamTasks[team.teamId] || 0} tasks
                   </p>
                 </div>
 
@@ -589,7 +589,7 @@ export default function EmployeePerformancePage() {
 
             {/* Task Detail Table */}
             <div>
-              <h3 className="font-semibold text-lg mb-4 text-white flex items-center gap-2">
+              <h3 className="font-semibold text-lg mb-4 text-gray-900 dark:text-white flex items-center gap-2">
                 📋 Detailed Task Information
               </h3>
               <div className="overflow-x-auto max-h-[400px] border rounded shadow-inner">
@@ -849,7 +849,7 @@ export default function EmployeePerformancePage() {
                                     overdueRatio * 100
                                   ).toFixed(
                                     1
-                                  )}% beyond deadline).\nSignificant delay �� strongly affects productivity score.`;
+                                  )}% beyond deadline).\nSignificant delay — strongly affects productivity score.`;
                                 }
                               }
 
