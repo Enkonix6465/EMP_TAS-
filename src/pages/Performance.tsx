@@ -64,56 +64,56 @@ const CustomTooltip = ({ performanceData, children }) => {
     >
       {children}
       {show && (
-        <div className="absolute z-50 top-full left-1/2 -translate-x-1/2 mt-2 w-[350px] p-6 bg-gradient-to-br from-white via-blue-50 to-purple-50 border border-blue-200 rounded-2xl shadow-2xl backdrop-blur-md">
+        <div className="absolute z-50 top-full left-1/2 -translate-x-1/2 mt-2 w-[350px] p-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-2xl shadow-2xl">
           <div className="flex items-center gap-2 mb-4">
-            <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+            <div className="w-8 h-8 bg-blue-600 dark:bg-blue-500 rounded-full flex items-center justify-center">
               <Sparkles className="w-4 h-4 text-white" />
             </div>
-            <span className="font-bold text-gray-800 text-lg">Performance Breakdown</span>
+            <span className="font-bold text-gray-800 dark:text-white text-lg">Performance Breakdown</span>
           </div>
-          <div className="space-y-3 text-gray-700">
-            <div className="flex items-center justify-between p-2 bg-blue-50 rounded-lg">
+          <div className="space-y-3 text-gray-700 dark:text-gray-300">
+            <div className="flex items-center justify-between p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
               <div className="flex items-center gap-2">
-                <Brain className="w-4 h-4 text-blue-600" />
+                <Brain className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 <span className="font-medium">Productivity Score</span>
               </div>
-              <span className="font-bold text-blue-600">{performanceData?.productivityScore ?? "0"}/100</span>
+              <span className="font-bold text-blue-600 dark:text-blue-400">{performanceData?.productivityScore ?? "0"}/100</span>
             </div>
-            <div className="flex items-center justify-between p-2 bg-green-50 rounded-lg">
+            <div className="flex items-center justify-between p-2 bg-green-50 dark:bg-green-900/20 rounded-lg">
               <div className="flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-green-600" />
+                <CheckCircle className="w-4 h-4 text-green-600 dark:text-green-400" />
                 <span className="font-medium">Completion Rate</span>
               </div>
-              <span className="font-bold text-green-600">{performanceData?.completionRate?.toFixed(1) ?? "0.0"}%</span>
+              <span className="font-bold text-green-600 dark:text-green-400">{performanceData?.completionRate?.toFixed(1) ?? "0.0"}%</span>
             </div>
-            <div className="flex items-center justify-between p-2 bg-amber-50 rounded-lg">
+            <div className="flex items-center justify-between p-2 bg-amber-50 dark:bg-amber-900/20 rounded-lg">
               <div className="flex items-center gap-2">
-                <Timer className="w-4 h-4 text-amber-600" />
+                <Timer className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                 <span className="font-medium">On-Time Delivery</span>
               </div>
-              <span className="font-bold text-amber-600">{performanceData?.onTimeRate?.toFixed(1) ?? "0.0"}%</span>
+              <span className="font-bold text-amber-600 dark:text-amber-400">{performanceData?.onTimeRate?.toFixed(1) ?? "0.0"}%</span>
             </div>
-            <div className="flex items-center justify-between p-2 bg-purple-50 rounded-lg">
+            <div className="flex items-center justify-between p-2 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
               <div className="flex items-center gap-2">
-                <Star className="w-4 h-4 text-purple-600" />
+                <Star className="w-4 h-4 text-purple-600 dark:text-purple-400" />
                 <span className="font-medium">Review Score</span>
               </div>
-              <span className="font-bold text-purple-600">{performanceData?.reviewScore ?? "0"}/100</span>
+              <span className="font-bold text-purple-600 dark:text-purple-400">{performanceData?.reviewScore ?? "0"}/100</span>
             </div>
-            <div className="flex items-center justify-between p-2 bg-indigo-50 rounded-lg">
+            <div className="flex items-center justify-between p-2 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg">
               <div className="flex items-center gap-2">
-                <Users className="w-4 h-4 text-indigo-600" />
+                <Users className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <span className="font-medium">HR Score</span>
               </div>
-              <span className="font-bold text-indigo-600">
+              <span className="font-bold text-indigo-600 dark:text-indigo-400">
                 {performanceData?.hrFeedbackScore !== undefined
                   ? Number(performanceData.hrFeedbackScore).toFixed(1)
                   : "0.0"}/100
               </span>
             </div>
           </div>
-          <div className="mt-4 pt-4 border-t border-gray-200">
-            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg text-white">
+          <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-600">
+            <div className="flex items-center justify-between p-3 bg-blue-600 dark:bg-blue-500 rounded-lg text-white">
               <div className="flex items-center gap-2">
                 <Trophy className="w-5 h-5" />
                 <span className="font-bold">Final Score</span>
@@ -385,22 +385,22 @@ export default function EmployeePerformancePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-indigo-100 flex items-center justify-center">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
           <div className="relative">
-            <div className="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full animate-pulse"></div>
-            <div className="absolute inset-0 w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full animate-ping opacity-75"></div>
-            <div className="absolute inset-2 w-16 h-16 bg-white rounded-full flex items-center justify-center">
-              <Activity className="w-8 h-8 text-blue-600 animate-bounce" />
+            <div className="w-20 h-20 bg-blue-600 dark:bg-blue-500 rounded-full animate-pulse"></div>
+            <div className="absolute inset-0 w-20 h-20 bg-blue-600 dark:bg-blue-500 rounded-full animate-ping opacity-75"></div>
+            <div className="absolute inset-2 w-16 h-16 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center">
+              <Activity className="w-8 h-8 text-blue-600 dark:text-blue-400 animate-bounce" />
             </div>
           </div>
-          <p className="mt-4 text-xl font-semibold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          <p className="mt-4 text-xl font-semibold text-gray-900 dark:text-white">
             Loading your performance data...
           </p>
           <div className="mt-2 flex items-center justify-center gap-1">
             <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce"></div>
-            <div className="w-2 h-2 bg-purple-500 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-            <div className="w-2 h-2 bg-indigo-500 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+            <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+            <div className="w-2 h-2 bg-blue-700 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
           </div>
         </div>
       </div>
@@ -409,13 +409,13 @@ export default function EmployeePerformancePage() {
 
   if (noTeam) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center max-w-md mx-auto p-8">
-          <div className="w-24 h-24 bg-gradient-to-r from-gray-400 to-gray-500 rounded-full flex items-center justify-center mx-auto mb-6">
+          <div className="w-24 h-24 bg-gray-500 dark:bg-gray-600 rounded-full flex items-center justify-center mx-auto mb-6">
             <Users className="w-12 h-12 text-white" />
           </div>
-          <h2 className="text-2xl font-bold text-gray-800 mb-4">No Team Access</h2>
-          <p className="text-gray-600 text-lg">
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-white mb-4">No Team Access</h2>
+          <p className="text-gray-600 dark:text-gray-400 text-lg">
             You are not currently assigned to any team. Please contact your administrator for team access.
           </p>
         </div>
@@ -426,32 +426,32 @@ export default function EmployeePerformancePage() {
   const StatCard = ({ label, value, color = "blue", tooltip, icon: Icon, trend, change }) => {
     const colorSchemes = {
       blue: {
-        bg: "bg-gradient-to-br from-blue-50 to-blue-100",
-        border: "border-blue-200",
-        text: "text-blue-700",
-        icon: "bg-gradient-to-r from-blue-500 to-blue-600",
-        accent: "text-blue-600"
+        bg: "bg-blue-50 dark:bg-blue-900/20",
+        border: "border-blue-200 dark:border-blue-800",
+        text: "text-blue-700 dark:text-blue-300",
+        icon: "bg-blue-600 dark:bg-blue-500",
+        accent: "text-blue-600 dark:text-blue-400"
       },
       green: {
-        bg: "bg-gradient-to-br from-green-50 to-emerald-100",
-        border: "border-green-200",
-        text: "text-green-700",
-        icon: "bg-gradient-to-r from-green-500 to-emerald-600",
-        accent: "text-green-600"
+        bg: "bg-green-50 dark:bg-green-900/20",
+        border: "border-green-200 dark:border-green-800",
+        text: "text-green-700 dark:text-green-300",
+        icon: "bg-green-600 dark:bg-green-500",
+        accent: "text-green-600 dark:text-green-400"
       },
       yellow: {
-        bg: "bg-gradient-to-br from-amber-50 to-yellow-100",
-        border: "border-amber-200",
-        text: "text-amber-700",
-        icon: "bg-gradient-to-r from-amber-500 to-yellow-600",
-        accent: "text-amber-600"
+        bg: "bg-amber-50 dark:bg-amber-900/20",
+        border: "border-amber-200 dark:border-amber-800",
+        text: "text-amber-700 dark:text-amber-300",
+        icon: "bg-amber-600 dark:bg-amber-500",
+        accent: "text-amber-600 dark:text-amber-400"
       },
       purple: {
-        bg: "bg-gradient-to-br from-purple-50 to-violet-100",
-        border: "border-purple-200",
-        text: "text-purple-700",
-        icon: "bg-gradient-to-r from-purple-500 to-violet-600",
-        accent: "text-purple-600"
+        bg: "bg-purple-50 dark:bg-purple-900/20",
+        border: "border-purple-200 dark:border-purple-800",
+        text: "text-purple-700 dark:text-purple-300",
+        icon: "bg-purple-600 dark:bg-purple-500",
+        accent: "text-purple-600 dark:text-purple-400"
       }
     };
 
@@ -459,7 +459,7 @@ export default function EmployeePerformancePage() {
 
     return (
       <div className="group relative">
-        <div className={`${scheme.bg} ${scheme.border} border-2 rounded-2xl p-6 cursor-default transition-all duration-300 hover:shadow-lg hover:scale-105 hover:-translate-y-1`}>
+        <div className={`${scheme.bg} ${scheme.border} border-2 rounded-2xl p-6 cursor-default transition-all duration-300 hover:shadow-lg hover:scale-105 hover:-translate-y-1 bg-white dark:bg-gray-800`}>
           <div className="flex items-start justify-between">
             <div className="flex-1">
               <div className="flex items-center gap-3 mb-2">
@@ -479,16 +479,16 @@ export default function EmployeePerformancePage() {
                   <span className={`text-sm font-medium ${trend === "up" ? "text-green-500" : "text-red-500"}`}>
                     {change}
                   </span>
-                  <span className="text-xs text-gray-500">vs last month</span>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">vs last month</span>
                 </div>
               )}
             </div>
           </div>
         </div>
         {tooltip && (
-          <div className="absolute z-20 invisible group-hover:visible bg-gray-900 text-white text-sm rounded-lg p-3 bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-64 shadow-xl">
+          <div className="absolute z-20 invisible group-hover:visible bg-gray-900 dark:bg-gray-800 text-white text-sm rounded-lg p-3 bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-64 shadow-xl">
             {tooltip}
-            <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-900"></div>
+            <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-900 dark:border-t-gray-800"></div>
           </div>
         )}
       </div>
@@ -496,42 +496,42 @@ export default function EmployeePerformancePage() {
   };
 
   const getPerformanceLevel = (score) => {
-    if (score >= 90) return { label: "Exceptional", color: "text-emerald-600", bg: "bg-emerald-50" };
-    if (score >= 80) return { label: "Excellent", color: "text-blue-600", bg: "bg-blue-50" };
-    if (score >= 70) return { label: "Good", color: "text-indigo-600", bg: "bg-indigo-50" };
-    if (score >= 60) return { label: "Fair", color: "text-amber-600", bg: "bg-amber-50" };
-    return { label: "Needs Improvement", color: "text-red-600", bg: "bg-red-50" };
+    if (score >= 90) return { label: "Exceptional", color: "text-green-600 dark:text-green-400", bg: "bg-green-50 dark:bg-green-900/20" };
+    if (score >= 80) return { label: "Excellent", color: "text-blue-600 dark:text-blue-400", bg: "bg-blue-50 dark:bg-blue-900/20" };
+    if (score >= 70) return { label: "Good", color: "text-indigo-600 dark:text-indigo-400", bg: "bg-indigo-50 dark:bg-indigo-900/20" };
+    if (score >= 60) return { label: "Fair", color: "text-amber-600 dark:text-amber-400", bg: "bg-amber-50 dark:bg-amber-900/20" };
+    return { label: "Needs Improvement", color: "text-red-600 dark:text-red-400", bg: "bg-red-50 dark:bg-red-900/20" };
   };
 
   const performanceLevel = getPerformanceLevel(performanceData.totalPerformanceScore || 0);
 
   const pieData = [
-    { name: 'Completed', value: performanceData.completed || 0, color: '#10B981' },
+    { name: 'Completed', value: performanceData.completed || 0, color: '#059669' },
     { name: 'Pending', value: (performanceData.total - performanceData.completed) || 0, color: '#6B7280' }
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 p-6">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 p-6">
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Header Section */}
-        <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-white/20">
+        <div className="bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-xl border border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-6">
               <div className="relative">
-                <div className="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-2xl">
+                <div className="w-20 h-20 bg-blue-600 dark:bg-blue-500 rounded-2xl flex items-center justify-center shadow-2xl">
                   <span className="text-2xl font-bold text-white">
                     {selectedEmployee?.name?.charAt(0) || "U"}
                   </span>
                 </div>
-                <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white flex items-center justify-center">
+                <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white dark:border-gray-800 flex items-center justify-center">
                   <div className="w-2 h-2 bg-white rounded-full"></div>
                 </div>
               </div>
               <div>
-                <h1 className="text-3xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
+                <h1 className="text-3xl font-bold text-gray-800 dark:text-white">
                   {selectedEmployee?.name || "Employee"}
                 </h1>
-                <p className="text-lg text-gray-600 mt-1">
+                <p className="text-lg text-gray-600 dark:text-gray-400 mt-1">
                   {selectedEmployee?.department || "Department"}
                 </p>
                 <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium mt-2 ${performanceLevel.bg} ${performanceLevel.color}`}>
@@ -541,11 +541,11 @@ export default function EmployeePerformancePage() {
               </div>
             </div>
             <div className="text-right">
-              <div className="text-sm text-gray-500 mb-1">Overall Performance</div>
-              <div className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              <div className="text-sm text-gray-500 dark:text-gray-400 mb-1">Overall Performance</div>
+              <div className="text-4xl font-bold text-blue-600 dark:text-blue-400">
                 {performanceData.totalPerformanceScore || 0}%
               </div>
-              <div className="flex items-center gap-1 text-sm text-green-600 mt-1">
+              <div className="flex items-center gap-1 text-sm text-green-600 dark:text-green-400 mt-1">
                 <TrendingUp className="w-4 h-4" />
                 <span>+5.2% this month</span>
               </div>
@@ -598,12 +598,12 @@ export default function EmployeePerformancePage() {
         {/* Charts Section */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Completion Overview */}
-          <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-white/20">
+          <div className="bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-xl border border-gray-200 dark:border-gray-700">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl flex items-center justify-center">
+              <div className="w-10 h-10 bg-green-600 dark:bg-green-500 rounded-xl flex items-center justify-center">
                 <BarChart3 className="w-5 h-5 text-white" />
               </div>
-              <h3 className="text-xl font-bold text-gray-800">Task Overview</h3>
+              <h3 className="text-xl font-bold text-gray-800 dark:text-white">Task Overview</h3>
             </div>
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
@@ -629,29 +629,29 @@ export default function EmployeePerformancePage() {
           </div>
 
           {/* Monthly Progress */}
-          <div className="lg:col-span-2 bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-white/20">
+          <div className="lg:col-span-2 bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-xl border border-gray-200 dark:border-gray-700">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
+              <div className="w-10 h-10 bg-blue-600 dark:bg-blue-500 rounded-xl flex items-center justify-center">
                 <Calendar className="w-5 h-5 text-white" />
               </div>
-              <h3 className="text-xl font-bold text-gray-800">Monthly Task Summary</h3>
+              <h3 className="text-xl font-bold text-gray-800 dark:text-white">Monthly Task Summary</h3>
             </div>
             <div className="h-80">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={monthChartData}>
                   <defs>
                     <linearGradient id="completedGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#10B981" stopOpacity={0.8}/>
-                      <stop offset="95%" stopColor="#10B981" stopOpacity={0.1}/>
+                      <stop offset="5%" stopColor="#059669" stopOpacity={0.8}/>
+                      <stop offset="95%" stopColor="#059669" stopOpacity={0.1}/>
                     </linearGradient>
                     <linearGradient id="reassignedGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#F59E0B" stopOpacity={0.8}/>
-                      <stop offset="95%" stopColor="#F59E0B" stopOpacity={0.1}/>
+                      <stop offset="5%" stopColor="#D97706" stopOpacity={0.8}/>
+                      <stop offset="95%" stopColor="#D97706" stopOpacity={0.1}/>
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
-                  <XAxis dataKey="month" stroke="#6B7280" />
-                  <YAxis stroke="#6B7280" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" className="dark:stroke-gray-600" />
+                  <XAxis dataKey="month" stroke="#6B7280" className="dark:stroke-gray-400" />
+                  <YAxis stroke="#6B7280" className="dark:stroke-gray-400" />
                   <Tooltip 
                     contentStyle={{
                       backgroundColor: 'rgba(255, 255, 255, 0.95)',
@@ -659,10 +659,11 @@ export default function EmployeePerformancePage() {
                       borderRadius: '12px',
                       boxShadow: '0 10px 30px rgba(0, 0, 0, 0.1)'
                     }}
+                    labelStyle={{ color: '#374151' }}
                   />
                   <Legend />
-                  <Area type="monotone" dataKey="Completed" stroke="#10B981" fill="url(#completedGradient)" strokeWidth={3} />
-                  <Area type="monotone" dataKey="Reassigned" stroke="#F59E0B" fill="url(#reassignedGradient)" strokeWidth={3} />
+                  <Area type="monotone" dataKey="Completed" stroke="#059669" fill="url(#completedGradient)" strokeWidth={3} />
+                  <Area type="monotone" dataKey="Reassigned" stroke="#D97706" fill="url(#reassignedGradient)" strokeWidth={3} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -670,19 +671,19 @@ export default function EmployeePerformancePage() {
         </div>
 
         {/* Performance Trends */}
-        <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-white/20">
+        <div className="bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-xl border border-gray-200 dark:border-gray-700">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center">
+            <div className="w-10 h-10 bg-indigo-600 dark:bg-indigo-500 rounded-xl flex items-center justify-center">
               <TrendingUp className="w-5 h-5 text-white" />
             </div>
-            <h3 className="text-xl font-bold text-gray-800">Daily Performance Trends</h3>
+            <h3 className="text-xl font-bold text-gray-800 dark:text-white">Daily Performance Trends</h3>
           </div>
           <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={dateChartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
-                <XAxis dataKey="date" stroke="#6B7280" />
-                <YAxis stroke="#6B7280" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" className="dark:stroke-gray-600" />
+                <XAxis dataKey="date" stroke="#6B7280" className="dark:stroke-gray-400" />
+                <YAxis stroke="#6B7280" className="dark:stroke-gray-400" />
                 <Tooltip 
                   contentStyle={{
                     backgroundColor: 'rgba(255, 255, 255, 0.95)',
@@ -690,23 +691,24 @@ export default function EmployeePerformancePage() {
                     borderRadius: '12px',
                     boxShadow: '0 10px 30px rgba(0, 0, 0, 0.1)'
                   }}
+                  labelStyle={{ color: '#374151' }}
                 />
                 <Legend />
                 <Line 
                   type="monotone" 
                   dataKey="Completed" 
-                  stroke="#3B82F6" 
+                  stroke="#2563EB" 
                   strokeWidth={4}
-                  dot={{ r: 6, fill: '#3B82F6' }}
-                  activeDot={{ r: 8, stroke: '#3B82F6', strokeWidth: 2, fill: '#fff' }}
+                  dot={{ r: 6, fill: '#2563EB' }}
+                  activeDot={{ r: 8, stroke: '#2563EB', strokeWidth: 2, fill: '#fff' }}
                 />
                 <Line 
                   type="monotone" 
                   dataKey="Reassigned" 
-                  stroke="#F59E0B" 
+                  stroke="#D97706" 
                   strokeWidth={4}
-                  dot={{ r: 6, fill: '#F59E0B' }}
-                  activeDot={{ r: 8, stroke: '#F59E0B', strokeWidth: 2, fill: '#fff' }}
+                  dot={{ r: 6, fill: '#D97706' }}
+                  activeDot={{ r: 8, stroke: '#D97706', strokeWidth: 2, fill: '#fff' }}
                 />
               </LineChart>
             </ResponsiveContainer>
@@ -714,25 +716,24 @@ export default function EmployeePerformancePage() {
         </div>
 
         {/* Task Details */}
-        <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-white/20">
+        <div className="bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-xl border border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-r from-gray-700 to-gray-900 rounded-xl flex items-center justify-center">
+              <div className="w-10 h-10 bg-gray-700 dark:bg-gray-600 rounded-xl flex items-center justify-center">
                 <Briefcase className="w-5 h-5 text-white" />
               </div>
-              <h3 className="text-xl font-bold text-gray-800">Task Details</h3>
+              <h3 className="text-xl font-bold text-gray-800 dark:text-white">Task Details</h3>
             </div>
-           
           </div>
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-gray-200">
-                  <th className="text-left p-4 font-semibold text-gray-700">Task</th>
-                  <th className="text-left p-4 font-semibold text-gray-700">Status</th>
-                  <th className="text-left p-4 font-semibold text-gray-700">Due Date</th>
-                  <th className="text-left p-4 font-semibold text-gray-700">Progress</th>
-                  <th className="text-left p-4 font-semibold text-gray-700">Review</th>
+                <tr className="border-b border-gray-200 dark:border-gray-700">
+                  <th className="text-left p-4 font-semibold text-gray-700 dark:text-gray-300">Task</th>
+                  <th className="text-left p-4 font-semibold text-gray-700 dark:text-gray-300">Status</th>
+                  <th className="text-left p-4 font-semibold text-gray-700 dark:text-gray-300">Due Date</th>
+                  <th className="text-left p-4 font-semibold text-gray-700 dark:text-gray-300">Progress</th>
+                  <th className="text-left p-4 font-semibold text-gray-700 dark:text-gray-300">Review</th>
                 </tr>
               </thead>
               <tbody>
@@ -740,29 +741,29 @@ export default function EmployeePerformancePage() {
                   .filter((t) => t.assigned_to === selectedEmployee?.id)
                   .slice(0, 5)
                   .map((task, index) => (
-                    <tr key={task.id} className="border-b border-gray-100 hover:bg-gray-50/50 transition-colors">
+                    <tr key={task.id} className="border-b border-gray-100 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
                       <td className="p-4">
                         <div>
-                          <div className="font-medium text-gray-900">{task.title || "Untitled"}</div>
-                          <div className="text-sm text-gray-500">{task.ticket_id || "No ID"}</div>
+                          <div className="font-medium text-gray-900 dark:text-white">{task.title || "Untitled"}</div>
+                          <div className="text-sm text-gray-500 dark:text-gray-400">{task.ticket_id || "No ID"}</div>
                         </div>
                       </td>
                       <td className="p-4">
                         <span className={`px-3 py-1 rounded-full text-xs font-medium ${
                           task.progress_status === "completed"
-                            ? "bg-green-100 text-green-800"
+                            ? "bg-green-100 dark:bg-green-900/20 text-green-800 dark:text-green-400"
                             : task.progress_status === "in_progress"
-                            ? "bg-blue-100 text-blue-800"
-                            : "bg-gray-100 text-gray-800"
+                            ? "bg-blue-100 dark:bg-blue-900/20 text-blue-800 dark:text-blue-400"
+                            : "bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-300"
                         }`}>
                           {task.progress_status || "pending"}
                         </span>
                       </td>
-                      <td className="p-4 text-gray-600">
+                      <td className="p-4 text-gray-600 dark:text-gray-400">
                         {task.due_date ? new Date(task.due_date).toLocaleDateString() : "No due date"}
                       </td>
                       <td className="p-4">
-                        <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                           <div 
                             className={`h-2 rounded-full ${
                               task.progress_status === "completed" 
@@ -789,7 +790,7 @@ export default function EmployeePerformancePage() {
                               className={`w-4 h-4 ${
                                 i < (task.reviewpoints || 0) / 20 
                                   ? "text-yellow-400 fill-current" 
-                                  : "text-gray-300"
+                                  : "text-gray-300 dark:text-gray-600"
                               }`} 
                             />
                           ))}
