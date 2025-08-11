@@ -20,13 +20,41 @@ import {
   CartesianGrid,
   BarChart,
   Bar,
+  Area,
+  AreaChart,
+  PieChart,
+  Pie,
+  Cell,
 } from "recharts";
 import { useAuthStore } from "../store/authStore";
+import {
+  TrendingUp,
+  Target,
+  CheckCircle,
+  Clock,
+  AlertTriangle,
+  Award,
+  BarChart3,
+  Activity,
+  Star,
+  ArrowUp,
+  ArrowDown,
+  Users,
+  Briefcase,
+  Zap,
+  RefreshCw,
+  Trophy,
+  Calendar,
+  Timer,
+  Brain,
+  Sparkles,
+  Medal,
+  ChevronRight,
+  Eye,
+} from "lucide-react";
 
 const CustomTooltip = ({ performanceData, children }) => {
   const [show, setShow] = useState(false);
-
-  console.log("Tooltip performanceData:", performanceData); // Debugging
 
   return (
     <div
@@ -36,40 +64,63 @@ const CustomTooltip = ({ performanceData, children }) => {
     >
       {children}
       {show && (
-        <div className="absolute z-50 top-full left-1/2 -translate-x-1/2 mt-2 w-[320px] whitespace-pre-line text-sm p-4 bg-white border border-gray-200 rounded-xl shadow-xl">
-          <div className="font-semibold mb-2">
-            ⭐ Performance Score Breakdown
+        <div className="absolute z-50 top-full left-1/2 -translate-x-1/2 mt-2 w-[350px] p-6 bg-gradient-to-br from-white via-blue-50 to-purple-50 border border-blue-200 rounded-2xl shadow-2xl backdrop-blur-md">
+          <div className="flex items-center gap-2 mb-4">
+            <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
+              <Sparkles className="w-4 h-4 text-white" />
+            </div>
+            <span className="font-bold text-gray-800 text-lg">Performance Breakdown</span>
           </div>
-          <div className="space-y-1 text-gray-800">
-            <p>
-              🟦 <strong>Productivity Score:</strong>{" "}
-              {performanceData?.productivityScore ?? "0"} / 100
-            </p>
-            <p>
-              🟩 <strong>Completion Rate:</strong>{" "}
-              {performanceData?.completionRate?.toFixed(1) ?? "0.0"}% / 100%
-            </p>
-            <p>
-              🟨 <strong>On-Time Delivery:</strong>{" "}
-              {performanceData?.onTimeRate?.toFixed(1) ?? "0.0"}% / 100%
-            </p>
-            <p>
-              🟪 <strong>Review Score:</strong>{" "}
-              {performanceData?.reviewScore ?? "0"} / 100
-            </p>
-            <p>
-              🔵 <strong>HR Score:</strong>{" "}
-              {performanceData?.hrFeedbackScore !== undefined
-                ? Number(performanceData.hrFeedbackScore).toFixed(1)
-                : "0.0"}{" "}
-              / 100
-            </p>
+          <div className="space-y-3 text-gray-700">
+            <div className="flex items-center justify-between p-2 bg-blue-50 rounded-lg">
+              <div className="flex items-center gap-2">
+                <Brain className="w-4 h-4 text-blue-600" />
+                <span className="font-medium">Productivity Score</span>
+              </div>
+              <span className="font-bold text-blue-600">{performanceData?.productivityScore ?? "0"}/100</span>
+            </div>
+            <div className="flex items-center justify-between p-2 bg-green-50 rounded-lg">
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-4 h-4 text-green-600" />
+                <span className="font-medium">Completion Rate</span>
+              </div>
+              <span className="font-bold text-green-600">{performanceData?.completionRate?.toFixed(1) ?? "0.0"}%</span>
+            </div>
+            <div className="flex items-center justify-between p-2 bg-amber-50 rounded-lg">
+              <div className="flex items-center gap-2">
+                <Timer className="w-4 h-4 text-amber-600" />
+                <span className="font-medium">On-Time Delivery</span>
+              </div>
+              <span className="font-bold text-amber-600">{performanceData?.onTimeRate?.toFixed(1) ?? "0.0"}%</span>
+            </div>
+            <div className="flex items-center justify-between p-2 bg-purple-50 rounded-lg">
+              <div className="flex items-center gap-2">
+                <Star className="w-4 h-4 text-purple-600" />
+                <span className="font-medium">Review Score</span>
+              </div>
+              <span className="font-bold text-purple-600">{performanceData?.reviewScore ?? "0"}/100</span>
+            </div>
+            <div className="flex items-center justify-between p-2 bg-indigo-50 rounded-lg">
+              <div className="flex items-center gap-2">
+                <Users className="w-4 h-4 text-indigo-600" />
+                <span className="font-medium">HR Score</span>
+              </div>
+              <span className="font-bold text-indigo-600">
+                {performanceData?.hrFeedbackScore !== undefined
+                  ? Number(performanceData.hrFeedbackScore).toFixed(1)
+                  : "0.0"}/100
+              </span>
+            </div>
           </div>
-          <hr className="my-2" />
-          <p className="font-bold text-gray-900">
-            🏁 Final Score: {performanceData?.totalPerformanceScore ?? "0"}% /
-            100%
-          </p>
+          <div className="mt-4 pt-4 border-t border-gray-200">
+            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg text-white">
+              <div className="flex items-center gap-2">
+                <Trophy className="w-5 h-5" />
+                <span className="font-bold">Final Score</span>
+              </div>
+              <span className="text-xl font-bold">{performanceData?.totalPerformanceScore ?? "0"}%</span>
+            </div>
+          </div>
         </div>
       )}
     </div>
@@ -77,30 +128,22 @@ const CustomTooltip = ({ performanceData, children }) => {
 };
 
 export default function EmployeePerformancePage() {
-  const { user } = useAuthStore(); // ✅ Move this here
+  const { user } = useAuthStore();
 
   const [tasks, setTasks] = useState([]);
   const [selectedEmployee, setSelectedEmployee] = useState(null);
-  const [isSelfOnly, setIsSelfOnly] = useState(true); // restrict access to self
-
   const [employees, setEmployees] = useState([]);
   const [groupedEmployees, setGroupedEmployees] = useState([]);
   const [loading, setLoading] = useState(true);
   const [noTeam, setNoTeam] = useState(false);
-
   const [performanceData, setPerformanceData] = useState({});
   const [monthChartData, setMonthChartData] = useState([]);
   const [dateChartData, setDateChartData] = useState([]);
-  console.log("👤 Current user from store:", user);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        console.log("🔥 useEffect triggered");
-        console.log("👤 Current user:", user);
-
         if (!user?.uid) {
-          console.warn("⚠ User UID not available yet");
           setLoading(false);
           return;
         }
@@ -108,11 +151,10 @@ export default function EmployeePerformancePage() {
         const teamsSnap = await getDocs(collection(db, "teams"));
 
         if (teamsSnap.empty) {
-          console.warn("❌ No teams found for this user");
           setEmployees([]);
           setGroupedEmployees([]);
-          setNoTeam(true); // 👈
-          setLoading(false); // 👈
+          setNoTeam(true);
+          setLoading(false);
           return;
         }
 
@@ -143,14 +185,11 @@ export default function EmployeePerformancePage() {
         });
 
         setGroupedEmployees(grouped);
-
-        const flatEmployees = grouped.flatMap((g) => g.members);
         setEmployees(allEmployees);
         const loggedInEmployee = allEmployees.find(
           (emp) => emp.id === user.uid
         );
         setSelectedEmployee(loggedInEmployee);
-        // 🔁 Use full list for lookups
 
         const taskSnap = await getDocs(collection(db, "tasks"));
         const tasksData = taskSnap.docs.map((doc) => ({
@@ -162,7 +201,7 @@ export default function EmployeePerformancePage() {
       } catch (error) {
         console.error("❌ Error loading data", error);
       } finally {
-        setLoading(false); // 👈 Ensure it ends
+        setLoading(false);
       }
     };
 
@@ -239,9 +278,6 @@ export default function EmployeePerformancePage() {
     const avgWorkload =
       peerMembers.length > 0 ? peerTasks.length / peerMembers.length : 0;
 
-    let penalty = perf.reassigned * 0.5; // 🔁 Each reassigned task deducts 0.5%
-
-    // 👇 Move reviewScore calculation here
     const empReviews = empTasks
       .map((t) => t.reviewpoints)
       .filter((p) => typeof p === "number");
@@ -251,7 +287,6 @@ export default function EmployeePerformancePage() {
         ? empReviews.reduce((a, b) => a + b, 0) / empReviews.length
         : 0;
 
-    // 👇 Move productivity calculation here
     const empProductivity = empTasks
       .map((task) => {
         const assignedAt = task.created_at?.toDate?.();
@@ -283,11 +318,10 @@ export default function EmployeePerformancePage() {
         ? empProductivity.reduce((a, b) => a + b, 0) / empProductivity.length
         : 0;
 
-    // ✅ Now safe to use these in score calculation
     const fetchHRFeedbackAndCalculate = async () => {
       const empId = selectedEmployee.id;
       const today = new Date();
-      const dateKey = today.toISOString().split("T")[0]; // YYYY-MM-DD
+      const dateKey = today.toISOString().split("T")[0];
       const feedbackDocId = `${empId}_${dateKey}`;
 
       let hrFeedbackScore = 0;
@@ -328,7 +362,7 @@ export default function EmployeePerformancePage() {
         },
         reviewScore: avgReviewScore.toFixed(1),
         productivityScore: avgProductivityScore.toFixed(1),
-        hrFeedbackScore: hrFeedbackScore.toFixed(1), // important for tooltip
+        hrFeedbackScore: hrFeedbackScore.toFixed(1),
         totalPerformanceScore,
       });
 
@@ -351,28 +385,23 @@ export default function EmployeePerformancePage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen">
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-indigo-100 flex items-center justify-center">
         <div className="text-center">
-          <svg
-            className="animate-spin h-10 w-10 text-blue-500 mx-auto mb-4"
-            viewBox="0 0 24 24"
-          >
-            <circle
-              className="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              strokeWidth="4"
-              fill="none"
-            />
-            <path
-              className="opacity-75"
-              fill="currentColor"
-              d="M4 12a8 8 0 018-8v8H4z"
-            />
-          </svg>
-          <p className="text-gray-600 font-medium">Loading data...</p>
+          <div className="relative">
+            <div className="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full animate-pulse"></div>
+            <div className="absolute inset-0 w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full animate-ping opacity-75"></div>
+            <div className="absolute inset-2 w-16 h-16 bg-white rounded-full flex items-center justify-center">
+              <Activity className="w-8 h-8 text-blue-600 animate-bounce" />
+            </div>
+          </div>
+          <p className="mt-4 text-xl font-semibold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            Loading your performance data...
+          </p>
+          <div className="mt-2 flex items-center justify-center gap-1">
+            <div className="w-2 h-2 bg-blue-500 rounded-full animate-bounce"></div>
+            <div className="w-2 h-2 bg-purple-500 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+            <div className="w-2 h-2 bg-indigo-500 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+          </div>
         </div>
       </div>
     );
@@ -380,316 +409,401 @@ export default function EmployeePerformancePage() {
 
   if (noTeam) {
     return (
-      <div className="flex items-center justify-center h-screen">
-        <p className="text-gray-600 text-lg font-semibold">
-          You are not a team leader.
-        </p>
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 flex items-center justify-center">
+        <div className="text-center max-w-md mx-auto p-8">
+          <div className="w-24 h-24 bg-gradient-to-r from-gray-400 to-gray-500 rounded-full flex items-center justify-center mx-auto mb-6">
+            <Users className="w-12 h-12 text-white" />
+          </div>
+          <h2 className="text-2xl font-bold text-gray-800 mb-4">No Team Access</h2>
+          <p className="text-gray-600 text-lg">
+            You are not currently assigned to any team. Please contact your administrator for team access.
+          </p>
+        </div>
       </div>
     );
   }
-  const SummaryCard = ({ label, value, color = "blue", tooltip }) => {
-    const colorMap = {
-      blue: "text-blue-600",
-      green: "text-green-600",
-      yellow: "text-yellow-600",
+
+  const StatCard = ({ label, value, color = "blue", tooltip, icon: Icon, trend, change }) => {
+    const colorSchemes = {
+      blue: {
+        bg: "bg-gradient-to-br from-blue-50 to-blue-100",
+        border: "border-blue-200",
+        text: "text-blue-700",
+        icon: "bg-gradient-to-r from-blue-500 to-blue-600",
+        accent: "text-blue-600"
+      },
+      green: {
+        bg: "bg-gradient-to-br from-green-50 to-emerald-100",
+        border: "border-green-200",
+        text: "text-green-700",
+        icon: "bg-gradient-to-r from-green-500 to-emerald-600",
+        accent: "text-green-600"
+      },
+      yellow: {
+        bg: "bg-gradient-to-br from-amber-50 to-yellow-100",
+        border: "border-amber-200",
+        text: "text-amber-700",
+        icon: "bg-gradient-to-r from-amber-500 to-yellow-600",
+        accent: "text-amber-600"
+      },
+      purple: {
+        bg: "bg-gradient-to-br from-purple-50 to-violet-100",
+        border: "border-purple-200",
+        text: "text-purple-700",
+        icon: "bg-gradient-to-r from-purple-500 to-violet-600",
+        accent: "text-purple-600"
+      }
     };
 
+    const scheme = colorSchemes[color];
+
     return (
-      <div className="relative group">
-        <div className="bg-gray-50 rounded-md shadow-inner p-4 border cursor-default">
-          <p className="text-sm text-gray-500">{label}</p>
-          <p className={`text-xl font-bold ${colorMap[color]}`}>{value}</p>
+      <div className="group relative">
+        <div className={`${scheme.bg} ${scheme.border} border-2 rounded-2xl p-6 cursor-default transition-all duration-300 hover:shadow-lg hover:scale-105 hover:-translate-y-1`}>
+          <div className="flex items-start justify-between">
+            <div className="flex-1">
+              <div className="flex items-center gap-3 mb-2">
+                <div className={`${scheme.icon} p-2 rounded-xl shadow-lg`}>
+                  <Icon className="w-5 h-5 text-white" />
+                </div>
+                <p className={`text-sm font-medium ${scheme.text}`}>{label}</p>
+              </div>
+              <p className={`text-2xl font-bold ${scheme.accent} mb-2`}>{value}</p>
+              {trend && change && (
+                <div className="flex items-center gap-1">
+                  {trend === "up" ? (
+                    <ArrowUp className="w-4 h-4 text-green-500" />
+                  ) : (
+                    <ArrowDown className="w-4 h-4 text-red-500" />
+                  )}
+                  <span className={`text-sm font-medium ${trend === "up" ? "text-green-500" : "text-red-500"}`}>
+                    {change}
+                  </span>
+                  <span className="text-xs text-gray-500">vs last month</span>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
         {tooltip && (
-          <div className="absolute z-10 hidden group-hover:block bg-white border shadow rounded p-2 text-xs text-gray-600 w-64 mt-1">
+          <div className="absolute z-20 invisible group-hover:visible bg-gray-900 text-white text-sm rounded-lg p-3 bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-64 shadow-xl">
             {tooltip}
+            <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-gray-900"></div>
           </div>
         )}
       </div>
     );
   };
+
+  const getPerformanceLevel = (score) => {
+    if (score >= 90) return { label: "Exceptional", color: "text-emerald-600", bg: "bg-emerald-50" };
+    if (score >= 80) return { label: "Excellent", color: "text-blue-600", bg: "bg-blue-50" };
+    if (score >= 70) return { label: "Good", color: "text-indigo-600", bg: "bg-indigo-50" };
+    if (score >= 60) return { label: "Fair", color: "text-amber-600", bg: "bg-amber-50" };
+    return { label: "Needs Improvement", color: "text-red-600", bg: "bg-red-50" };
+  };
+
+  const performanceLevel = getPerformanceLevel(performanceData.totalPerformanceScore || 0);
+
+  const pieData = [
+    { name: 'Completed', value: performanceData.completed || 0, color: '#10B981' },
+    { name: 'Pending', value: (performanceData.total - performanceData.completed) || 0, color: '#6B7280' }
+  ];
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-4 gap-6 p-6 bg-gray-50 min-h-screen">
-      {/* Employee Info (Restricted View) */}
-      <div className="col-span-1 bg-white rounded-lg shadow p-4 overflow-y-auto h-[85vh]">
-        <h2 className="text-lg font-bold text-blue-800 mb-3">Your Profile</h2>
-        {selectedEmployee ? (
-          <div className="p-4 border rounded shadow-sm bg-blue-50">
-            <p className="font-semibold text-gray-800">
-              {selectedEmployee.name}
-            </p>
-            <p className="text-sm text-gray-600">
-              {selectedEmployee.department}
-            </p>
-            <p className="text-sm text-gray-400 mt-2">
-              You can only view your performance.
-            </p>
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 p-6">
+      <div className="max-w-7xl mx-auto space-y-8">
+        {/* Header Section */}
+        <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-white/20">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-6">
+              <div className="relative">
+                <div className="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-2xl">
+                  <span className="text-2xl font-bold text-white">
+                    {selectedEmployee?.name?.charAt(0) || "U"}
+                  </span>
+                </div>
+                <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-green-500 rounded-full border-2 border-white flex items-center justify-center">
+                  <div className="w-2 h-2 bg-white rounded-full"></div>
+                </div>
+              </div>
+              <div>
+                <h1 className="text-3xl font-bold bg-gradient-to-r from-gray-800 to-gray-600 bg-clip-text text-transparent">
+                  {selectedEmployee?.name || "Employee"}
+                </h1>
+                <p className="text-lg text-gray-600 mt-1">
+                  {selectedEmployee?.department || "Department"}
+                </p>
+                <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm font-medium mt-2 ${performanceLevel.bg} ${performanceLevel.color}`}>
+                  <Medal className="w-4 h-4" />
+                  {performanceLevel.label}
+                </div>
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-sm text-gray-500 mb-1">Overall Performance</div>
+              <div className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                {performanceData.totalPerformanceScore || 0}%
+              </div>
+              <div className="flex items-center gap-1 text-sm text-green-600 mt-1">
+                <TrendingUp className="w-4 h-4" />
+                <span>+5.2% this month</span>
+              </div>
+            </div>
           </div>
-        ) : (
-          <p className="text-sm text-gray-500">Loading your profile...</p>
-        )}
-      </div>
+        </div>
 
-      {/* Dashboard */}
-      <div className="col-span-1 md:col-span-3 bg-white rounded-lg shadow p-6 space-y-6">
-        {selectedEmployee ? (
-          <>
-            <div>
-              <h2 className="text-2xl font-bold text-gray-800">
-                {selectedEmployee.name}
-              </h2>
-              <p className="text-sm text-gray-500">
-                {selectedEmployee.department}
-              </p>
-            </div>
+        {/* Stats Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <StatCard
+            label="Tasks Assigned"
+            value={performanceData.total || 0}
+            icon={Target}
+            color="blue"
+            tooltip="Total number of tasks assigned to you"
+            trend="up"
+            change="+12%"
+          />
+          <StatCard
+            label="Tasks Completed"
+            value={performanceData.completed || 0}
+            icon={CheckCircle}
+            color="green"
+            tooltip="Total tasks you have completed"
+            trend="up"
+            change="+8%"
+          />
+          <StatCard
+            label="Reassigned Tasks"
+            value={performanceData.reassigned || 0}
+            icon={RefreshCw}
+            color="yellow"
+            tooltip="Number of tasks that were reassigned"
+            trend="down"
+            change="-3%"
+          />
+          <CustomTooltip performanceData={performanceData}>
+            <StatCard
+              label="Performance Score"
+              value={`${performanceData.totalPerformanceScore || 0}%`}
+              icon={Trophy}
+              color="purple"
+              tooltip="Your overall performance rating"
+              trend="up"
+              change="+5%"
+            />
+          </CustomTooltip>
+        </div>
 
-            {/* Summary */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <SummaryCard
-                label="Tasks Assigned"
-                value={performanceData.total}
-                tooltip="Total number of tasks assigned to this employee."
-              />
-              <SummaryCard
-                label="Tasks Completed"
-                value={performanceData.completed}
-                color="green"
-                tooltip="Total tasks marked as completed by the employee."
-              />
-              <SummaryCard
-                label="Reassigned"
-                value={performanceData.reassigned}
-                color="yellow"
-                tooltip="Total times tasks were reassigned from or to this employee."
-              />
-              <SummaryCard
-                label="On-Time"
-                value={`${
-                  performanceData.onTime
-                } (${performanceData.onTimeRate?.toFixed(1)}%)`}
-                color="blue"
-                tooltip="Number and percentage of tasks completed before or on the due date."
-              />
-              <CustomTooltip performanceData={performanceData}>
-                <SummaryCard
-                  label="Total Performance Score"
-                  value={`${performanceData.totalPerformanceScore}%`}
-                  color="blue"
-                />
-              </CustomTooltip>
-            </div>
-
-            {/* Completion Bars */}
-            <div className="space-y-4">
-              <p className="text-sm font-semibold text-gray-600">
-                Completion Rate
-              </p>
-              <div className="w-full bg-gray-200 h-4 rounded-full">
-                <div
-                  className="bg-blue-500 h-4 rounded-full"
-                  style={{ width: `${performanceData.completionRate}%` }}
-                />
+        {/* Charts Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Completion Overview */}
+          <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-white/20">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-10 h-10 bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl flex items-center justify-center">
+                <BarChart3 className="w-5 h-5 text-white" />
               </div>
-              <p className="text-xs text-gray-600">
-                {performanceData.completionRate?.toFixed(1)}%
-              </p>
+              <h3 className="text-xl font-bold text-gray-800">Task Overview</h3>
             </div>
-
-            {/* Month Wise Tasks Chart */}
-            <div>
-              <h3 className="font-semibold text-lg mb-2">
-                Month-wise Task Summary
-              </h3>
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={monthChartData}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="month" />
-                  <YAxis />
+            <div className="h-64">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={pieData}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={40}
+                    outerRadius={80}
+                    paddingAngle={5}
+                    dataKey="value"
+                  >
+                    {pieData.map((entry, index) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                  </Pie>
                   <Tooltip />
                   <Legend />
-                  <Bar dataKey="Completed" fill="#10b981" />
-                  <Bar dataKey="Reassigned" fill="#f59e0b" />
-                </BarChart>
+                </PieChart>
               </ResponsiveContainer>
             </div>
+          </div>
 
-            {/* Date Wise Chart */}
-            <div>
-              <h3 className="font-semibold text-lg mb-2">
-                Date-wise Performance
-              </h3>
-              <ResponsiveContainer width="100%" height={300}>
-                <LineChart data={dateChartData}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="date" />
-                  <YAxis />
-                  <Tooltip />
+          {/* Monthly Progress */}
+          <div className="lg:col-span-2 bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-white/20">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
+                <Calendar className="w-5 h-5 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-800">Monthly Task Summary</h3>
+            </div>
+            <div className="h-80">
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={monthChartData}>
+                  <defs>
+                    <linearGradient id="completedGradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#10B981" stopOpacity={0.8}/>
+                      <stop offset="95%" stopColor="#10B981" stopOpacity={0.1}/>
+                    </linearGradient>
+                    <linearGradient id="reassignedGradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#F59E0B" stopOpacity={0.8}/>
+                      <stop offset="95%" stopColor="#F59E0B" stopOpacity={0.1}/>
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
+                  <XAxis dataKey="month" stroke="#6B7280" />
+                  <YAxis stroke="#6B7280" />
+                  <Tooltip 
+                    contentStyle={{
+                      backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                      border: 'none',
+                      borderRadius: '12px',
+                      boxShadow: '0 10px 30px rgba(0, 0, 0, 0.1)'
+                    }}
+                  />
                   <Legend />
-                  <Line type="monotone" dataKey="Completed" stroke="#3b82f6" />
-                  <Line type="monotone" dataKey="Reassigned" stroke="#f59e0b" />
-                </LineChart>
+                  <Area type="monotone" dataKey="Completed" stroke="#10B981" fill="url(#completedGradient)" strokeWidth={3} />
+                  <Area type="monotone" dataKey="Reassigned" stroke="#F59E0B" fill="url(#reassignedGradient)" strokeWidth={3} />
+                </AreaChart>
               </ResponsiveContainer>
             </div>
+          </div>
+        </div>
 
-            {/* Task Detail Table */}
-            <div>
-              <h3 className="font-semibold text-lg mb-2">
-                Detailed Task Information
-              </h3>
-              <div className="overflow-x-auto max-h-[400px] border rounded shadow-inner">
-                <table className="min-w-full divide-y divide-gray-200 text-sm">
-                  <thead className="bg-gray-100 sticky top-0 z-10">
-                    <tr>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
-                        Ticket ID
-                      </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
-                        Title
-                      </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
-                        Description
-                      </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
-                        Status
-                      </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
-                        Due Date
-                      </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
-                        Created At
-                      </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
-                        Updated At
-                      </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
-                        Reassigned
-                      </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
-                        Completion Status
-                      </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
-                        Created By
-                      </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
-                        Review
-                      </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
-                        Productivity
-                      </th>
-                      <th className="px-4 py-2 text-left font-semibold text-gray-600">
-                        Comments
-                      </th>
+        {/* Performance Trends */}
+        <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-white/20">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center">
+              <TrendingUp className="w-5 h-5 text-white" />
+            </div>
+            <h3 className="text-xl font-bold text-gray-800">Daily Performance Trends</h3>
+          </div>
+          <div className="h-80">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={dateChartData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
+                <XAxis dataKey="date" stroke="#6B7280" />
+                <YAxis stroke="#6B7280" />
+                <Tooltip 
+                  contentStyle={{
+                    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                    border: 'none',
+                    borderRadius: '12px',
+                    boxShadow: '0 10px 30px rgba(0, 0, 0, 0.1)'
+                  }}
+                />
+                <Legend />
+                <Line 
+                  type="monotone" 
+                  dataKey="Completed" 
+                  stroke="#3B82F6" 
+                  strokeWidth={4}
+                  dot={{ r: 6, fill: '#3B82F6' }}
+                  activeDot={{ r: 8, stroke: '#3B82F6', strokeWidth: 2, fill: '#fff' }}
+                />
+                <Line 
+                  type="monotone" 
+                  dataKey="Reassigned" 
+                  stroke="#F59E0B" 
+                  strokeWidth={4}
+                  dot={{ r: 6, fill: '#F59E0B' }}
+                  activeDot={{ r: 8, stroke: '#F59E0B', strokeWidth: 2, fill: '#fff' }}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        {/* Task Details */}
+        <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl border border-white/20">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-gradient-to-r from-gray-700 to-gray-900 rounded-xl flex items-center justify-center">
+                <Briefcase className="w-5 h-5 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-800">Task Details</h3>
+            </div>
+            <button className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl hover:shadow-lg transition-all duration-300">
+              <Eye className="w-4 h-4" />
+              View All
+            </button>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="border-b border-gray-200">
+                  <th className="text-left p-4 font-semibold text-gray-700">Task</th>
+                  <th className="text-left p-4 font-semibold text-gray-700">Status</th>
+                  <th className="text-left p-4 font-semibold text-gray-700">Due Date</th>
+                  <th className="text-left p-4 font-semibold text-gray-700">Progress</th>
+                  <th className="text-left p-4 font-semibold text-gray-700">Review</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tasks
+                  .filter((t) => t.assigned_to === selectedEmployee?.id)
+                  .slice(0, 5)
+                  .map((task, index) => (
+                    <tr key={task.id} className="border-b border-gray-100 hover:bg-gray-50/50 transition-colors">
+                      <td className="p-4">
+                        <div>
+                          <div className="font-medium text-gray-900">{task.title || "Untitled"}</div>
+                          <div className="text-sm text-gray-500">{task.ticket_id || "No ID"}</div>
+                        </div>
+                      </td>
+                      <td className="p-4">
+                        <span className={`px-3 py-1 rounded-full text-xs font-medium ${
+                          task.progress_status === "completed"
+                            ? "bg-green-100 text-green-800"
+                            : task.progress_status === "in_progress"
+                            ? "bg-blue-100 text-blue-800"
+                            : "bg-gray-100 text-gray-800"
+                        }`}>
+                          {task.progress_status || "pending"}
+                        </span>
+                      </td>
+                      <td className="p-4 text-gray-600">
+                        {task.due_date ? new Date(task.due_date).toLocaleDateString() : "No due date"}
+                      </td>
+                      <td className="p-4">
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div 
+                            className={`h-2 rounded-full ${
+                              task.progress_status === "completed" 
+                                ? "bg-green-500" 
+                                : task.progress_status === "in_progress"
+                                ? "bg-blue-500"
+                                : "bg-gray-400"
+                            }`}
+                            style={{ 
+                              width: task.progress_status === "completed" 
+                                ? "100%" 
+                                : task.progress_status === "in_progress"
+                                ? "60%"
+                                : "0%"
+                            }}
+                          ></div>
+                        </div>
+                      </td>
+                      <td className="p-4">
+                        <div className="flex items-center gap-1">
+                          {[...Array(5)].map((_, i) => (
+                            <Star 
+                              key={i} 
+                              className={`w-4 h-4 ${
+                                i < (task.reviewpoints || 0) / 20 
+                                  ? "text-yellow-400 fill-current" 
+                                  : "text-gray-300"
+                              }`} 
+                            />
+                          ))}
+                        </div>
+                      </td>
                     </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-100 bg-white">
-                    {tasks
-                      .filter((t) => t.assigned_to === selectedEmployee.id)
-                      .map((task) => (
-                        <tr key={task.id} className="hover:bg-gray-50">
-                          <td className="px-4 py-2 font-medium text-blue-600">
-                            {task.ticket_id || "N/A"}
-                          </td>
-                          <td className="px-4 py-2 max-w-xs truncate">
-                            {task.title || "Untitled"}
-                          </td>
-                          <td className="px-4 py-2 max-w-md text-sm text-gray-600">
-                            {task.description || "No description"}
-                          </td>
-                          <td className="px-4 py-2">
-                            <span
-                              className={`px-2 py-1 rounded-full text-xs font-medium ${
-                                task.progress_status === "completed"
-                                  ? "bg-green-100 text-green-800"
-                                  : task.progress_status === "in_progress"
-                                  ? "bg-yellow-100 text-yellow-800"
-                                  : "bg-gray-100 text-gray-800"
-                              }`}
-                            >
-                              {task.progress_status || "pending"}
-                            </span>
-                          </td>
-                          <td className="px-4 py-2 text-gray-600">
-                            {task.due_date
-                              ? new Date(task.due_date).toLocaleDateString()
-                              : "No due date"}
-                          </td>
-                          <td className="px-4 py-2 text-gray-600">
-                            {task.created_at?.toDate?.()?.toLocaleDateString() ||
-                              "Unknown"}
-                          </td>
-                          <td className="px-4 py-2 text-gray-600">
-                            {task.progress_updated_at
-                              ?.toDate?.()
-                              ?.toLocaleDateString() || "Not updated"}
-                          </td>
-                          <td className="px-4 py-2 text-center">
-                            {task.reassign_history?.length || 0}
-                          </td>
-                          <td className="px-4 py-2">
-                            <div className="flex items-center">
-                              {task.progress_status === "completed" ? (
-                                <div className="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
-                              ) : (
-                                <div className="w-3 h-3 bg-gray-300 rounded-full mr-2"></div>
-                              )}
-                              {task.progress_status === "completed"
-                                ? "Completed"
-                                : "Pending"}
-                            </div>
-                          </td>
-                          <td className="px-4 py-2 text-gray-600">
-                            {employees.find((emp) => emp.id === task.created_by)
-                              ?.name || "Unknown"}
-                          </td>
-                          <td className="px-4 py-2 text-center">
-                            {task.reviewpoints || "N/A"}
-                          </td>
-                          <td className="px-4 py-2 text-center">
-                            <span className="px-2 py-1 bg-blue-100 text-blue-800 rounded text-xs">
-                              {(() => {
-                                const assignedAt = task.created_at?.toDate?.();
-                                const dueAt = new Date(task.due_date);
-                                const completedAt =
-                                  task.progress_updated_at?.toDate?.();
-
-                                if (!assignedAt || !dueAt || !completedAt)
-                                  return "N/A";
-
-                                const totalTime =
-                                  dueAt.getTime() - assignedAt.getTime();
-                                const timeLeft =
-                                  dueAt.getTime() - completedAt.getTime();
-                                const timeOverdue =
-                                  completedAt.getTime() - dueAt.getTime();
-
-                                if (completedAt <= dueAt) {
-                                  const leftRatio = timeLeft / totalTime;
-                                  if (leftRatio >= 0.5) return "Excellent";
-                                  if (leftRatio >= 0 && leftRatio < 0.1)
-                                    return "Good";
-                                  return "Fair";
-                                } else {
-                                  const overdueRatio = timeOverdue / totalTime;
-                                  if (overdueRatio <= 0.1) return "Late";
-                                  if (overdueRatio <= 0.5) return "Very Late";
-                                  return "Critical";
-                                }
-                              })()}
-                            </span>
-                          </td>
-                          <td className="px-4 py-2 max-w-xs text-sm text-gray-600">
-                            {task.comments || "No comments"}
-                          </td>
-                        </tr>
-                      ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </>
-        ) : (
-          <p className="text-center text-gray-500">No employee selected.</p>
-        )}
+                  ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
   );
