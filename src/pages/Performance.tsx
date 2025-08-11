@@ -722,10 +722,7 @@ export default function EmployeePerformancePage() {
               </div>
               <h3 className="text-xl font-bold text-gray-800">Task Details</h3>
             </div>
-            <button className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl hover:shadow-lg transition-all duration-300">
-              <Eye className="w-4 h-4" />
-              View All
-            </button>
+           
           </div>
           <div className="overflow-x-auto">
             <table className="w-full">
