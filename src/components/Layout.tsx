@@ -171,8 +171,8 @@ function Layout() {
                     onClick={closeSidebar}
                     className={`flex items-center gap-3 px-3 py-2 text-sm rounded-lg transition-all duration-200 ${
                       isActive("/")
-                        ? "bg-purple-50 dark:bg-purple-500/30 text-purple-700 dark:text-purple-200 font-medium"
-                        : "text-gray-600 dark:text-purple-300 hover:bg-gray-100 dark:hover:bg-purple-500/15 hover:text-gray-900 dark:hover:text-purple-200"
+                      ? "bg-gradient-to-r from-cyan-100 to-orange-100 dark:bg-gradient-to-r dark:from-cyan-900/30 dark:to-orange-900/30 text-black dark:text-white font-medium border border-cyan-300 dark:border-orange-500/40"
+                      : "text-black dark:text-white hover:bg-gradient-to-r hover:from-cyan-50 hover:to-orange-50 dark:hover:bg-gradient-to-r dark:hover:from-cyan-900/20 dark:hover:to-orange-900/20"
                     }`}
                   >
                     <Grid3X3 className="w-4 h-4" />
