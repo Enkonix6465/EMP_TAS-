@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   collection,
   getDocs,
@@ -22,6 +23,18 @@ import {
   Bar,
 } from "recharts";
 import { useAuthStore } from "../store/authStore";
+import {
+  BarChart3,
+  Target,
+  CheckCircle,
+  Clock,
+  TrendingUp,
+  Award,
+  Activity,
+  User,
+  ArrowUp,
+  RefreshCw,
+} from "lucide-react";
 
 const CustomTooltip = ({ performanceData, children }) => {
   const [show, setShow] = useState(false);
@@ -36,11 +49,11 @@ const CustomTooltip = ({ performanceData, children }) => {
     >
       {children}
       {show && (
-        <div className="absolute z-50 top-full left-1/2 -translate-x-1/2 mt-2 w-[280px] whitespace-pre-line text-xs p-3 bg-white shadow-lg rounded-lg">
-          <div className="font-medium mb-2">
+        <div className="absolute z-50 top-full left-1/2 -translate-x-1/2 mt-2 w-[280px] whitespace-pre-line text-xs p-3 bg-white dark:bg-gray-800 shadow-xl rounded-xl border border-gray-200 dark:border-gray-700">
+          <div className="font-medium mb-2 text-gray-900 dark:text-white">
             ⭐ Performance Score Breakdown
           </div>
-          <div className="space-y-1 text-gray-800">
+          <div className="space-y-1 text-gray-800 dark:text-gray-300">
             <p>
               🟦 <strong>Productivity Score:</strong>{" "}
               {performanceData?.productivityScore ?? "0"} / 100
@@ -66,7 +79,7 @@ const CustomTooltip = ({ performanceData, children }) => {
             </p>
           </div>
           <hr className="my-2" />
-          <p className="font-bold text-gray-900">
+          <p className="font-bold text-gray-900 dark:text-white">
             🏁 Final Score: {performanceData?.totalPerformanceScore ?? "0"}% /
             100%
           </p>
@@ -347,28 +360,18 @@ export default function EmployeePerformancePage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen">
+      <div className="h-screen flex justify-center items-center bg-gradient-to-br from-cyan-50 via-orange-50 to-cyan-100 dark:bg-gradient-to-br dark:from-purple-900/20 dark:via-purple-800/30 dark:to-purple-900/20">
         <div className="text-center">
-          <svg
-            className="animate-spin h-8 w-8 text-blue-500 mx-auto mb-3"
-            viewBox="0 0 24 24"
-          >
-            <circle
-              className="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              strokeWidth="4"
-              fill="none"
-            />
-            <path
-              className="opacity-75"
-              fill="currentColor"
-              d="M4 12a8 8 0 018-8v8H4z"
-            />
-          </svg>
-          <p className="text-gray-600 text-sm">Loading data...</p>
+          <div className="relative">
+            <div className="animate-spin rounded-full h-16 w-16 border-4 border-blue-200 border-t-blue-600 dark:border-blue-400 dark:border-t-blue-300 mx-auto mb-4"></div>
+            <div className="absolute inset-0 flex items-center justify-center">
+              <BarChart3 className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+            </div>
+          </div>
+          <p className="text-gray-600 dark:text-gray-300 font-medium">Loading performance data...</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+            Analyzing your metrics
+          </p>
         </div>
       </div>
     );
@@ -376,294 +379,394 @@ export default function EmployeePerformancePage() {
 
   if (noTeam) {
     return (
-      <div className="flex items-center justify-center h-screen">
-        <p className="text-gray-600 text-base font-medium">
-          You are not a team leader.
-        </p>
+      <div className="min-h-screen bg-gradient-to-br from-cyan-50 via-orange-50 to-cyan-100 dark:bg-gradient-to-br dark:from-purple-900/20 dark:via-purple-800/30 dark:to-purple-900/20 flex items-center justify-center">
+        <div className="text-center liquid-glass-card">
+          <User className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+          <p className="text-gray-600 dark:text-gray-300 text-lg font-semibold">
+            You are not a team leader.
+          </p>
+          <p className="text-gray-500 dark:text-gray-400 mt-2">
+            Performance metrics are only available for team members.
+          </p>
+        </div>
       </div>
     );
   }
-  const SummaryCard = ({ label, value, color = "blue", tooltip }) => {
+
+  const SummaryCard = ({ label, value, color = "blue", tooltip, icon: Icon }) => {
     const colorMap = {
-      blue: "text-blue-600",
-      green: "text-green-600",
-      yellow: "text-yellow-600",
+      blue: "text-cyan-600 dark:text-cyan-400",
+      green: "text-green-600 dark:text-green-400",
+      yellow: "text-orange-600 dark:text-orange-400",
+      purple: "text-purple-600 dark:text-purple-400",
+    };
+
+    const bgColorMap = {
+      blue: "bg-gradient-to-r from-cyan-50 to-blue-50 dark:from-cyan-900/30 dark:to-blue-900/30",
+      green: "bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/30 dark:to-emerald-900/30",
+      yellow: "bg-gradient-to-r from-orange-50 to-amber-50 dark:from-orange-900/30 dark:to-amber-900/30",
+      purple: "bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-purple-900/30 dark:to-indigo-900/30",
+    };
+
+    const borderColorMap = {
+      blue: "border-cyan-200 dark:border-cyan-500/30",
+      green: "border-green-200 dark:border-green-500/30",
+      yellow: "border-orange-200 dark:border-orange-500/30",
+      purple: "border-purple-200 dark:border-purple-500/30",
     };
 
     return (
-      <div className="relative group">
-        <div className="bg-gray-50 rounded-md p-3 cursor-default">
-          <p className="text-xs text-gray-500">{label}</p>
-          <p className={`text-lg font-bold ${colorMap[color]}`}>{value}</p>
+      <motion.div
+        whileHover={{ y: -5, scale: 1.02 }}
+        className={`relative group ${bgColorMap[color]} rounded-xl border-2 ${borderColorMap[color]} p-4 shadow-lg hover:shadow-xl transition-all duration-300 backdrop-blur-sm cursor-default`}
+      >
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-sm font-medium text-gray-600 dark:text-gray-400">{label}</p>
+            <p className={`text-2xl font-bold ${colorMap[color]} mt-1`}>{value}</p>
+          </div>
+          {Icon && (
+            <div className="p-3 rounded-xl bg-white/50 dark:bg-black/20 border border-white/30 dark:border-gray-700/30">
+              <Icon className={`h-6 w-6 ${colorMap[color]}`} />
+            </div>
+          )}
         </div>
         {tooltip && (
-          <div className="absolute z-10 hidden group-hover:block bg-white shadow-lg rounded p-2 text-xs text-gray-600 w-48 mt-1">
+          <div className="absolute z-10 hidden group-hover:block bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-xl rounded-lg p-3 text-xs text-gray-600 dark:text-gray-300 w-48 mt-2 left-0">
             {tooltip}
           </div>
         )}
-      </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+      </motion.div>
     );
   };
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-4 bg-gray-50 min-h-screen">
-      <div className="col-span-1 bg-white rounded-lg p-4 overflow-y-auto h-[85vh]">
-        <h2 className="text-base font-bold text-blue-800 mb-3">Your Profile</h2>
-        {selectedEmployee ? (
-          <div className="p-3 rounded bg-blue-50">
-            <p className="font-medium text-gray-800 text-sm">
-              {selectedEmployee.name}
-            </p>
-            <p className="text-xs text-gray-600">
-              {selectedEmployee.department}
-            </p>
-            <p className="text-xs text-gray-400 mt-2">
-              You can only view your performance.
-            </p>
+    <div className="min-h-screen bg-gradient-to-br from-cyan-50 via-orange-50 to-cyan-100 dark:bg-gradient-to-br dark:from-purple-900/20 dark:via-purple-800/30 dark:to-purple-900/20 p-6">
+      <div className="max-w-7xl mx-auto space-y-8">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex items-center justify-between"
+        >
+          <div className="flex items-center space-x-4">
+            <motion.div
+              whileHover={{ scale: 1.05, rotate: 5 }}
+              className="p-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-orange-500 dark:from-purple-500 dark:to-purple-600 shadow-lg"
+            >
+              <BarChart3 className="h-8 w-8 text-white" />
+            </motion.div>
+            <div>
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                Performance Dashboard
+              </h1>
+              <p className="text-gray-600 dark:text-gray-400 flex items-center">
+                <Activity className="h-4 w-4 mr-2" />
+                Track your productivity and achievements
+              </p>
+            </div>
           </div>
-        ) : (
-          <p className="text-xs text-gray-500">Loading your profile...</p>
-        )}
-      </div>
+          
+          <div className="flex items-center space-x-4">
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              className="flex items-center space-x-2 px-4 py-2 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-xl border border-gray-200 dark:border-gray-700 shadow-lg"
+            >
+              <Award className="h-5 w-5 text-green-500" />
+              <span className="font-semibold text-gray-900 dark:text-white">
+                {performanceData.totalPerformanceScore || 0}% Score
+              </span>
+            </motion.div>
+            
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => window.location.reload()}
+              className="p-3 bg-gradient-to-r from-cyan-500 to-orange-500 dark:from-purple-600 dark:to-purple-700 text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+            >
+              <RefreshCw className="h-5 w-5" />
+            </motion.button>
+          </div>
+        </motion.div>
 
-      <div className="col-span-1 md:col-span-3 bg-white rounded-lg p-4 space-y-4">
-        {selectedEmployee ? (
-          <>
-            <div>
-              <h2 className="text-xl font-bold text-gray-800">
-                {selectedEmployee.name}
-              </h2>
-              <p className="text-xs text-gray-500">
-                {selectedEmployee.department}
-              </p>
+        {/* Employee Profile Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          {/* Employee Info */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="liquid-glass-card"
+          >
+            <div className="flex items-center mb-4">
+              <User className="h-6 w-6 text-blue-500 mr-2" />
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                Your Profile
+              </h3>
             </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              <SummaryCard
-                label="Tasks Assigned"
-                value={performanceData.total}
-                tooltip="Total number of tasks assigned to this employee."
-              />
-              <SummaryCard
-                label="Tasks Completed"
-                value={performanceData.completed}
-                color="green"
-                tooltip="Total tasks marked as completed by the employee."
-              />
-              <SummaryCard
-                label="Reassigned"
-                value={performanceData.reassigned}
-                color="yellow"
-                tooltip="Total times tasks were reassigned from or to this employee."
-              />
-              <SummaryCard
-                label="On-Time"
-                value={`${
-                  performanceData.onTime
-                } (${performanceData.onTimeRate?.toFixed(1)}%)`}
-                color="blue"
-                tooltip="Number and percentage of tasks completed before or on the due date."
-              />
-              <CustomTooltip performanceData={performanceData}>
-                <SummaryCard
-                  label="Total Performance Score"
-                  value={`${performanceData.totalPerformanceScore}%`}
-                  color="blue"
-                />
-              </CustomTooltip>
-            </div>
-
-            <div className="space-y-3">
-              <p className="text-xs font-medium text-gray-600">
-                Completion Rate
-              </p>
-              <div className="w-full bg-gray-200 h-3 rounded-full">
-                <div
-                  className="bg-blue-500 h-3 rounded-full"
-                  style={{ width: `${performanceData.completionRate}%` }}
-                />
+            {selectedEmployee ? (
+              <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+                <p className="font-semibold text-gray-800 dark:text-white text-lg">
+                  {selectedEmployee.name}
+                </p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">
+                  {selectedEmployee.department}
+                </p>
+                <p className="text-xs text-gray-500 dark:text-gray-500 mt-2">
+                  You can only view your performance metrics.
+                </p>
               </div>
-              <p className="text-xs text-gray-600">
-                {performanceData.completionRate?.toFixed(1)}%
-              </p>
-            </div>
+            ) : (
+              <p className="text-sm text-gray-500 dark:text-gray-400">Loading your profile...</p>
+            )}
+          </motion.div>
 
-            <div>
-              <h3 className="font-medium text-base mb-2">
-                Month-wise Task Summary
-              </h3>
-              <ResponsiveContainer width="100%" height={250}>
-                <BarChart data={monthChartData}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="month" />
-                  <YAxis />
-                  <Tooltip />
-                  <Legend />
-                  <Bar dataKey="Completed" fill="#10b981" />
-                  <Bar dataKey="Reassigned" fill="#f59e0b" />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
+          {/* Performance Summary Cards */}
+          <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <SummaryCard
+              label="Tasks Assigned"
+              value={performanceData.total || 0}
+              color="blue"
+              icon={Target}
+              tooltip="Total number of tasks assigned to you."
+            />
+            <SummaryCard
+              label="Tasks Completed"
+              value={performanceData.completed || 0}
+              color="green"
+              icon={CheckCircle}
+              tooltip="Total tasks you have completed successfully."
+            />
+            <SummaryCard
+              label="Reassigned"
+              value={performanceData.reassigned || 0}
+              color="yellow"
+              icon={Clock}
+              tooltip="Total times tasks were reassigned."
+            />
+            <CustomTooltip performanceData={performanceData}>
+              <SummaryCard
+                label="Performance Score"
+                value={`${performanceData.totalPerformanceScore || 0}%`}
+                color="purple"
+                icon={Award}
+              />
+            </CustomTooltip>
+          </div>
+        </div>
 
-            <div>
-              <h3 className="font-medium text-base mb-2">
-                Date-wise Performance
+        {/* Performance Metrics Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Completion Progress */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="liquid-glass-card"
+          >
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                Completion Progress
               </h3>
-              <ResponsiveContainer width="100%" height={250}>
-                <LineChart data={dateChartData}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="date" />
-                  <YAxis />
-                  <Tooltip />
-                  <Legend />
-                  <Line type="monotone" dataKey="Completed" stroke="#3b82f6" />
-                  <Line type="monotone" dataKey="Reassigned" stroke="#f59e0b" />
-                </LineChart>
-              </ResponsiveContainer>
+              <div className="flex items-center space-x-2">
+                <TrendingUp className="h-5 w-5 text-green-500" />
+                <span className="text-sm text-gray-600 dark:text-gray-400">
+                  Current Rate
+                </span>
+              </div>
             </div>
+            
+            <div className="space-y-6">
+              {/* Completion Rate */}
+              <div>
+                <div className="flex justify-between items-center mb-2">
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Task Completion
+                  </span>
+                  <span className="text-sm font-bold text-green-600 dark:text-green-400">
+                    {performanceData.completionRate?.toFixed(1) || 0}%
+                  </span>
+                </div>
+                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: `${performanceData.completionRate || 0}%` }}
+                    transition={{ duration: 1.5, ease: "easeOut" }}
+                    className="bg-gradient-to-r from-green-500 to-green-600 h-3 rounded-full shadow-lg"
+                  />
+                </div>
+              </div>
 
-            <div>
-              <h3 className="font-medium text-base mb-2">
-                Detailed Task Information
-              </h3>
-              <div className="overflow-x-auto max-h-[300px] rounded">
-                <table className="min-w-full divide-y divide-gray-200 text-xs">
-                  <thead className="bg-gray-100 sticky top-0 z-10">
-                    <tr>
-                      <th className="px-3 py-2 text-left font-medium text-gray-600">
-                        Ticket ID
-                      </th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-600">
-                        Title
-                      </th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-600">
-                        Description
-                      </th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-600">
-                        Status
-                      </th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-600">
-                        Due Date
-                      </th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-600">
-                        Created At
-                      </th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-600">
-                        Updated At
-                      </th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-600">
-                        Reassigned
-                      </th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-600">
-                        Completion Status
-                      </th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-600">
-                        Created By
-                      </th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-600">
-                        Review
-                      </th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-600">
-                        Productivity
-                      </th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-600">
-                        Comments
-                      </th>
+              {/* On-time Delivery */}
+              <div>
+                <div className="flex justify-between items-center mb-2">
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    On-time Delivery
+                  </span>
+                  <span className="text-sm font-bold text-blue-600 dark:text-blue-400">
+                    {performanceData.onTimeRate?.toFixed(1) || 0}%
+                  </span>
+                </div>
+                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: `${performanceData.onTimeRate || 0}%` }}
+                    transition={{ duration: 1.5, ease: "easeOut", delay: 0.3 }}
+                    className="bg-gradient-to-r from-blue-500 to-blue-600 h-3 rounded-full shadow-lg"
+                  />
+                </div>
+              </div>
+
+              {/* Productivity Score */}
+              <div>
+                <div className="flex justify-between items-center mb-2">
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Productivity Score
+                  </span>
+                  <span className="text-sm font-bold text-orange-600 dark:text-orange-400">
+                    {performanceData.productivityScore || 0}/100
+                  </span>
+                </div>
+                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: `${performanceData.productivityScore || 0}%` }}
+                    transition={{ duration: 1.5, ease: "easeOut", delay: 0.6 }}
+                    className="bg-gradient-to-r from-orange-500 to-orange-600 h-3 rounded-full shadow-lg"
+                  />
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Charts Section */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="liquid-glass-card"
+          >
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+              Monthly Performance Trend
+            </h3>
+            <ResponsiveContainer width="100%" height={250}>
+              <BarChart data={monthChartData}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="month" />
+                <YAxis />
+                <Tooltip />
+                <Legend />
+                <Bar dataKey="Completed" fill="#10b981" />
+                <Bar dataKey="Reassigned" fill="#f59e0b" />
+              </BarChart>
+            </ResponsiveContainer>
+          </motion.div>
+        </div>
+
+        {/* Daily Performance Chart */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="liquid-glass-card"
+        >
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+            Daily Performance Analysis
+          </h3>
+          <ResponsiveContainer width="100%" height={300}>
+            <LineChart data={dateChartData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="date" />
+              <YAxis />
+              <Tooltip />
+              <Legend />
+              <Line type="monotone" dataKey="Completed" stroke="#3b82f6" strokeWidth={3} />
+              <Line type="monotone" dataKey="Reassigned" stroke="#f59e0b" strokeWidth={3} />
+            </LineChart>
+          </ResponsiveContainer>
+        </motion.div>
+
+        {/* Detailed Task Table */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="liquid-glass-card"
+        >
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+            Task Performance Details
+          </h3>
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700 text-sm">
+              <thead className="bg-gray-50 dark:bg-gray-800/50">
+                <tr>
+                  <th className="px-4 py-3 text-left font-medium text-gray-600 dark:text-gray-300">Ticket ID</th>
+                  <th className="px-4 py-3 text-left font-medium text-gray-600 dark:text-gray-300">Title</th>
+                  <th className="px-4 py-3 text-left font-medium text-gray-600 dark:text-gray-300">Status</th>
+                  <th className="px-4 py-3 text-left font-medium text-gray-600 dark:text-gray-300">Due Date</th>
+                  <th className="px-4 py-3 text-left font-medium text-gray-600 dark:text-gray-300">Productivity</th>
+                  <th className="px-4 py-3 text-left font-medium text-gray-600 dark:text-gray-300">Review Score</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100 dark:divide-gray-700 bg-white dark:bg-gray-800/30">
+                {tasks
+                  .filter((t) => t.assigned_to === selectedEmployee?.id)
+                  .map((task) => (
+                    <tr key={task.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                      <td className="px-4 py-3 font-medium text-gray-900 dark:text-white">
+                        {task.id.slice(-6)}
+                      </td>
+                      <td className="px-4 py-3 text-gray-900 dark:text-white max-w-48 truncate">
+                        {task.title}
+                      </td>
+                      <td className="px-4 py-3">
+                        <span className={`inline-flex px-3 py-1 text-xs font-medium rounded-full ${
+                          task.progress_status === "completed"
+                            ? "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300"
+                            : task.progress_status === "in_progress"
+                            ? "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300"
+                            : "bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300"
+                        }`}>
+                          {task.progress_status || "pending"}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 text-gray-700 dark:text-gray-300">
+                        {task.due_date
+                          ? new Date(task.due_date).toLocaleDateString()
+                          : "No due date"}
+                      </td>
+                      <td className="px-4 py-3">
+                        <span className="text-sm font-medium text-blue-600 dark:text-blue-400">
+                          {(() => {
+                            const assignedAt = task.created_at?.toDate?.();
+                            const dueAt = new Date(task.due_date);
+                            const completedAt = task.progress_updated_at?.toDate?.();
+                            
+                            if (!assignedAt || !dueAt || !completedAt) return "N/A";
+                            
+                            const totalTime = dueAt.getTime() - assignedAt.getTime();
+                            const timeLeft = dueAt.getTime() - completedAt.getTime();
+                            const timeOverdue = completedAt.getTime() - dueAt.getTime();
+                            
+                            if (completedAt <= dueAt) {
+                              const leftRatio = timeLeft / totalTime;
+                              if (leftRatio >= 0.5) return "100%";
+                              if (leftRatio >= 0 && leftRatio < 0.1) return "70%";
+                              return "60%";
+                            } else {
+                              const overdueRatio = timeOverdue / totalTime;
+                              if (overdueRatio <= 0.1) return "50%";
+                              if (overdueRatio <= 0.5) return "30%";
+                              return "10%";
+                            }
+                          })()}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 text-gray-700 dark:text-gray-300">
+                        {task.reviewpoints || "No review"}
+                      </td>
                     </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-100 bg-white">
-                    {tasks
-                      .filter((t) => t.assigned_to === selectedEmployee.id)
-                      .map((task) => (
-                        <tr key={task.id} className="hover:bg-gray-50">
-                          <td className="px-3 py-2 font-medium text-gray-900">
-                            {task.id.slice(-6)}
-                          </td>
-                          <td className="px-3 py-2 text-gray-900 max-w-32 truncate">
-                            {task.title}
-                          </td>
-                          <td className="px-3 py-2 text-gray-700 max-w-40 truncate">
-                            {task.description || "No description"}
-                          </td>
-                          <td className="px-3 py-2">
-                            <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${
-                              task.progress_status === "completed"
-                                ? "bg-green-100 text-green-800"
-                                : task.progress_status === "in_progress"
-                                ? "bg-yellow-100 text-yellow-800"
-                                : "bg-gray-100 text-gray-800"
-                            }`}>
-                              {task.progress_status || "pending"}
-                            </span>
-                          </td>
-                          <td className="px-3 py-2 text-gray-700">
-                            {task.due_date
-                              ? new Date(task.due_date).toLocaleDateString()
-                              : "No due date"}
-                          </td>
-                          <td className="px-3 py-2 text-gray-700">
-                            {task.created_at?.toDate?.()?.toLocaleDateString() || "N/A"}
-                          </td>
-                          <td className="px-3 py-2 text-gray-700">
-                            {task.progress_updated_at?.toDate?.()?.toLocaleDateString() || "N/A"}
-                          </td>
-                          <td className="px-3 py-2 text-gray-700">
-                            {task.reassign_history?.length || 0}
-                          </td>
-                          <td className="px-3 py-2">
-                            <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${
-                              task.progress_status === "completed"
-                                ? "bg-green-100 text-green-800"
-                                : "bg-red-100 text-red-800"
-                            }`}>
-                              {task.progress_status === "completed" ? "Done" : "Pending"}
-                            </span>
-                          </td>
-                          <td className="px-3 py-2 text-gray-700">
-                            {task.created_by || "Unknown"}
-                          </td>
-                          <td className="px-3 py-2 text-gray-700">
-                            {task.reviewpoints || "No review"}
-                          </td>
-                          <td className="px-3 py-2">
-                            <span className="text-xs font-medium text-blue-600">
-                              {(() => {
-                                const assignedAt = task.created_at?.toDate?.();
-                                const dueAt = new Date(task.due_date);
-                                const completedAt = task.progress_updated_at?.toDate?.();
-                                
-                                if (!assignedAt || !dueAt || !completedAt) return "N/A";
-                                
-                                const totalTime = dueAt.getTime() - assignedAt.getTime();
-                                const timeLeft = dueAt.getTime() - completedAt.getTime();
-                                const timeOverdue = completedAt.getTime() - dueAt.getTime();
-                                
-                                if (completedAt <= dueAt) {
-                                  const leftRatio = timeLeft / totalTime;
-                                  if (leftRatio >= 0.5) return "100%";
-                                  if (leftRatio >= 0 && leftRatio < 0.1) return "70%";
-                                  return "60%";
-                                } else {
-                                  const overdueRatio = timeOverdue / totalTime;
-                                  if (overdueRatio <= 0.1) return "50%";
-                                  if (overdueRatio <= 0.5) return "30%";
-                                  return "10%";
-                                }
-                              })()}
-                            </span>
-                          </td>
-                          <td className="px-3 py-2 text-gray-700 max-w-32 truncate">
-                            {task.comments || "No comments"}
-                          </td>
-                        </tr>
-                      ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </>
-        ) : (
-          <p className="text-sm text-gray-500">Loading performance data...</p>
-        )}
+                  ))}
+              </tbody>
+            </table>
+          </div>
+        </motion.div>
       </div>
     </div>
   );
