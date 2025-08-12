@@ -550,7 +550,7 @@ function Layout() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={toggleTheme}
-                className="p-2.5 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-purple-50 dark:hover:bg-purple-800/30 border border-purple-200 dark:border-purple-700 shadow-sm transition-all duration-200 hover:shadow-md"
+                className="p-2 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-purple-50 dark:hover:bg-purple-800/30 border border-purple-200 dark:border-purple-700 shadow-sm transition-all duration-200 hover:shadow-md"
                 title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
               >
                 {theme === "light" ? (
