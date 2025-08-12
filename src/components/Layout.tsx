@@ -122,12 +122,10 @@ function Layout() {
               className="flex items-center gap-2 hover:bg-purple-100 dark:hover:bg-purple-800/30 rounded-lg px-3 py-2 transition-all duration-200 group"
             >
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-500 dark:to-indigo-500 rounded-lg flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-200">
-                  <Sparkles className="w-4 h-4 text-white" />
-                </div>
+                
                 <div className="text-left">
                   <span className="text-base font-bold bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-400 dark:to-indigo-400 bg-clip-text text-transparent">
-                    TAS Elite
+                    TAS
                   </span>
                   <p className="text-xs text-gray-500 dark:text-gray-400">
                     Workspace
@@ -168,16 +166,16 @@ function Layout() {
         </div>
 
         {/* Navigation */}
-        <div className="flex-1 overflow-y-auto px-3 py-3 custom-scrollbar">
-          <nav className="space-y-2">
+        <div className="flex-1 overflow-y-auto px-4 py-4 custom-scrollbar">
+          <nav className="space-y-3">
             {/* Dashboard Section */}
             <div>
               <button
                 onClick={() => toggleSection("dashboard")}
-                className="flex items-center justify-between w-full px-3 py-2 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-purple-100 dark:hover:bg-purple-800/30 rounded-lg transition-all duration-200 group"
+                className="flex items-center justify-between w-full px-4 py-3 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-purple-100 dark:hover:bg-purple-800/30 rounded-xl transition-all duration-200 group"
               >
-                <div className="flex items-center gap-2">
-                  <Grid3X3 className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                <div className="flex items-center gap-3">
+                  <Grid3X3 className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                   <span className="font-medium">Dashboard</span>
                 </div>
                 <ChevronDown
