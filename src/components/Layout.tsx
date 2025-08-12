@@ -510,63 +510,7 @@ function Layout() {
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="relative filter-dropdown z-dropdown">
-                <button
-                  onClick={() => setFilterOpen(!filterOpen)}
-                  className="flex items-center gap-2 px-4 py-2 text-sm border border-purple-200 dark:border-purple-700 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-purple-50 dark:hover:bg-purple-800/30 shadow-sm transition-all duration-200 hover:shadow-md relative z-dropdown"
-                >
-                  <Filter className="w-4 h-4" />
-                  Filter
-                  <ChevronDown className="w-4 h-4" />
-                </button>
-                {filterOpen && (
-                  <motion.div 
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    className="absolute right-0 top-full mt-2 w-56 bg-white dark:bg-gray-800 border border-purple-200 dark:border-purple-700 rounded-xl shadow-2xl z-max p-4"
-                  >
-                    <div className="space-y-4">
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                          Status
-                        </label>
-                        <select className="w-full px-3 py-2 text-sm border border-purple-200 dark:border-purple-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500">
-                          <option>All Status</option>
-                          <option>Active</option>
-                          <option>Completed</option>
-                          <option>On Hold</option>
-                        </select>
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                          Assignee
-                        </label>
-                        <select className="w-full px-3 py-2 text-sm border border-purple-200 dark:border-purple-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-500">
-                          <option>All Members</option>
-                          <option>Me</option>
-                          <option>Team Lead</option>
-                          <option>Unassigned</option>
-                        </select>
-                      </div>
-                      <div className="flex justify-between pt-2">
-                        <button
-                          onClick={() => setFilterOpen(false)}
-                          className="px-3 py-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 transition-colors"
-                        >
-                          Clear
-                        </button>
-                        <button
-                          onClick={() => setFilterOpen(false)}
-                          className="px-4 py-1.5 text-sm bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-lg hover:from-purple-700 hover:to-indigo-700 transition-all duration-200 shadow-sm"
-                        >
-                          Apply
-                        </button>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </div>
+              
 
              
 
