@@ -465,7 +465,7 @@ function Layout() {
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Modern Top Header */}
-        <header className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-purple-200 dark:border-purple-800/50 px-6 py-4 shadow-lg relative z-dropdown">
+        <header className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-purple-200 dark:border-purple-800/50 px-4 py-3 shadow-lg relative z-dropdown">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <button
