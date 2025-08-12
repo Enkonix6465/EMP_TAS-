@@ -593,7 +593,7 @@ export default function Dashboard() {
               </span>
             </div>
             {events.length > 0 ? (
-              <div className="space-y-4 max-h-64 overflow-y-auto">
+              <div className="space-y-2 max-h-48 overflow-y-auto">
                 {events.slice(0, 5).map((event, index) => (
                   <motion.div
                     key={event.id}
