@@ -329,13 +329,21 @@ export default function EmployeePerformancePage() {
             setTasks(tasksData);
 
             resolve({ success: true });
-          } catch (error) {
-            reject(error);
+          } catch (error: any) {
+            // Check for specific network errors
+            if (error.message?.includes('Failed to fetch') ||
+                error.message?.includes('timeout') ||
+                error.code === 'unavailable' ||
+                !navigator.onLine) {
+              reject(new Error('Network connection failed'));
+            } else {
+              reject(error);
+            }
           }
         });
 
         const timeoutPromise = new Promise((_, reject) => {
-          setTimeout(() => reject(new Error('Firebase connection timeout')), 5000);
+          setTimeout(() => reject(new Error('Firebase connection timeout')), 3000); // Reduce timeout to 3 seconds
         });
 
         await Promise.race([fetchPromise, timeoutPromise]);
