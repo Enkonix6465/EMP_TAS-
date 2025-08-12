@@ -415,27 +415,27 @@ export default function Dashboard() {
           animate={{ opacity: 1, y: 0 }}
           className="flex items-center justify-between"
         >
-          <div className="flex items-center space-x-6">
+          <div className="flex items-center space-x-3">
             <motion.div
               whileHover={{ scale: 1.05, rotate: 5 }}
-              className="p-4 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 shadow-xl"
+              className="p-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 shadow-lg"
             >
-              <Sparkles className="h-10 w-10 text-white" />
+              <Sparkles className="h-6 w-6 text-white" />
             </motion.div>
             <div>
-              <motion.h1 
+              <motion.h1
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.2 }}
-                className="text-4xl font-bold text-gray-900 dark:text-white mb-2"
+                className="text-2xl font-bold text-gray-900 dark:text-white mb-1"
               >
                 Welcome back, {user?.email?.split('@')[0]}! 👋
               </motion.h1>
-              <motion.p 
+              <motion.p
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3 }}
-                className="text-gray-600 dark:text-gray-400 text-lg"
+                className="text-gray-600 dark:text-gray-400 text-sm"
               >
                 Here's your project overview for today
               </motion.p>
