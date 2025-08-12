@@ -127,7 +127,7 @@ function Layout() {
                 </div>
                 <div className="text-left">
                   <span className="text-base font-bold bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-400 dark:to-indigo-400 bg-clip-text text-transparent">
-                    TAS Elite
+                    TAS 
                   </span>
                   <p className="text-xs text-gray-500 dark:text-gray-400">
                     Workspace
