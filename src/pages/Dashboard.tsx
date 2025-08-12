@@ -543,11 +543,11 @@ export default function Dashboard() {
                 whileHover={{ scale: 1.02, x: 5 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => navigate('/calendar')}
-                className="w-full p-4 text-left bg-gradient-to-r from-emerald-50 to-green-50 dark:from-emerald-900/20 dark:to-green-900/20 hover:from-emerald-100 hover:to-green-100 dark:hover:from-emerald-900/30 dark:hover:to-green-900/30 rounded-xl border border-emerald-200 dark:border-emerald-700 transition-all cursor-pointer group"
+                className="w-full p-3 text-left bg-gradient-to-r from-emerald-50 to-green-50 dark:from-emerald-900/20 dark:to-green-900/20 hover:from-emerald-100 hover:to-green-100 dark:hover:from-emerald-900/30 dark:hover:to-green-900/30 rounded-lg border border-emerald-200 dark:border-emerald-700 transition-all cursor-pointer group"
               >
                 <div className="flex items-center">
-                  <Calendar className="h-5 w-5 text-emerald-600 dark:text-emerald-400 mr-3 group-hover:scale-110 transition-transform" />
-                  <span className="font-medium text-gray-900 dark:text-white">
+                  <Calendar className="h-4 w-4 text-emerald-600 dark:text-emerald-400 mr-2 group-hover:scale-110 transition-transform" />
+                  <span className="text-sm font-medium text-gray-900 dark:text-white">
                     Check Calendar
                   </span>
                 </div>
@@ -556,11 +556,11 @@ export default function Dashboard() {
                 whileHover={{ scale: 1.02, x: 5 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => navigate('/Performance')}
-                className="w-full p-4 text-left bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 hover:from-blue-100 hover:to-cyan-100 dark:hover:from-blue-900/30 dark:hover:to-cyan-900/30 rounded-xl border border-blue-200 dark:border-blue-700 transition-all cursor-pointer group"
+                className="w-full p-3 text-left bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 hover:from-blue-100 hover:to-cyan-100 dark:hover:from-blue-900/30 dark:hover:to-cyan-900/30 rounded-lg border border-blue-200 dark:border-blue-700 transition-all cursor-pointer group"
               >
                 <div className="flex items-center">
-                  <BarChart3 className="h-5 w-5 text-blue-600 dark:text-blue-400 mr-3 group-hover:scale-110 transition-transform" />
-                  <span className="font-medium text-gray-900 dark:text-white">
+                  <BarChart3 className="h-4 w-4 text-blue-600 dark:text-blue-400 mr-2 group-hover:scale-110 transition-transform" />
+                  <span className="text-sm font-medium text-gray-900 dark:text-white">
                     View Performance
                   </span>
                 </div>
