@@ -70,22 +70,22 @@ function Layout() {
       if (!event.target) return;
       const target = event.target as Element;
 
-      if (filterOpen && !target.closest('.filter-dropdown')) {
+      if (filterOpen && !target.closest(".filter-dropdown")) {
         setFilterOpen(false);
       }
-      if (sortOpen && !target.closest('.sort-dropdown')) {
+      if (sortOpen && !target.closest(".sort-dropdown")) {
         setSortOpen(false);
       }
-      if (workspaceOpen && !target.closest('.workspace-dropdown')) {
+      if (workspaceOpen && !target.closest(".workspace-dropdown")) {
         setWorkspaceOpen(false);
       }
-      if (projectOpen && !target.closest('.project-dropdown')) {
+      if (projectOpen && !target.closest(".project-dropdown")) {
         setProjectOpen(false);
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [filterOpen, sortOpen, workspaceOpen, projectOpen]);
 
   const toggleTheme = () => {
@@ -98,21 +98,22 @@ function Layout() {
   const closeSidebar = () => setIsSidebarOpen(false);
 
   const toggleSection = (section: string) => {
-    setExpandedSections(prev => ({
+    setExpandedSections((prev) => ({
       ...prev,
-      [section]: !prev[section as keyof typeof prev]
+      [section]: !prev[section as keyof typeof prev],
     }));
   };
 
   return (
     <div className="min-h-screen h-screen bg-gradient-to-br from-purple-50 via-indigo-50 to-purple-100 dark:from-indigo-950 dark:via-purple-950 dark:to-indigo-950 flex overflow-hidden">
       <FirebaseConnectionStatus />
-      
-      {/* Modern Sidebar */}
-      <div className={`${
-        isSidebarOpen ? "translate-x-0" : "-translate-x-full"
-      } md:translate-x-0 fixed md:static inset-y-0 left-0 z-50 w-[280px] bg-white/80 dark:bg-gray-900/90 backdrop-blur-xl border-r border-purple-200 dark:border-purple-800/50 transition-all duration-300 ease-in-out flex flex-col shadow-2xl`}>
 
+      {/* Modern Sidebar */}
+      <div
+        className={`${
+          isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+        } md:translate-x-0 fixed md:static inset-y-0 left-0 z-50 w-[280px] bg-white/80 dark:bg-gray-900/90 backdrop-blur-xl border-r border-purple-200 dark:border-purple-800/50 transition-all duration-300 ease-in-out flex flex-col shadow-2xl`}
+      >
         {/* Brand Header */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-purple-200 dark:border-purple-800/50">
           <div className="relative workspace-dropdown">
@@ -128,20 +129,24 @@ function Layout() {
                   <span className="text-lg font-bold bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-400 dark:to-indigo-400 bg-clip-text text-transparent">
                     TAS Elite
                   </span>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">Workspace</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">
+                    Workspace
+                  </p>
                 </div>
               </div>
               <ChevronDown className="w-4 h-4 text-gray-400 dark:text-gray-500 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors" />
             </button>
             {workspaceOpen && (
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
                 className="absolute top-full left-0 mt-2 w-64 bg-white dark:bg-gray-800 border border-purple-200 dark:border-purple-700 rounded-xl backdrop-blur-xl z-[9999] p-3 shadow-2xl"
               >
                 <div className="space-y-2">
-                  <div className="px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300">Workspaces</div>
+                  <div className="px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Workspaces
+                  </div>
                   <button
                     onClick={() => setWorkspaceOpen(false)}
                     className="w-full text-left px-3 py-2 text-sm hover:bg-purple-100 dark:hover:bg-purple-800/30 rounded-lg dark:text-gray-300 transition-colors"
@@ -164,21 +169,24 @@ function Layout() {
         {/* Navigation */}
         <div className="flex-1 overflow-y-auto px-4 py-4 custom-scrollbar">
           <nav className="space-y-3">
-
             {/* Dashboard Section */}
             <div>
               <button
-                onClick={() => toggleSection('dashboard')}
+                onClick={() => toggleSection("dashboard")}
                 className="flex items-center justify-between w-full px-4 py-3 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-purple-100 dark:hover:bg-purple-800/30 rounded-xl transition-all duration-200 group"
               >
                 <div className="flex items-center gap-3">
                   <Grid3X3 className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                   <span className="font-medium">Dashboard</span>
                 </div>
-                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${expandedSections.dashboard ? 'rotate-0' : '-rotate-90'}`} />
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-200 ${
+                    expandedSections.dashboard ? "rotate-0" : "-rotate-90"
+                  }`}
+                />
               </button>
               {expandedSections.dashboard && (
-                <motion.div 
+                <motion.div
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
@@ -239,17 +247,21 @@ function Layout() {
             {/* Projects Section */}
             <div>
               <button
-                onClick={() => toggleSection('projects')}
+                onClick={() => toggleSection("projects")}
                 className="flex items-center justify-between w-full px-4 py-3 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-purple-100 dark:hover:bg-purple-800/30 rounded-xl transition-all duration-200"
               >
                 <div className="flex items-center gap-3">
                   <Briefcase className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                   <span className="font-medium">Projects</span>
                 </div>
-                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${expandedSections.projects ? 'rotate-0' : '-rotate-90'}`} />
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-200 ${
+                    expandedSections.projects ? "rotate-0" : "-rotate-90"
+                  }`}
+                />
               </button>
               {expandedSections.projects && (
-                <motion.div 
+                <motion.div
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
@@ -286,17 +298,21 @@ function Layout() {
             {/* Team Management Section */}
             <div>
               <button
-                onClick={() => toggleSection('tickets')}
+                onClick={() => toggleSection("tickets")}
                 className="flex items-center justify-between w-full px-4 py-3 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-purple-100 dark:hover:bg-purple-800/30 rounded-xl transition-all duration-200"
               >
                 <div className="flex items-center gap-3">
                   <Users className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                   <span className="font-medium">Team Management</span>
                 </div>
-                <ChevronRight className={`w-4 h-4 transition-transform duration-200 ${expandedSections.tickets ? 'rotate-90' : 'rotate-0'}`} />
+                <ChevronRight
+                  className={`w-4 h-4 transition-transform duration-200 ${
+                    expandedSections.tickets ? "rotate-90" : "rotate-0"
+                  }`}
+                />
               </button>
               {expandedSections.tickets && (
-                <motion.div 
+                <motion.div
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
@@ -357,17 +373,21 @@ function Layout() {
             {/* Administration Section */}
             <div>
               <button
-                onClick={() => toggleSection('administration')}
+                onClick={() => toggleSection("administration")}
                 className="flex items-center justify-between w-full px-4 py-3 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-purple-100 dark:hover:bg-purple-800/30 rounded-xl transition-all duration-200"
               >
                 <div className="flex items-center gap-3">
                   <Shield className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                   <span className="font-medium">Administration</span>
                 </div>
-                <ChevronRight className={`w-4 h-4 transition-transform duration-200 ${expandedSections.administration ? 'rotate-90' : 'rotate-0'}`} />
+                <ChevronRight
+                  className={`w-4 h-4 transition-transform duration-200 ${
+                    expandedSections.administration ? "rotate-90" : "rotate-0"
+                  }`}
+                />
               </button>
               {expandedSections.administration && (
-                <motion.div 
+                <motion.div
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
@@ -400,7 +420,6 @@ function Layout() {
                 </motion.div>
               )}
             </div>
-
           </nav>
         </div>
 
@@ -408,11 +427,11 @@ function Layout() {
         <div className="border-t border-purple-200 dark:border-purple-800/50 px-4 py-4">
           <div className="flex items-center gap-3 bg-gradient-to-r from-purple-100 to-indigo-100 dark:from-purple-900/50 dark:to-indigo-900/50 rounded-xl px-4 py-3 shadow-sm border border-purple-200 dark:border-purple-700/50">
             <div className="w-10 h-10 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-xl flex items-center justify-center text-white text-sm font-semibold shadow-lg">
-              {user?.email?.charAt(0).toUpperCase() || 'A'}
+              {user?.email?.charAt(0).toUpperCase() || "A"}
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
-                {user?.email?.split('@')[0] || 'Admin'}
+                {user?.email?.split("@")[0] || "Admin"}
               </p>
               <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
                 Project Manager
@@ -463,14 +482,16 @@ function Layout() {
                   <ChevronDown className="w-4 h-4" />
                 </button>
                 {projectOpen && (
-                  <motion.div 
+                  <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 10 }}
                     className="absolute top-full left-0 mt-2 w-56 bg-white dark:bg-gray-800 border border-purple-200 dark:border-purple-700 rounded-xl shadow-2xl z-max p-3"
                   >
                     <div className="space-y-2">
-                      <div className="px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300">Recent Projects</div>
+                      <div className="px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+                        Recent Projects
+                      </div>
                       <Link
                         to="/mytasks"
                         onClick={() => setProjectOpen(false)}
@@ -510,10 +531,6 @@ function Layout() {
             </div>
 
             <div className="flex items-center gap-3">
-              
-
-             
-
               <motion.div
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -527,23 +544,20 @@ function Layout() {
                 </Link>
               </motion.div>
 
-             
-
               {/* Theme Toggle */}
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={toggleTheme}
                 className="p-2.5 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-purple-50 dark:hover:bg-purple-800/30 border border-purple-200 dark:border-purple-700 shadow-sm transition-all duration-200 hover:shadow-md"
-                title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+                title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
               >
-                {theme === 'light' ? (
+                {theme === "light" ? (
                   <Moon className="w-5 h-5" />
                 ) : (
                   <Sun className="w-5 h-5" />
                 )}
               </motion.button>
-
             </div>
           </div>
         </header>
