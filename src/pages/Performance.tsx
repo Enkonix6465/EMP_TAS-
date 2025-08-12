@@ -258,6 +258,15 @@ export default function EmployeePerformancePage() {
           return;
         }
 
+        // Check network connectivity first
+        if (!navigator.onLine) {
+          console.warn("No internet connection detected - using offline mode");
+          toast.error("No internet connection - using offline mode");
+          setUsingOfflineMode(true);
+          loadMockData();
+          return;
+        }
+
         // Try Firebase with timeout
         const fetchPromise = new Promise(async (resolve, reject) => {
           try {
