@@ -468,10 +468,10 @@ export default function Dashboard() {
               >
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
-                    <p className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-1">
+                    <p className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">
                       {stat.title}
                     </p>
-                    <p className="text-3xl font-bold text-gray-900 dark:text-white mb-3">
+                    <p className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
                       {stat.value}
                     </p>
                     {stat.change && (
