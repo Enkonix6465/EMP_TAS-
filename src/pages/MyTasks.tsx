@@ -147,19 +147,19 @@ const KanbanPage = () => {
         id: "mock-project-1",
         name: "Website Redesign",
         description: "Complete website redesign project with modern UI",
-        color: "#00D4FF"
+        color: "#8b5cf6"
       },
       {
         id: "mock-project-2",
         name: "Mobile Application",
         description: "iOS and Android app development",
-        color: "#FF6600"
+        color: "#a855f7"
       },
       {
         id: "mock-project-3",
         name: "Analytics Dashboard",
         description: "Real-time analytics and reporting dashboard",
-        color: "#f59e0b"
+        color: "#9333ea"
       }
     ];
 
@@ -327,7 +327,7 @@ const KanbanPage = () => {
 
   const getProjectColor = (projectId: string) => {
     const project = projects.find((p: any) => p.id === projectId);
-    return project?.color || "#6366f1";
+    return project?.color || "#8b5cf6";
   };
 
   // Enhanced filter logic
@@ -345,47 +345,25 @@ const KanbanPage = () => {
     return matchesSearch && matchesDate && matchesProject && matchesPriority && matchesAssignee;
   });
 
-  // Enhanced color schemes for better visual appeal
-  const getColumnColors = (status: string) => {
-    const lightTheme = {
-      pending: { bg: 'from-amber-50 to-orange-50', border: 'border-amber-200', icon: 'text-amber-600' },
-      in_progress: { bg: 'from-blue-50 to-cyan-50', border: 'border-blue-200', icon: 'text-blue-600' },
-      review: { bg: 'from-purple-50 to-indigo-50', border: 'border-purple-200', icon: 'text-purple-600' },
-      completed: { bg: 'from-emerald-50 to-green-50', border: 'border-emerald-200', icon: 'text-emerald-600' }
-    };
-    
-    const darkTheme = {
-      pending: { bg: 'from-amber-900/20 to-orange-900/20', border: 'border-amber-500/30', icon: 'text-amber-400' },
-      in_progress: { bg: 'from-blue-900/20 to-cyan-900/20', border: 'border-blue-500/30', icon: 'text-blue-400' },
-      review: { bg: 'from-purple-900/20 to-indigo-900/20', border: 'border-purple-500/30', icon: 'text-purple-400' },
-      completed: { bg: 'from-emerald-900/20 to-green-900/20', border: 'border-emerald-500/30', icon: 'text-emerald-400' }
-    };
-
-    return {
-      light: lightTheme[status as keyof typeof lightTheme] || lightTheme.pending,
-      dark: darkTheme[status as keyof typeof darkTheme] || darkTheme.pending
-    };
-  };
-
   const columns = [
     {
       id: "pending",
       title: "To Do",
       icon: Circle,
-      color: "amber",
-      glassEffect: "bg-gradient-to-br from-amber-50/80 to-orange-50/80 dark:from-amber-900/20 dark:to-orange-900/20",
-      borderColor: "border-amber-200/50 dark:border-amber-500/30",
-      iconColor: "text-amber-600 dark:text-amber-400",
+      color: "purple",
+      glassEffect: "bg-gradient-to-br from-purple-50/80 to-indigo-50/80 dark:from-purple-900/20 dark:to-indigo-900/20",
+      borderColor: "border-purple-200/50 dark:border-purple-500/30",
+      iconColor: "text-purple-600 dark:text-purple-400",
       count: filteredTasks.filter((t: any) => t.status === "pending").length
     },
     {
       id: "in_progress",
       title: "In Progress",
       icon: Clock,
-      color: "blue",
-      glassEffect: "bg-gradient-to-br from-blue-50/80 to-cyan-50/80 dark:from-blue-900/20 dark:to-cyan-900/20",
-      borderColor: "border-blue-200/50 dark:border-blue-500/30",
-      iconColor: "text-blue-600 dark:text-blue-400",
+      color: "purple",
+      glassEffect: "bg-gradient-to-br from-purple-50/80 to-violet-50/80 dark:from-purple-900/20 dark:to-violet-900/20",
+      borderColor: "border-purple-200/50 dark:border-purple-500/30",
+      iconColor: "text-purple-600 dark:text-purple-400",
       count: filteredTasks.filter((t: any) => t.status === "in_progress").length
     },
     {
@@ -393,7 +371,7 @@ const KanbanPage = () => {
       title: "Review",
       icon: Eye,
       color: "purple",
-      glassEffect: "bg-gradient-to-br from-purple-50/80 to-indigo-50/80 dark:from-purple-900/20 dark:to-indigo-900/20",
+      glassEffect: "bg-gradient-to-br from-indigo-50/80 to-purple-50/80 dark:from-indigo-900/20 dark:to-purple-900/20",
       borderColor: "border-purple-200/50 dark:border-purple-500/30",
       iconColor: "text-purple-600 dark:text-purple-400",
       count: filteredTasks.filter((t: any) => t.status === "review").length
@@ -402,10 +380,10 @@ const KanbanPage = () => {
       id: "completed",
       title: "Done",
       icon: CheckCircle,
-      color: "emerald",
-      glassEffect: "bg-gradient-to-br from-emerald-50/80 to-green-50/80 dark:from-emerald-900/20 dark:to-green-900/20",
-      borderColor: "border-emerald-200/50 dark:border-emerald-500/30",
-      iconColor: "text-emerald-600 dark:text-emerald-400",
+      color: "purple",
+      glassEffect: "bg-gradient-to-br from-purple-50/80 to-indigo-50/80 dark:from-purple-900/20 dark:to-indigo-900/20",
+      borderColor: "border-purple-200/50 dark:border-purple-500/30",
+      iconColor: "text-purple-600 dark:text-purple-400",
       count: filteredTasks.filter((t: any) => t.status === "completed").length
     }
   ];
@@ -530,13 +508,13 @@ const KanbanPage = () => {
   const getPriorityBadge = (priority: string) => {
     switch (priority) {
       case "high":
-        return "bg-red-100 text-red-700 border-red-200";
+        return "bg-red-100 text-red-700 border-red-200 dark:bg-red-900/30 dark:text-red-300 dark:border-red-500/30";
       case "medium":
-        return "bg-yellow-100 text-yellow-700 border-yellow-200";
+        return "bg-yellow-100 text-yellow-700 border-yellow-200 dark:bg-yellow-900/30 dark:text-yellow-300 dark:border-yellow-500/30";
       case "low":
-        return "bg-green-100 text-green-700 border-green-200";
+        return "bg-green-100 text-green-700 border-green-200 dark:bg-green-900/30 dark:text-green-300 dark:border-green-500/30";
       default:
-        return "bg-gray-100 text-gray-700 border-gray-200";
+        return "bg-gray-100 text-gray-700 border-gray-200 dark:bg-gray-900/30 dark:text-gray-300 dark:border-gray-500/30";
     }
   };
 
@@ -544,17 +522,17 @@ const KanbanPage = () => {
     const isOverdue = task.due_date && new Date(task.due_date) < new Date() && task.status !== "completed";
 
     const getCardBgColor = () => {
-      if (isOverdue) return 'enhanced-glass-card border-red-300/40 dark:border-red-400/50 bg-gradient-to-br from-red-50/70 via-pink-50/60 to-rose-50/70 dark:from-black/90 dark:via-black/80 dark:to-black/90';
+      if (isOverdue) return 'liquid-glass-card border-red-300/40 dark:border-red-400/50 bg-gradient-to-br from-red-50/70 via-pink-50/60 to-rose-50/70 dark:from-red-900/20 dark:via-red-800/10 dark:to-red-900/20';
 
       switch (task.status) {
         case 'completed':
-          return 'enhanced-glass-card border-blue-300/40 dark:border-purple-400/50 bg-gradient-to-br from-blue-50/70 via-gray-50/60 to-slate-50/70 dark:from-black/90 dark:via-black/80 dark:to-black/90';
+          return 'liquid-glass-card border-purple-300/40 dark:border-purple-400/50 bg-gradient-to-br from-purple-50/70 via-indigo-50/60 to-purple-50/70 dark:from-purple-900/20 dark:via-indigo-800/10 dark:to-purple-900/20';
         case 'in_progress':
-          return 'enhanced-glass-card border-blue-300/40 dark:border-purple-400/50 bg-gradient-to-br from-blue-50/70 via-sky-50/60 to-indigo-50/70 dark:from-black/90 dark:via-black/80 dark:to-black/90';
+          return 'liquid-glass-card border-purple-300/40 dark:border-purple-400/50 bg-gradient-to-br from-purple-50/70 via-violet-50/60 to-indigo-50/70 dark:from-purple-900/20 dark:via-violet-800/10 dark:to-indigo-900/20';
         case 'review':
-          return 'enhanced-glass-card border-gray-300/40 dark:border-purple-300/50 bg-gradient-to-br from-gray-50/70 via-slate-50/60 to-blue-50/70 dark:from-black/90 dark:via-black/80 dark:to-black/90';
+          return 'liquid-glass-card border-purple-300/40 dark:border-purple-400/50 bg-gradient-to-br from-indigo-50/70 via-purple-50/60 to-violet-50/70 dark:from-indigo-900/20 dark:via-purple-800/10 dark:to-violet-900/20';
         default:
-          return 'enhanced-glass-card border-gray-300/40 dark:border-purple-400/50 bg-gradient-to-br from-gray-50/70 via-slate-50/60 to-blue-50/70 dark:from-black/90 dark:via-black/80 dark:to-black/90';
+          return 'liquid-glass-card border-purple-300/40 dark:border-purple-400/50 bg-gradient-to-br from-purple-50/70 via-indigo-50/60 to-purple-50/70 dark:from-purple-900/20 dark:via-indigo-800/10 dark:to-purple-900/20';
       }
     };
 
@@ -574,19 +552,19 @@ const KanbanPage = () => {
           setSelectedTask(task);
           setShowTaskDetailModal(true);
         }}
-        className={`${getCardBgColor()} rounded-xl border p-4 mb-3 transition-all duration-500 cursor-pointer group relative overflow-hidden backdrop-blur-xl hover:-translate-y-2 hover:scale-[1.02] moving-border-subtle`}
+        className={`${getCardBgColor()} rounded-xl border p-4 mb-3 transition-all duration-500 cursor-pointer group relative overflow-hidden backdrop-blur-xl hover:-translate-y-2 hover:scale-[1.02]`}
       >
         {/* Enhanced Priority stripe */}
         <div className={`absolute top-0 left-0 w-full h-1.5 rounded-t-xl ${
-          task.priority === "high" ? "bg-gradient-to-r from-red-500 via-red-600 to-red-700 dark:from-purple-500 dark:via-purple-600 dark:to-purple-700 animate-pulse" :
-          task.priority === "medium" ? "bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 dark:from-purple-400 dark:via-purple-500 dark:to-purple-600" :
-          "bg-gradient-to-r from-gray-500 via-gray-600 to-gray-700 dark:from-purple-300 dark:via-purple-400 dark:to-purple-500"
+          task.priority === "high" ? "bg-gradient-to-r from-red-500 via-red-600 to-red-700 dark:from-red-500 dark:via-red-600 dark:to-red-700 animate-pulse" :
+          task.priority === "medium" ? "bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 dark:from-purple-400 dark:via-purple-500 dark:to-purple-600" :
+          "bg-gradient-to-r from-purple-300 via-purple-400 to-purple-500 dark:from-purple-300 dark:via-purple-400 dark:to-purple-500"
         }`} />
 
         {/* Header */}
         <div className="flex items-start justify-between mb-2">
           <div className="flex-1">
-            <h4 className="text-xs font-bold text-gray-900 dark:text-white leading-tight mb-1 group-hover:text-blue-600 dark:group-hover:text-purple-400 transition-colors duration-300">
+            <h4 className="text-xs font-bold text-gray-900 dark:text-white leading-tight mb-1 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors duration-300">
               {task.title}
             </h4>
             <div className="flex items-center gap-1">
@@ -595,7 +573,7 @@ const KanbanPage = () => {
                 {task.priority?.toUpperCase()}
               </span>
               {isOverdue && (
-                <span className="px-1.5 py-0.5 text-xs bg-red-100 text-red-700 rounded-full border border-red-200 flex items-center gap-1">
+                <span className="px-1.5 py-0.5 text-xs bg-red-100 text-red-700 rounded-full border border-red-200 flex items-center gap-1 dark:bg-red-900/30 dark:text-red-300 dark:border-red-500/30">
                   <AlertCircle className="w-2 h-2" />
                   Overdue
                 </span>
@@ -603,7 +581,7 @@ const KanbanPage = () => {
             </div>
           </div>
           <button 
-            className="opacity-0 group-hover:opacity-100 text-gray-400 hover:text-gray-600 p-1 transition-opacity"
+            className="opacity-0 group-hover:opacity-100 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 p-1 transition-opacity"
             onClick={(e) => {
               e.stopPropagation();
               // Add menu options
@@ -630,7 +608,7 @@ const KanbanPage = () => {
             <div className="flex items-center justify-between text-xs text-gray-700 dark:text-gray-200 mb-1">
               <span className="font-medium">Progress</span>
               <motion.span
-                className="font-bold text-blue-600 dark:text-purple-400"
+                className="font-bold text-purple-600 dark:text-purple-400"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 0.2 }}
@@ -640,12 +618,7 @@ const KanbanPage = () => {
             </div>
             <div className="w-full bg-gray-200/60 dark:bg-gray-700/50 rounded-full h-1.5 backdrop-blur-sm">
               <motion.div
-                className={`h-1.5 rounded-full ${
-                  task.status === 'completed' ? 'bg-gradient-to-r from-blue-500 via-gray-500 to-slate-500 dark:from-purple-400 dark:via-purple-500 dark:to-purple-600' :
-                  task.status === 'in_progress' ? 'bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 dark:from-purple-400 dark:via-purple-500 dark:to-purple-600' :
-                  task.status === 'review' ? 'bg-gradient-to-r from-gray-500 via-slate-500 to-blue-500 dark:from-purple-400 dark:via-purple-500 dark:to-purple-600' :
-                  'bg-gradient-to-r from-gray-500 via-slate-500 to-blue-500 dark:from-purple-400 dark:via-purple-500 dark:to-purple-600'
-                }`}
+                className="h-1.5 rounded-full bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 dark:from-purple-400 dark:via-purple-500 dark:to-purple-600"
                 initial={{ width: 0 }}
                 animate={{ width: `${task.progress}%` }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
@@ -668,7 +641,7 @@ const KanbanPage = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: index * 0.1 }}
                 whileHover={{ scale: 1.05 }}
-                className="px-1.5 py-0.5 text-xs bg-gradient-to-r from-blue-100/80 via-gray-100/70 to-slate-100/80 dark:from-purple-900/40 dark:via-purple-800/30 dark:to-purple-900/40 text-blue-700 dark:text-purple-300 rounded-lg border border-blue-200/50 dark:border-purple-400/30 font-medium shadow-sm backdrop-blur-sm"
+                className="px-1.5 py-0.5 text-xs bg-gradient-to-r from-purple-100/80 via-indigo-100/70 to-purple-100/80 dark:from-purple-900/40 dark:via-indigo-800/30 dark:to-purple-900/40 text-purple-700 dark:text-purple-300 rounded-lg border border-purple-200/50 dark:border-purple-400/30 font-medium shadow-sm backdrop-blur-sm"
               >
                 #{tag.trim()}
               </motion.span>
@@ -708,12 +681,12 @@ const KanbanPage = () => {
 
   if (loading) {
     return (
-      <div className="h-full bg-gradient-to-br from-cyan-50 via-orange-50 to-cyan-100 dark:bg-gradient-to-br dark:from-purple-900/20 dark:via-purple-800/30 dark:to-purple-900/20 flex items-center justify-center">
+      <div className="h-full bg-gradient-to-br from-purple-50 via-indigo-50 to-purple-100 dark:bg-gradient-to-br dark:from-purple-900/20 dark:via-indigo-800/30 dark:to-purple-900/20 flex items-center justify-center">
         <div className="text-center">
           <div className="relative">
-            <div className="animate-spin rounded-full h-12 w-12 border-4 border-blue-200 border-t-blue-600 dark:border-blue-400 dark:border-t-blue-300 mx-auto mb-4"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-4 border-purple-200 border-t-purple-600 dark:border-purple-400 dark:border-t-purple-300 mx-auto mb-4"></div>
             <div className="absolute inset-0 flex items-center justify-center">
-              <Layers className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+              <Layers className="w-5 h-5 text-purple-600 dark:text-purple-400" />
             </div>
           </div>
           <p className="text-gray-600 dark:text-gray-300 font-medium text-sm">Loading your workspace...</p>
@@ -726,18 +699,18 @@ const KanbanPage = () => {
   }
 
   return (
-    <div className="flex flex-col h-full bg-gradient-to-br from-cyan-50 via-orange-50 to-cyan-100 dark:bg-gradient-to-br dark:from-purple-900/20 dark:via-purple-800/30 dark:to-purple-900/20 backdrop-blur-sm">
+    <div className="flex flex-col h-full bg-gradient-to-br from-purple-50 via-indigo-50 to-purple-100 dark:bg-gradient-to-br dark:from-purple-900/20 dark:via-indigo-800/30 dark:to-purple-900/20 backdrop-blur-sm">
       {/* Enhanced Header */}
-      <div className="liquid-glass border-b border-gray-200 dark:border-purple-500/30 p-3 flex-shrink-0 backdrop-blur-2xl bg-gradient-to-r from-cyan-50/80 via-orange-50/80 to-cyan-100/80 dark:bg-gradient-to-r dark:from-black/95 dark:via-black/90 dark:to-black/95">
+      <div className="liquid-glass border-b border-purple-200 dark:border-purple-500/30 p-3 flex-shrink-0 backdrop-blur-2xl bg-gradient-to-r from-purple-50/80 via-indigo-50/80 to-purple-100/80 dark:bg-gradient-to-r dark:from-black/95 dark:via-black/90 dark:to-black/95">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-gradient-to-r from-blue-600 via-gray-600 to-slate-600 rounded-xl flex items-center justify-center relative overflow-hidden">
+              <div className="w-8 h-8 bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-600 rounded-xl flex items-center justify-center relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent animate-pulse" />
                 <Layers className="w-4 h-4 text-white relative z-10" />
               </div>
               <div>
-                <h1 className="text-lg font-bold text-gray-900 dark:text-white bg-gradient-to-r from-blue-600 to-gray-600 dark:from-purple-400 dark:to-purple-500 bg-clip-text text-transparent">
+                <h1 className="text-lg font-bold text-gray-900 dark:text-white bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-400 dark:to-indigo-400 bg-clip-text text-transparent">
                   My Task Board
                 </h1>
                 <p className="text-xs text-gray-600 dark:text-gray-300">
@@ -747,11 +720,11 @@ const KanbanPage = () => {
             </div>
             
             <div className="flex items-center gap-1">
-              <span className="px-2 py-1 text-xs bg-gradient-to-r from-blue-100/80 to-gray-100/80 dark:from-purple-900/40 dark:to-purple-800/40 text-blue-700 dark:text-purple-300 border border-blue-200/50 dark:border-purple-400/30 rounded-full flex items-center gap-1 backdrop-blur-sm">
+              <span className="px-2 py-1 text-xs bg-gradient-to-r from-purple-100/80 to-indigo-100/80 dark:from-purple-900/40 dark:to-indigo-800/40 text-purple-700 dark:text-purple-300 border border-purple-200/50 dark:border-purple-400/30 rounded-full flex items-center gap-1 backdrop-blur-sm">
                 <Activity className="w-2 h-2" />
                 {navigator.onLine ? 'Live' : 'Offline'}
               </span>
-              <span className="px-2 py-1 text-xs bg-gradient-to-r from-gray-100/80 to-slate-100/80 dark:from-purple-900/40 dark:to-purple-800/40 text-gray-700 dark:text-purple-300 border border-gray-200/50 dark:border-purple-400/30 rounded-full backdrop-blur-sm shadow-sm">
+              <span className="px-2 py-1 text-xs bg-gradient-to-r from-indigo-100/80 to-purple-100/80 dark:from-indigo-900/40 dark:to-purple-800/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200/50 dark:border-indigo-400/30 rounded-full backdrop-blur-sm shadow-sm">
                 {Math.round((columns.find(c => c.id === "completed")?.count || 0) / Math.max(filteredTasks.length, 1) * 100)}% Complete
               </span>
             </div>
@@ -766,7 +739,7 @@ const KanbanPage = () => {
                 placeholder="Search tasks, tags, or people..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-7 pr-3 py-1.5 text-xs border border-gray-200/50 dark:border-purple-500/30 rounded-lg bg-white/80 dark:bg-black/60 text-gray-900 dark:text-purple-100 placeholder:text-gray-400 dark:placeholder:text-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-purple-400 focus:border-transparent backdrop-blur-xl w-48"
+                className="pl-7 pr-3 py-1.5 text-xs border border-purple-200/50 dark:border-purple-500/30 rounded-lg bg-white/80 dark:bg-black/60 text-gray-900 dark:text-purple-100 placeholder:text-gray-400 dark:placeholder:text-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-purple-400 focus:border-transparent backdrop-blur-xl w-48"
               />
             </div>
 
@@ -774,7 +747,7 @@ const KanbanPage = () => {
             <div className="relative filter-dropdown">
               <button
                 onClick={() => setFilterOpen(!filterOpen)}
-                className="flex items-center gap-1 px-3 py-1.5 text-xs border-2 border-cyan-300 dark:border-orange-500/40 rounded-lg bg-white/95 dark:bg-black/95 text-gray-900 dark:text-white hover:bg-cyan-50 dark:hover:bg-orange-900/20 transition-all duration-200 z-30 relative shadow-lg hover:shadow-xl font-medium"
+                className="flex items-center gap-1 px-3 py-1.5 text-xs border-2 border-purple-300 dark:border-purple-500/40 rounded-lg bg-white/95 dark:bg-black/95 text-gray-900 dark:text-white hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-all duration-200 z-30 relative shadow-lg hover:shadow-xl font-medium"
               >
                 <Filter className="w-3 h-3" />
                 Filters
@@ -782,7 +755,7 @@ const KanbanPage = () => {
               </button>
 
               {filterOpen && (
-                <div className="absolute right-0 top-full mt-2 w-64 bg-white/95 dark:bg-black/95 backdrop-blur-xl border border-gray-200 dark:border-purple-500/30 rounded-xl z-[99999] p-4 shadow-2xl">
+                <div className="absolute right-0 top-full mt-2 w-64 bg-white/95 dark:bg-black/95 backdrop-blur-xl border border-purple-200 dark:border-purple-500/30 rounded-xl z-[99999] p-4 shadow-2xl">
                   <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-3">Filter Tasks</h3>
                   
                   <div className="space-y-3">
@@ -794,7 +767,7 @@ const KanbanPage = () => {
                         <select
                           value={selectedPriority}
                           onChange={(e) => setSelectedPriority(e.target.value)}
-                          className="w-full px-2 py-1.5 text-xs border border-gray-200 dark:border-purple-500/30 rounded-lg bg-white dark:bg-black/90 text-gray-900 dark:text-purple-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                          className="w-full px-2 py-1.5 text-xs border border-purple-200 dark:border-purple-500/30 rounded-lg bg-white dark:bg-black/90 text-gray-900 dark:text-purple-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
                         >
                           <option value="">All Priorities</option>
                           <option value="high">High</option>
@@ -811,7 +784,7 @@ const KanbanPage = () => {
                           type="date"
                           value={selectedDate}
                           onChange={(e) => setSelectedDate(e.target.value)}
-                          className="w-full px-2 py-1.5 text-xs border border-gray-200 dark:border-purple-500/30 rounded-lg bg-white dark:bg-black/90 text-gray-900 dark:text-purple-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                          className="w-full px-2 py-1.5 text-xs border border-purple-200 dark:border-purple-500/30 rounded-lg bg-white dark:bg-black/90 text-gray-900 dark:text-purple-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
                         />
                       </div>
                     </div>
@@ -823,7 +796,7 @@ const KanbanPage = () => {
                       <select
                         value={selectedAssignee}
                         onChange={(e) => setSelectedAssignee(e.target.value)}
-                        className="w-full px-2 py-1.5 text-xs border border-gray-200 dark:border-purple-500/30 rounded-lg bg-white dark:bg-black/90 text-gray-900 dark:text-purple-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                        className="w-full px-2 py-1.5 text-xs border border-purple-200 dark:border-purple-500/30 rounded-lg bg-white dark:bg-black/90 text-gray-900 dark:text-purple-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
                       >
                         <option value="">All Assignees</option>
                         {employees.map((emp: any) => (
@@ -841,7 +814,7 @@ const KanbanPage = () => {
                       <select
                         value={selectedProject}
                         onChange={(e) => setSelectedProject(e.target.value)}
-                        className="w-full px-2 py-1.5 text-xs border border-gray-200 dark:border-purple-500/30 rounded-lg bg-white dark:bg-black/90 text-gray-900 dark:text-purple-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                        className="w-full px-2 py-1.5 text-xs border border-purple-200 dark:border-purple-500/30 rounded-lg bg-white dark:bg-black/90 text-gray-900 dark:text-purple-100 focus:outline-none focus:ring-2 focus:ring-purple-500"
                       >
                         <option value="">All Projects</option>
                         {projects.map((project: any) => (
@@ -879,7 +852,7 @@ const KanbanPage = () => {
 
             <button
               onClick={() => setShowNewTaskModal(true)}
-              className="flex items-center gap-1 px-3 py-1.5 text-xs bg-gradient-to-r from-purple-600 via-purple-700 to-purple-800 text-white rounded-lg hover:from-purple-700 hover:via-purple-800 hover:to-purple-900 transition-all shadow-xl hover:shadow-2xl transform hover:scale-105 backdrop-blur-sm border border-white/20"
+              className="flex items-center gap-1 px-3 py-1.5 text-xs bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 text-white rounded-lg hover:from-purple-700 hover:via-indigo-700 hover:to-purple-800 transition-all shadow-xl hover:shadow-2xl transform hover:scale-105 backdrop-blur-sm border border-white/20"
             >
               <Plus className="w-3 h-3" />
               New Task
@@ -965,7 +938,7 @@ const KanbanPage = () => {
                     initial={{ width: 0 }}
                     animate={{ width: `${Math.min((column.count / Math.max(filteredTasks.length, 1)) * 100, 100)}%` }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
-                    className="bg-gradient-to-r from-gray-700 to-gray-800 h-1.5 rounded-full shadow-sm"
+                    className="bg-gradient-to-r from-purple-600 to-indigo-600 h-1.5 rounded-full shadow-sm"
                   />
                 </div>
               </motion.div>
@@ -993,7 +966,7 @@ const KanbanPage = () => {
                     animate={{ opacity: 1 }}
                     className="flex flex-col items-center justify-center py-8 text-gray-400 dark:text-purple-500"
                   >
-                    <div className="w-12 h-12 bg-gray-200/60 dark:bg-purple-700/60 rounded-xl flex items-center justify-center mb-3 backdrop-blur-sm border border-gray-300/30 dark:border-purple-500/30">
+                    <div className="w-12 h-12 bg-purple-200/60 dark:bg-purple-700/60 rounded-xl flex items-center justify-center mb-3 backdrop-blur-sm border border-purple-300/30 dark:border-purple-500/30">
                       <column.icon className="w-5 h-5" />
                     </div>
                     <p className="text-sm font-medium mb-2">No tasks yet</p>
@@ -1035,20 +1008,20 @@ const KanbanPage = () => {
               initial={{ opacity: 0, scale: 0.9, y: 50 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 50 }}
-              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-gradient-to-br from-white/95 via-cyan-50/90 to-orange-50/90 dark:from-black/95 dark:via-purple-900/90 dark:to-purple-800/90 rounded-3xl shadow-2xl border-2 border-cyan-200/50 dark:border-purple-500/30 backdrop-blur-xl"
+              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-gradient-to-br from-white/95 via-purple-50/90 to-indigo-50/90 dark:from-black/95 dark:via-purple-900/90 dark:to-indigo-800/90 rounded-3xl shadow-2xl border-2 border-purple-200/50 dark:border-purple-500/30 backdrop-blur-xl"
             >
               {/* Modal Header */}
-              <div className="sticky top-0 bg-gradient-to-r from-cyan-500/10 via-orange-500/10 to-cyan-500/10 dark:from-purple-500/10 dark:via-purple-600/10 dark:to-purple-500/10 p-6 border-b border-cyan-200/30 dark:border-purple-500/30 backdrop-blur-xl z-10">
+              <div className="sticky top-0 bg-gradient-to-r from-purple-500/10 via-indigo-500/10 to-purple-500/10 dark:from-purple-500/10 dark:via-indigo-600/10 dark:to-purple-500/10 p-6 border-b border-purple-200/30 dark:border-purple-500/30 backdrop-blur-xl z-10">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <motion.div
                       whileHover={{ scale: 1.1, rotate: 10 }}
-                      className="w-12 h-12 bg-gradient-to-r from-cyan-500 to-orange-500 dark:from-purple-500 dark:to-purple-600 rounded-2xl flex items-center justify-center shadow-xl"
+                      className="w-12 h-12 bg-gradient-to-r from-purple-500 to-indigo-500 dark:from-purple-500 dark:to-indigo-600 rounded-2xl flex items-center justify-center shadow-xl"
                     >
                       <Plus className="w-6 h-6 text-white" />
                     </motion.div>
                     <div>
-                      <h2 className="text-2xl font-bold bg-gradient-to-r from-cyan-600 to-orange-600 dark:from-purple-400 dark:to-purple-500 bg-clip-text text-transparent">
+                      <h2 className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-400 dark:to-indigo-400 bg-clip-text text-transparent">
                         Create New Task
                       </h2>
                       <p className="text-sm text-gray-600 dark:text-gray-300">
@@ -1074,15 +1047,15 @@ const KanbanPage = () => {
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-gradient-to-r from-blue-50/80 to-cyan-50/80 dark:from-blue-900/20 dark:to-purple-900/20 p-4 rounded-2xl border border-blue-200/50 dark:border-blue-500/30"
+                    className="bg-gradient-to-r from-purple-50/80 to-indigo-50/80 dark:from-purple-900/20 dark:to-indigo-900/20 p-4 rounded-2xl border border-purple-200/50 dark:border-purple-500/30"
                   >
                     <div className="flex items-center gap-3">
-                      <Target className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                      <Target className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                       <div>
-                        <p className="text-sm font-medium text-blue-700 dark:text-blue-300">
+                        <p className="text-sm font-medium text-purple-700 dark:text-purple-300">
                           Adding to: <span className="font-bold">{columns.find(c => c.id === newTaskColumn)?.title}</span>
                         </p>
-                        <p className="text-xs text-blue-600/70 dark:text-blue-400/70">
+                        <p className="text-xs text-purple-600/70 dark:text-purple-400/70">
                           This task will be created in the selected column
                         </p>
                       </div>
@@ -1102,7 +1075,7 @@ const KanbanPage = () => {
                       type="text"
                       value={newTaskForm.title}
                       onChange={(e) => setNewTaskForm(prev => ({ ...prev, title: e.target.value }))}
-                      className="w-full px-4 py-3 border-2 border-gray-200/50 dark:border-gray-600/50 rounded-xl bg-white/80 dark:bg-gray-800/80 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 dark:focus:ring-purple-500 focus:border-cyan-500 dark:focus:border-purple-500 transition-all duration-300 backdrop-blur-sm shadow-lg hover:shadow-xl"
+                      className="w-full px-4 py-3 border-2 border-purple-200/50 dark:border-purple-600/50 rounded-xl bg-white/80 dark:bg-gray-800/80 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-purple-500 focus:border-purple-500 dark:focus:border-purple-500 transition-all duration-300 backdrop-blur-sm shadow-lg hover:shadow-xl"
                       placeholder="Enter a clear, actionable task title..."
                       autoFocus
                     />
@@ -1117,7 +1090,7 @@ const KanbanPage = () => {
                       whileFocus={{ scale: 1.02 }}
                       value={newTaskForm.priority}
                       onChange={(e) => setNewTaskForm(prev => ({ ...prev, priority: e.target.value }))}
-                      className="w-full px-4 py-3 border-2 border-gray-200/50 dark:border-gray-600/50 rounded-xl bg-white/80 dark:bg-gray-800/80 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 dark:focus:ring-purple-500 transition-all duration-300 backdrop-blur-sm shadow-lg hover:shadow-xl"
+                      className="w-full px-4 py-3 border-2 border-purple-200/50 dark:border-purple-600/50 rounded-xl bg-white/80 dark:bg-gray-800/80 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-purple-500 transition-all duration-300 backdrop-blur-sm shadow-lg hover:shadow-xl"
                     >
                       <option value="low">🟢 Low Priority</option>
                       <option value="medium">🟡 Medium Priority</option>
@@ -1135,7 +1108,7 @@ const KanbanPage = () => {
                       type="date"
                       value={newTaskForm.due_date}
                       onChange={(e) => setNewTaskForm(prev => ({ ...prev, due_date: e.target.value }))}
-                      className="w-full px-4 py-3 border-2 border-gray-200/50 dark:border-gray-600/50 rounded-xl bg-white/80 dark:bg-gray-800/80 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 dark:focus:ring-purple-500 transition-all duration-300 backdrop-blur-sm shadow-lg hover:shadow-xl"
+                      className="w-full px-4 py-3 border-2 border-purple-200/50 dark:border-purple-600/50 rounded-xl bg-white/80 dark:bg-gray-800/80 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-purple-500 transition-all duration-300 backdrop-blur-sm shadow-lg hover:shadow-xl"
                     />
                   </div>
 
@@ -1148,7 +1121,7 @@ const KanbanPage = () => {
                       whileFocus={{ scale: 1.02 }}
                       value={newTaskForm.project_id}
                       onChange={(e) => setNewTaskForm(prev => ({ ...prev, project_id: e.target.value }))}
-                      className="w-full px-4 py-3 border-2 border-gray-200/50 dark:border-gray-600/50 rounded-xl bg-white/80 dark:bg-gray-800/80 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 dark:focus:ring-purple-500 transition-all duration-300 backdrop-blur-sm shadow-lg hover:shadow-xl"
+                      className="w-full px-4 py-3 border-2 border-purple-200/50 dark:border-purple-600/50 rounded-xl bg-white/80 dark:bg-gray-800/80 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-purple-500 transition-all duration-300 backdrop-blur-sm shadow-lg hover:shadow-xl"
                     >
                       <option value="">📁 Select project...</option>
                       {projects.map((project: any) => (
@@ -1169,7 +1142,7 @@ const KanbanPage = () => {
                       type="text"
                       value={newTaskForm.tags}
                       onChange={(e) => setNewTaskForm(prev => ({ ...prev, tags: e.target.value }))}
-                      className="w-full px-4 py-3 border-2 border-gray-200/50 dark:border-gray-600/50 rounded-xl bg-white/80 dark:bg-gray-800/80 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 dark:focus:ring-purple-500 transition-all duration-300 backdrop-blur-sm shadow-lg hover:shadow-xl"
+                      className="w-full px-4 py-3 border-2 border-purple-200/50 dark:border-purple-600/50 rounded-xl bg-white/80 dark:bg-gray-800/80 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-purple-500 transition-all duration-300 backdrop-blur-sm shadow-lg hover:shadow-xl"
                       placeholder="frontend, api, urgent..."
                     />
                   </div>
@@ -1184,7 +1157,7 @@ const KanbanPage = () => {
                       value={newTaskForm.description}
                       onChange={(e) => setNewTaskForm(prev => ({ ...prev, description: e.target.value }))}
                       rows={4}
-                      className="w-full px-4 py-3 border-2 border-gray-200/50 dark:border-gray-600/50 rounded-xl bg-white/80 dark:bg-gray-800/80 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 dark:focus:ring-purple-500 transition-all duration-300 backdrop-blur-sm shadow-lg hover:shadow-xl resize-none"
+                      className="w-full px-4 py-3 border-2 border-purple-200/50 dark:border-purple-600/50 rounded-xl bg-white/80 dark:bg-gray-800/80 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-purple-500 transition-all duration-300 backdrop-blur-sm shadow-lg hover:shadow-xl resize-none"
                       placeholder="Provide context and details for this task..."
                     />
                   </div>
@@ -1205,7 +1178,7 @@ const KanbanPage = () => {
                     whileTap={{ scale: 0.98 }}
                     onClick={handleAddTask}
                     disabled={!newTaskForm.title.trim()}
-                    className="flex-1 sm:flex-auto flex items-center justify-center gap-3 px-6 py-3 bg-gradient-to-r from-cyan-500 via-orange-500 to-cyan-600 dark:from-purple-600 dark:via-purple-700 dark:to-purple-800 text-white rounded-xl hover:from-cyan-600 hover:via-orange-600 hover:to-cyan-700 dark:hover:from-purple-700 dark:hover:via-purple-800 dark:hover:to-purple-900 transition-all shadow-xl hover:shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed font-semibold"
+                    className="flex-1 sm:flex-auto flex items-center justify-center gap-3 px-6 py-3 bg-gradient-to-r from-purple-500 via-indigo-500 to-purple-600 dark:from-purple-600 dark:via-indigo-600 dark:to-purple-700 text-white rounded-xl hover:from-purple-600 hover:via-indigo-600 hover:to-purple-700 dark:hover:from-purple-700 dark:hover:via-indigo-700 dark:hover:to-purple-800 transition-all shadow-xl hover:shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed font-semibold"
                   >
                     <Save className="w-5 h-5" />
                     Create Task
@@ -1233,17 +1206,17 @@ const KanbanPage = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 40 }}
               transition={{ type: "spring", damping: 20, stiffness: 300 }}
-              className="relative w-full max-w-4xl bg-gradient-to-br from-white/95 to-gray-50/95 dark:from-black/95 dark:to-black/90 rounded-3xl shadow-2xl max-h-[90vh] overflow-y-auto border-2 border-cyan-200/50 dark:border-purple-500/30 backdrop-blur-xl"
+              className="relative w-full max-w-4xl bg-gradient-to-br from-white/95 to-purple-50/95 dark:from-black/95 dark:to-purple-900/90 rounded-3xl shadow-2xl max-h-[90vh] overflow-y-auto border-2 border-purple-200/50 dark:border-purple-500/30 backdrop-blur-xl"
             >
               {/* Task Detail Header */}
-              <div className="bg-gradient-to-r from-cyan-500/20 via-orange-500/20 to-cyan-500/20 dark:from-purple-600/20 dark:via-purple-700/20 dark:to-purple-600/20 p-6 border-b border-cyan-200/30 dark:border-purple-500/30">
+              <div className="bg-gradient-to-r from-purple-500/20 via-indigo-500/20 to-purple-500/20 dark:from-purple-600/20 dark:via-indigo-700/20 dark:to-purple-600/20 p-6 border-b border-purple-200/30 dark:border-purple-500/30">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <motion.div
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       transition={{ delay: 0.2 }}
-                      className="w-12 h-12 bg-gradient-to-r from-cyan-500 to-orange-500 dark:from-purple-500 dark:to-purple-600 rounded-2xl flex items-center justify-center relative overflow-hidden shadow-xl"
+                      className="w-12 h-12 bg-gradient-to-r from-purple-500 to-indigo-500 dark:from-purple-500 dark:to-indigo-600 rounded-2xl flex items-center justify-center relative overflow-hidden shadow-xl"
                     >
                       <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent animate-pulse" />
                       {getPriorityIcon((selectedTask as any).priority)}
@@ -1260,7 +1233,7 @@ const KanbanPage = () => {
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.1 }}
-                        className="text-cyan-600 dark:text-purple-400 text-sm font-medium"
+                        className="text-purple-600 dark:text-purple-400 text-sm font-medium"
                       >
                         Task #{(selectedTask as any).id?.slice(-8)} • {(selectedTask as any).status?.replace('_', ' ').toUpperCase()}
                       </motion.p>
@@ -1288,7 +1261,7 @@ const KanbanPage = () => {
                         <MessageCircle className="w-5 h-5" />
                         Description
                       </h3>
-                      <div className="p-4 bg-gray-50/80 dark:bg-gray-800/50 rounded-xl border border-gray-200/50 dark:border-gray-700/50 backdrop-blur-sm">
+                      <div className="p-4 bg-purple-50/80 dark:bg-purple-800/20 rounded-xl border border-purple-200/50 dark:border-purple-700/50 backdrop-blur-sm">
                         <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
                           {(selectedTask as any).description || "No description provided."}
                         </p>
@@ -1303,9 +1276,9 @@ const KanbanPage = () => {
                           Progress
                         </h3>
                         <div className="flex items-center gap-3">
-                          <div className="flex-1 bg-gray-200/60 dark:bg-gray-700/50 rounded-full h-3 backdrop-blur-sm">
+                          <div className="flex-1 bg-purple-200/60 dark:bg-purple-700/50 rounded-full h-3 backdrop-blur-sm">
                             <div
-                              className="bg-gradient-to-r from-cyan-500 to-orange-500 dark:from-purple-500 dark:to-purple-600 h-3 rounded-full transition-all duration-300 shadow-sm"
+                              className="bg-gradient-to-r from-purple-500 to-indigo-500 dark:from-purple-500 dark:to-indigo-600 h-3 rounded-full transition-all duration-300 shadow-sm"
                               style={{ width: `${(selectedTask as any).progress}%` }}
                             />
                           </div>
@@ -1327,7 +1300,7 @@ const KanbanPage = () => {
                           {(selectedTask as any).tags.split(',').map((tag: string, index: number) => (
                             <span
                               key={index}
-                              className="px-3 py-1 text-sm bg-gradient-to-r from-cyan-100/80 to-orange-100/80 dark:from-purple-900/40 dark:to-purple-800/40 text-cyan-700 dark:text-purple-300 rounded-lg border border-cyan-200/50 dark:border-purple-400/30 backdrop-blur-sm"
+                              className="px-3 py-1 text-sm bg-gradient-to-r from-purple-100/80 to-indigo-100/80 dark:from-purple-900/40 dark:to-indigo-800/40 text-purple-700 dark:text-purple-300 rounded-lg border border-purple-200/50 dark:border-purple-400/30 backdrop-blur-sm"
                             >
                               #{tag.trim()}
                             </span>
@@ -1339,26 +1312,26 @@ const KanbanPage = () => {
 
                   {/* Sidebar */}
                   <div className="space-y-4">
-                    <div className="p-4 bg-gray-50/80 dark:bg-gray-800/50 rounded-xl border border-gray-200/50 dark:border-gray-700/50 backdrop-blur-sm">
+                    <div className="p-4 bg-purple-50/80 dark:bg-purple-800/20 rounded-xl border border-purple-200/50 dark:border-purple-700/50 backdrop-blur-sm">
                       <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Status</h3>
                       <span className={`px-3 py-1 text-sm rounded-lg ${
-                        (selectedTask as any).status === "completed" ? "bg-green-100 text-green-700 border border-green-200" :
-                        (selectedTask as any).status === "in_progress" ? "bg-blue-100 text-blue-700 border border-blue-200" :
-                        (selectedTask as any).status === "review" ? "bg-yellow-100 text-yellow-700 border border-yellow-200" :
-                        "bg-gray-100 text-gray-700 border border-gray-200"
+                        (selectedTask as any).status === "completed" ? "bg-purple-100 text-purple-700 border border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-500/30" :
+                        (selectedTask as any).status === "in_progress" ? "bg-purple-100 text-purple-700 border border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-500/30" :
+                        (selectedTask as any).status === "review" ? "bg-purple-100 text-purple-700 border border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-500/30" :
+                        "bg-purple-100 text-purple-700 border border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-500/30"
                       }`}>
                         {(selectedTask as any).status?.replace('_', ' ').toUpperCase()}
                       </span>
                     </div>
 
-                    <div className="p-4 bg-gray-50/80 dark:bg-gray-800/50 rounded-xl border border-gray-200/50 dark:border-gray-700/50 backdrop-blur-sm">
+                    <div className="p-4 bg-purple-50/80 dark:bg-purple-800/20 rounded-xl border border-purple-200/50 dark:border-purple-700/50 backdrop-blur-sm">
                       <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Priority</h3>
                       <span className={`px-3 py-1 text-sm rounded-lg border ${getPriorityBadge((selectedTask as any).priority)}`}>
                         {(selectedTask as any).priority?.toUpperCase()}
                       </span>
                     </div>
 
-                    <div className="p-4 bg-gray-50/80 dark:bg-gray-800/50 rounded-xl border border-gray-200/50 dark:border-gray-700/50 backdrop-blur-sm">
+                    <div className="p-4 bg-purple-50/80 dark:bg-purple-800/20 rounded-xl border border-purple-200/50 dark:border-purple-700/50 backdrop-blur-sm">
                       <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Assignee</h3>
                       <div className="flex items-center gap-2">
                         <img
@@ -1373,7 +1346,7 @@ const KanbanPage = () => {
                     </div>
 
                     {(selectedTask as any).due_date && (
-                      <div className="p-4 bg-gray-50/80 dark:bg-gray-800/50 rounded-xl border border-gray-200/50 dark:border-gray-700/50 backdrop-blur-sm">
+                      <div className="p-4 bg-purple-50/80 dark:bg-purple-800/20 rounded-xl border border-purple-200/50 dark:border-purple-700/50 backdrop-blur-sm">
                         <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Due Date</h3>
                         <div className="flex items-center gap-2">
                           <Calendar className="w-4 h-4 text-gray-500" />
