@@ -168,7 +168,7 @@ function Layout() {
         </div>
 
         {/* Navigation */}
-        <div className="flex-1 overflow-y-auto px-4 py-4 custom-scrollbar">
+        <div className="flex-1 overflow-y-auto px-3 py-3 custom-scrollbar">
           <nav className="space-y-3">
             {/* Dashboard Section */}
             <div>
