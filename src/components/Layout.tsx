@@ -129,9 +129,7 @@ function Layout() {
                   <span className="text-lg font-bold bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-400 dark:to-indigo-400 bg-clip-text text-transparent">
                     TAS 
                   </span>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">
-                    Workspace
-                  </p>
+                  
                 </div>
               </div>
               <ChevronDown className="w-4 h-4 text-gray-400 dark:text-gray-500 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors" />
