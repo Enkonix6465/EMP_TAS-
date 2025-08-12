@@ -572,23 +572,23 @@ export default function Dashboard() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="lg:col-span-2 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm rounded-2xl border border-purple-200/50 dark:border-purple-800/50 p-6 shadow-xl"
+            className="lg:col-span-2 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm rounded-xl border border-purple-200/50 dark:border-purple-800/50 p-4 shadow-lg"
           >
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center justify-between mb-4">
               <div className="flex items-center">
-                <div className="p-3 bg-gradient-to-r from-amber-600 to-orange-600 rounded-xl mr-3">
-                  <Activity className="h-6 w-6 text-white" />
+                <div className="p-2 bg-gradient-to-r from-amber-600 to-orange-600 rounded-lg mr-2">
+                  <Activity className="h-4 w-4 text-white" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                  <h3 className="text-base font-semibold text-gray-900 dark:text-white">
                     Recent Activity
                   </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                  <p className="text-xs text-gray-600 dark:text-gray-400">
                     Your latest tasks and updates
                   </p>
                 </div>
               </div>
-              <span className="px-4 py-2 bg-gradient-to-r from-amber-100 to-orange-100 dark:from-amber-900/30 dark:to-orange-900/30 text-amber-600 dark:text-amber-400 rounded-full text-sm font-medium border border-amber-200 dark:border-amber-700">
+              <span className="px-3 py-1 bg-gradient-to-r from-amber-100 to-orange-100 dark:from-amber-900/30 dark:to-orange-900/30 text-amber-600 dark:text-amber-400 rounded-full text-xs font-medium border border-amber-200 dark:border-amber-700">
                 {events.length} events
               </span>
             </div>
