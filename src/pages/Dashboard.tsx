@@ -125,28 +125,51 @@ export default function Dashboard() {
             toast.error("Connection timeout - using offline mode");
             loadMockData();
           }
-        }, 3000); // 3 second timeout
+        }, 2000); // Reduce timeout to 2 seconds for faster fallback
 
         const testConnection = async () => {
           try {
-            await collection(db, "tasks");
+            // Test with a simple query that should resolve quickly
+            const testQuery = query(collection(db, "tasks"), where("assigned_to", "==", user?.uid || ""));
+
+            // Use Promise.race to enforce timeout
+            const timeoutPromise = new Promise((_, reject) =>
+              setTimeout(() => reject(new Error('Connection timeout')), 1500)
+            );
+
+            await Promise.race([
+              getDocs(testQuery),
+              timeoutPromise
+            ]);
+
             hasConnected = true;
             clearTimeout(connectionTimeout);
 
             if (mounted) {
               setupRealtimeListeners();
             }
-          } catch (error) {
+          } catch (error: any) {
+            // Check for specific network errors
+            if (error.message?.includes('Failed to fetch') ||
+                error.message?.includes('timeout') ||
+                error.code === 'unavailable' ||
+                error.code === 'permission-denied' ||
+                !navigator.onLine) {
+              throw new Error('Network connection failed');
+            }
             throw error;
           }
         };
 
         await testConnection();
 
-      } catch (error) {
+      } catch (error: any) {
         console.error("Firebase connection failed:", error);
         if (mounted) {
-          toast.error("Firebase connection failed - using offline mode");
+          const errorMessage = error.message?.includes('Failed to fetch') || !navigator.onLine
+            ? "No internet connection - using offline mode"
+            : "Firebase connection failed - using offline mode";
+          toast.error(errorMessage);
           loadMockData();
         }
       }
