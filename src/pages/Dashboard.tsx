@@ -407,8 +407,8 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-indigo-50 to-purple-100 dark:from-indigo-950 dark:via-purple-950 dark:to-indigo-950 p-8">
-      <div className="max-w-7xl mx-auto space-y-8">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-indigo-50 to-purple-100 dark:from-indigo-950 dark:via-purple-950 dark:to-indigo-950 p-4">
+      <div className="max-w-7xl mx-auto space-y-4">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -629,7 +629,7 @@ export default function Dashboard() {
                   <CheckCircle className="h-16 w-16 text-emerald-500 mx-auto mb-4" />
                 </motion.div>
                 <p className="text-gray-600 dark:text-gray-400 text-lg">
-                  No recent activity. Start working on tasks! ��
+                  No recent activity. Start working on tasks! 🚀
                 </p>
               </div>
             )}
