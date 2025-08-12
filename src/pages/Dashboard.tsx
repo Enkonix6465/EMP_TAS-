@@ -261,10 +261,13 @@ export default function Dashboard() {
         );
 
         unsubscribers.push(tasksUnsub, projectsUnsub);
-      } catch (error) {
+      } catch (error: any) {
         console.error("Failed to setup Firebase listeners:", error);
         if (mounted) {
-          toast.error("Connection error - using offline mode");
+          const errorMessage = error.message?.includes('Failed to fetch') || !navigator.onLine
+            ? "No internet connection - using offline mode"
+            : "Connection error - using offline mode";
+          toast.error(errorMessage);
           loadMockData();
         }
       }
