@@ -134,27 +134,7 @@ function Layout() {
               </div>
               <ChevronDown className="w-4 h-4 text-gray-400 dark:text-gray-500 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors" />
             </button>
-            {workspaceOpen && (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 10 }}
-                className="absolute top-full left-0 mt-2 w-64 bg-white dark:bg-gray-800 border border-purple-200 dark:border-purple-700 rounded-xl backdrop-blur-xl z-[9999] p-3 shadow-2xl"
-              >
-                <div className="space-y-2">
-                  <div className="px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300">
-                    Workspaces
-                  </div>
-                  <button
-                    onClick={() => setWorkspaceOpen(false)}
-                    className="w-full text-left px-3 py-2 text-sm hover:bg-purple-100 dark:hover:bg-purple-800/30 rounded-lg dark:text-gray-300 transition-colors"
-                  >
-                    <Plus className="w-4 h-4 inline mr-2" />
-                    Create workspace
-                  </button>
-                </div>
-              </motion.div>
-            )}
+            
           </div>
           <button
             onClick={toggleSidebar}
