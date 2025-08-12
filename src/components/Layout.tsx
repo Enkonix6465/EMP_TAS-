@@ -528,7 +528,7 @@ function Layout() {
                 )}
               </div>
               <span className="px-3 py-1.5 text-xs bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full font-medium">
-                 On track
+                ✓ On track
               </span>
             </div>
 
