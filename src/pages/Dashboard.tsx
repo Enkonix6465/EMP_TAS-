@@ -483,8 +483,8 @@ export default function Dashboard() {
                       </div>
                     )}
                   </div>
-                  <div className={`p-4 rounded-xl bg-gradient-to-r ${stat.gradient} shadow-lg`}>
-                    <Icon className="h-8 w-8 text-white" />
+                  <div className={`p-3 rounded-lg bg-gradient-to-r ${stat.gradient} shadow-lg`}>
+                    <Icon className="h-6 w-6 text-white" />
                   </div>
                 </div>
                 
