@@ -446,10 +446,10 @@ export default function Dashboard() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="flex items-center space-x-3 px-6 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl shadow-xl"
+            className="flex items-center space-x-2 px-3 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-lg shadow-lg"
           >
-            <Trophy className="h-6 w-6" />
-            <span className="font-semibold text-lg">Dashboard</span>
+            <Trophy className="h-4 w-4" />
+            <span className="font-semibold text-sm">Dashboard</span>
           </motion.div>
         </motion.div>
 
