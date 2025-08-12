@@ -244,8 +244,16 @@ export default function Dashboard() {
               setProjects(projectsData);
             }
           },
-          (error) => {
+          (error: any) => {
             console.warn("Projects listener error:", error);
+
+            // Handle specific error types
+            if (error.message?.includes('Failed to fetch') ||
+                error.code === 'unavailable' ||
+                !navigator.onLine) {
+              console.warn("Projects connection lost - using cached data");
+            }
+
             if (mounted) {
               setProjects(getMockProjects());
             }
