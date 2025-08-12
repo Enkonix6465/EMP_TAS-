@@ -122,9 +122,7 @@ function Layout() {
               className="flex items-center gap-3 hover:bg-purple-100 dark:hover:bg-purple-800/30 rounded-xl px-4 py-3 transition-all duration-200 group"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-500 dark:to-indigo-500 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-200">
-                  <Sparkles className="w-5 h-5 text-white" />
-                </div>
+                
                 <div className="text-left">
                   <span className="text-lg font-bold bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-400 dark:to-indigo-400 bg-clip-text text-transparent">
                     TAS
