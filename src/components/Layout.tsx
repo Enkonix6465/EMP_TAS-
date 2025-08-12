@@ -119,7 +119,7 @@ function Layout() {
           <div className="relative workspace-dropdown">
             <button
               onClick={() => setWorkspaceOpen(!workspaceOpen)}
-              className="flex items-center gap-3 hover:bg-purple-100 dark:hover:bg-purple-800/30 rounded-xl px-4 py-3 transition-all duration-200 group"
+              className="flex items-center gap-2 hover:bg-purple-100 dark:hover:bg-purple-800/30 rounded-lg px-3 py-2 transition-all duration-200 group"
             >
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-500 dark:to-indigo-500 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-200">
