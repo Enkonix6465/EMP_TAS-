@@ -568,51 +568,7 @@ function Layout() {
                 )}
               </div>
 
-              <div className="relative sort-dropdown z-dropdown">
-                <button
-                  onClick={() => setSortOpen(!sortOpen)}
-                  className="flex items-center gap-2 px-4 py-2 text-sm border border-purple-200 dark:border-purple-700 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-purple-50 dark:hover:bg-purple-800/30 shadow-sm transition-all duration-200 hover:shadow-md relative z-dropdown"
-                >
-                  <ArrowUpDown className="w-4 h-4" />
-                  Sort
-                  <ChevronDown className="w-4 h-4" />
-                </button>
-                {sortOpen && (
-                  <motion.div 
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    className="absolute right-0 top-full mt-2 w-44 bg-white dark:bg-gray-800 border border-purple-200 dark:border-purple-700 rounded-xl shadow-2xl z-max p-3"
-                  >
-                    <div className="space-y-1">
-                      <button
-                        onClick={() => setSortOpen(false)}
-                        className="w-full text-left px-3 py-2 text-sm hover:bg-purple-100 dark:hover:bg-purple-800/30 rounded-lg dark:text-gray-300 transition-colors"
-                      >
-                        Date Created
-                      </button>
-                      <button
-                        onClick={() => setSortOpen(false)}
-                        className="w-full text-left px-3 py-2 text-sm hover:bg-purple-100 dark:hover:bg-purple-800/30 rounded-lg dark:text-gray-300 transition-colors"
-                      >
-                        Due Date
-                      </button>
-                      <button
-                        onClick={() => setSortOpen(false)}
-                        className="w-full text-left px-3 py-2 text-sm hover:bg-purple-100 dark:hover:bg-purple-800/30 rounded-lg dark:text-gray-300 transition-colors"
-                      >
-                        Priority
-                      </button>
-                      <button
-                        onClick={() => setSortOpen(false)}
-                        className="w-full text-left px-3 py-2 text-sm hover:bg-purple-100 dark:hover:bg-purple-800/30 rounded-lg dark:text-gray-300 transition-colors"
-                      >
-                        Alphabetical
-                      </button>
-                    </div>
-                  </motion.div>
-                )}
-              </div>
+             
 
               <motion.div
                 whileHover={{ scale: 1.05 }}
