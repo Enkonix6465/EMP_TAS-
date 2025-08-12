@@ -533,8 +533,8 @@ export default function Dashboard() {
                 className="w-full p-3 text-left bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-purple-900/20 dark:to-indigo-900/20 hover:from-purple-100 hover:to-indigo-100 dark:hover:from-purple-900/30 dark:hover:to-indigo-900/30 rounded-lg border border-purple-200 dark:border-purple-700 transition-all cursor-pointer group"
               >
                 <div className="flex items-center">
-                  <Target className="h-5 w-5 text-purple-600 dark:text-purple-400 mr-3 group-hover:scale-110 transition-transform" />
-                  <span className="font-medium text-gray-900 dark:text-white">
+                  <Target className="h-4 w-4 text-purple-600 dark:text-purple-400 mr-2 group-hover:scale-110 transition-transform" />
+                  <span className="text-sm font-medium text-gray-900 dark:text-white">
                     View My Tasks
                   </span>
                 </div>
