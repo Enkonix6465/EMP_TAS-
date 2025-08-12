@@ -115,7 +115,7 @@ function Layout() {
         } md:translate-x-0 fixed md:static inset-y-0 left-0 z-50 w-[280px] bg-white/80 dark:bg-gray-900/90 backdrop-blur-xl border-r border-purple-200 dark:border-purple-800/50 transition-all duration-300 ease-in-out flex flex-col shadow-2xl`}
       >
         {/* Brand Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-purple-200 dark:border-purple-800/50">
+        <div className="flex items-center justify-between px-5 py-5 border-b border-purple-200 dark:border-purple-800/50">
           <div className="relative workspace-dropdown">
             <button
               onClick={() => setWorkspaceOpen(!workspaceOpen)}
