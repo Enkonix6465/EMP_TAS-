@@ -65,6 +65,14 @@ export default function Dashboard() {
     let connectionTimeout: NodeJS.Timeout;
     let hasConnected = false;
 
+    // Check network connectivity first
+    if (!navigator.onLine) {
+      console.warn("No internet connection detected - using offline mode");
+      toast.error("No internet connection - using offline mode");
+      loadMockData();
+      return () => {};
+    }
+
     // Enhanced mock data for better testing - Only user's tasks
     const getMockTasks = () => [
       {
