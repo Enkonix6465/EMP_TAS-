@@ -627,17 +627,7 @@ function Layout() {
                 </Link>
               </motion.div>
 
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => {
-                  navigator.clipboard.writeText(window.location.href);
-                }}
-                className="px-4 py-2 text-sm bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-lg hover:from-purple-700 hover:to-indigo-700 shadow-md transition-all duration-200 hover:shadow-lg font-medium"
-                title="Copy project link"
-              >
-                Share
-              </motion.button>
+             
 
               {/* Theme Toggle */}
               <motion.button
