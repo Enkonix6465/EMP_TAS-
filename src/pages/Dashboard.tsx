@@ -525,12 +525,12 @@ export default function Dashboard() {
                 </p>
               </div>
             </div>
-            <div className="space-y-3">
+            <div className="space-y-2">
               <motion.button
                 whileHover={{ scale: 1.02, x: 5 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => navigate('/mytasks')}
-                className="w-full p-4 text-left bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-purple-900/20 dark:to-indigo-900/20 hover:from-purple-100 hover:to-indigo-100 dark:hover:from-purple-900/30 dark:hover:to-indigo-900/30 rounded-xl border border-purple-200 dark:border-purple-700 transition-all cursor-pointer group"
+                className="w-full p-3 text-left bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-purple-900/20 dark:to-indigo-900/20 hover:from-purple-100 hover:to-indigo-100 dark:hover:from-purple-900/30 dark:hover:to-indigo-900/30 rounded-lg border border-purple-200 dark:border-purple-700 transition-all cursor-pointer group"
               >
                 <div className="flex items-center">
                   <Target className="h-5 w-5 text-purple-600 dark:text-purple-400 mr-3 group-hover:scale-110 transition-transform" />
