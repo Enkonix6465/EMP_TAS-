@@ -112,28 +112,52 @@ function Layout() {
       <div
         className={`${
           isSidebarOpen ? "translate-x-0" : "-translate-x-full"
-        } md:translate-x-0 fixed md:static inset-y-0 left-0 z-50 w-[280px] bg-white/80 dark:bg-gray-900/90 backdrop-blur-xl border-r border-purple-200 dark:border-purple-800/50 transition-all duration-300 ease-in-out flex flex-col shadow-2xl`}
+        } md:translate-x-0 fixed md:static inset-y-0 left-0 z-50 w-[240px] bg-white/80 dark:bg-gray-900/90 backdrop-blur-xl border-r border-purple-200 dark:border-purple-800/50 transition-all duration-300 ease-in-out flex flex-col shadow-2xl`}
       >
         {/* Brand Header */}
-        <div className="flex items-center justify-between px-5 py-5 border-b border-purple-200 dark:border-purple-800/50">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-purple-200 dark:border-purple-800/50">
           <div className="relative workspace-dropdown">
             <button
               onClick={() => setWorkspaceOpen(!workspaceOpen)}
               className="flex items-center gap-3 hover:bg-purple-100 dark:hover:bg-purple-800/30 rounded-xl px-4 py-3 transition-all duration-200 group"
             >
               <div className="flex items-center gap-3">
-                
+                <div className="w-10 h-10 bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-500 dark:to-indigo-500 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-200">
+                  <Sparkles className="w-5 h-5 text-white" />
+                </div>
                 <div className="text-left">
                   <span className="text-lg font-bold bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-400 dark:to-indigo-400 bg-clip-text text-transparent">
-                    TAS
+                    TAS Elite
                   </span>
-                  
+                  <p className="text-xs text-gray-500 dark:text-gray-400">
+                    Workspace
+                  </p>
                   
                 </div>
               </div>
-              
+              <ChevronDown className="w-4 h-4 text-gray-400 dark:text-gray-500 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors" />
             </button>
-            
+            {workspaceOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 10 }}
+                className="absolute top-full left-0 mt-2 w-64 bg-white dark:bg-gray-800 border border-purple-200 dark:border-purple-700 rounded-xl backdrop-blur-xl z-[9999] p-3 shadow-2xl"
+              >
+                <div className="space-y-2">
+                  <div className="px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+                    Workspaces
+                  </div>
+                  <button
+                    onClick={() => setWorkspaceOpen(false)}
+                    className="w-full text-left px-3 py-2 text-sm hover:bg-purple-100 dark:hover:bg-purple-800/30 rounded-lg dark:text-gray-300 transition-colors"
+                  >
+                    <Plus className="w-4 h-4 inline mr-2" />
+                    Create workspace
+                  </button>
+                </div>
+              </motion.div>
+            )}
             
           </div>
           <button
