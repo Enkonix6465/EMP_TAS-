@@ -196,7 +196,7 @@ function Layout() {
                   <Link
                     to="/"
                     onClick={closeSidebar}
-                    className={`flex items-center gap-3 px-4 py-2.5 text-sm rounded-lg transition-all duration-200 ${
+                    className={`flex items-center gap-2 px-3 py-2 text-sm rounded-lg transition-all duration-200 ${
                       isActive("/")
                         ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg transform scale-[1.02]"
                         : "text-gray-600 dark:text-gray-300 hover:bg-purple-100 dark:hover:bg-purple-800/30 hover:text-purple-600 dark:hover:text-purple-400"
@@ -208,7 +208,7 @@ function Layout() {
                   <Link
                     to="/Performance"
                     onClick={closeSidebar}
-                    className={`flex items-center gap-3 px-4 py-2.5 text-sm rounded-lg transition-all duration-200 ${
+                    className={`flex items-center gap-2 px-3 py-2 text-sm rounded-lg transition-all duration-200 ${
                       isActive("/Performance")
                         ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg transform scale-[1.02]"
                         : "text-gray-600 dark:text-gray-300 hover:bg-purple-100 dark:hover:bg-purple-800/30 hover:text-purple-600 dark:hover:text-purple-400"
@@ -220,7 +220,7 @@ function Layout() {
                   <Link
                     to="/mytasks"
                     onClick={closeSidebar}
-                    className={`flex items-center gap-3 px-4 py-2.5 text-sm rounded-lg transition-all duration-200 ${
+                    className={`flex items-center gap-2 px-3 py-2 text-sm rounded-lg transition-all duration-200 ${
                       isActive("/mytasks")
                         ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg transform scale-[1.02]"
                         : "text-gray-600 dark:text-gray-300 hover:bg-purple-100 dark:hover:bg-purple-800/30 hover:text-purple-600 dark:hover:text-purple-400"
@@ -232,7 +232,7 @@ function Layout() {
                   <Link
                     to="/calendar"
                     onClick={closeSidebar}
-                    className={`flex items-center gap-3 px-4 py-2.5 text-sm rounded-lg transition-all duration-200 ${
+                    className={`flex items-center gap-2 px-3 py-2 text-sm rounded-lg transition-all duration-200 ${
                       isActive("/calendar")
                         ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg transform scale-[1.02]"
                         : "text-gray-600 dark:text-gray-300 hover:bg-purple-100 dark:hover:bg-purple-800/30 hover:text-purple-600 dark:hover:text-purple-400"
@@ -271,7 +271,7 @@ function Layout() {
                   <Link
                     to="/projects"
                     onClick={closeSidebar}
-                    className={`flex items-center gap-3 px-4 py-2.5 text-sm rounded-lg transition-all duration-200 ${
+                    className={`flex items-center gap-2 px-3 py-2 text-sm rounded-lg transition-all duration-200 ${
                       isActive("/projects")
                         ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg transform scale-[1.02]"
                         : "text-gray-600 dark:text-gray-300 hover:bg-purple-100 dark:hover:bg-purple-800/30 hover:text-purple-600 dark:hover:text-purple-400"
@@ -283,7 +283,7 @@ function Layout() {
                   <Link
                     to="/ProjectDocCreator"
                     onClick={closeSidebar}
-                    className={`flex items-center gap-3 px-4 py-2.5 text-sm rounded-lg transition-all duration-200 ${
+                    className={`flex items-center gap-2 px-3 py-2 text-sm rounded-lg transition-all duration-200 ${
                       isActive("/ProjectDocCreator")
                         ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg transform scale-[1.02]"
                         : "text-gray-600 dark:text-gray-300 hover:bg-purple-100 dark:hover:bg-purple-800/30 hover:text-purple-600 dark:hover:text-purple-400"
@@ -322,7 +322,7 @@ function Layout() {
                   <Link
                     to="/TeamManager"
                     onClick={closeSidebar}
-                    className={`flex items-center gap-3 px-4 py-2.5 text-sm rounded-lg transition-all duration-200 ${
+                    className={`flex items-center gap-2 px-3 py-2 text-sm rounded-lg transition-all duration-200 ${
                       isActive("/TeamManager")
                         ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg transform scale-[1.02]"
                         : "text-gray-600 dark:text-gray-300 hover:bg-purple-100 dark:hover:bg-purple-800/30 hover:text-purple-600 dark:hover:text-purple-400"
@@ -334,7 +334,7 @@ function Layout() {
                   <Link
                     to="/TeamMatrix"
                     onClick={closeSidebar}
-                    className={`flex items-center gap-3 px-4 py-2.5 text-sm rounded-lg transition-all duration-200 ${
+                    className={`flex items-center gap-2 px-3 py-2 text-sm rounded-lg transition-all duration-200 ${
                       isActive("/TeamMatrix")
                         ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg transform scale-[1.02]"
                         : "text-gray-600 dark:text-gray-300 hover:bg-purple-100 dark:hover:bg-purple-800/30 hover:text-purple-600 dark:hover:text-purple-400"
@@ -346,7 +346,7 @@ function Layout() {
                   <Link
                     to="/tasks"
                     onClick={closeSidebar}
-                    className={`flex items-center gap-3 px-4 py-2.5 text-sm rounded-lg transition-all duration-200 ${
+                    className={`flex items-center gap-2 px-3 py-2 text-sm rounded-lg transition-all duration-200 ${
                       isActive("/tasks")
                         ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg transform scale-[1.02]"
                         : "text-gray-600 dark:text-gray-300 hover:bg-purple-100 dark:hover:bg-purple-800/30 hover:text-purple-600 dark:hover:text-purple-400"
@@ -358,7 +358,7 @@ function Layout() {
                   <Link
                     to="/ViewTasks"
                     onClick={closeSidebar}
-                    className={`flex items-center gap-3 px-4 py-2.5 text-sm rounded-lg transition-all duration-200 ${
+                    className={`flex items-center gap-2 px-3 py-2 text-sm rounded-lg transition-all duration-200 ${
                       isActive("/ViewTasks")
                         ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg transform scale-[1.02]"
                         : "text-gray-600 dark:text-gray-300 hover:bg-purple-100 dark:hover:bg-purple-800/30 hover:text-purple-600 dark:hover:text-purple-400"
@@ -397,7 +397,7 @@ function Layout() {
                   <Link
                     to="/users"
                     onClick={closeSidebar}
-                    className={`flex items-center gap-3 px-4 py-2.5 text-sm rounded-lg transition-all duration-200 ${
+                    className={`flex items-center gap-2 px-3 py-2 text-sm rounded-lg transition-all duration-200 ${
                       isActive("/users")
                         ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg transform scale-[1.02]"
                         : "text-gray-600 dark:text-gray-300 hover:bg-purple-100 dark:hover:bg-purple-800/30 hover:text-purple-600 dark:hover:text-purple-400"
@@ -409,7 +409,7 @@ function Layout() {
                   <Link
                     to="/settings"
                     onClick={closeSidebar}
-                    className={`flex items-center gap-3 px-4 py-2.5 text-sm rounded-lg transition-all duration-200 ${
+                    className={`flex items-center gap-2 px-3 py-2 text-sm rounded-lg transition-all duration-200 ${
                       isActive("/settings")
                         ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg transform scale-[1.02]"
                         : "text-gray-600 dark:text-gray-300 hover:bg-purple-100 dark:hover:bg-purple-800/30 hover:text-purple-600 dark:hover:text-purple-400"
