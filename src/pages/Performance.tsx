@@ -46,6 +46,7 @@ import {
 } from 'chart.js';
 import { Bar, Doughnut, Line } from 'react-chartjs-2';
 import dayjs from "dayjs";
+import toast from "react-hot-toast";
 
 ChartJS.register(
   CategoryScale,
@@ -66,53 +67,181 @@ export default function Performance() {
   const [projects, setProjects] = useState<any[]>([]);
   const [teams, setTeams] = useState<any[]>([]);
   const [employees, setEmployees] = useState<any[]>([]);
+  const [usingOfflineMode, setUsingOfflineMode] = useState(false);
 
   useEffect(() => {
     if (!user?.uid) return;
     fetchData();
   }, [user?.uid]);
 
+  // Mock data for offline mode
+  const getMockTasks = () => [
+    {
+      id: "mock-task-1",
+      title: "Design System Enhancement",
+      description: "Update the design system components with new branding",
+      progress_status: "completed",
+      priority: "high",
+      project_id: "proj-1",
+      assigned_to: user?.uid || "mock-user",
+      created_by: "admin",
+      due_date: new Date(Date.now() + 86400000),
+      created_at: new Date(Date.now() - 172800000),
+    },
+    {
+      id: "mock-task-2",
+      title: "API Integration Testing",
+      description: "Test and validate all API endpoints",
+      progress_status: "in_progress",
+      priority: "high",
+      project_id: "proj-1",
+      assigned_to: user?.uid || "mock-user",
+      created_by: "admin",
+      due_date: new Date(Date.now() + 172800000),
+      created_at: new Date(Date.now() - 86400000),
+    },
+    {
+      id: "mock-task-3",
+      title: "Code Review & Documentation",
+      description: "Review code changes and update documentation",
+      progress_status: "pending",
+      priority: "medium",
+      project_id: "proj-2",
+      assigned_to: user?.uid || "mock-user",
+      created_by: "admin",
+      due_date: new Date(Date.now() + 259200000),
+      created_at: new Date(),
+    },
+    {
+      id: "mock-task-4",
+      title: "UI/UX Improvements",
+      description: "Implement new dashboard design",
+      progress_status: "completed",
+      priority: "medium",
+      project_id: "proj-2",
+      assigned_to: user?.uid || "mock-user",
+      created_by: "admin",
+      due_date: new Date(Date.now() - 86400000),
+      created_at: new Date(Date.now() - 259200000),
+    },
+    {
+      id: "mock-task-5",
+      title: "Performance Optimization",
+      description: "Optimize application performance metrics",
+      progress_status: "completed",
+      priority: "high",
+      project_id: "proj-1",
+      assigned_to: user?.uid || "mock-user",
+      created_by: "admin",
+      due_date: new Date(Date.now() - 172800000),
+      created_at: new Date(Date.now() - 345600000),
+    },
+    {
+      id: "mock-task-6",
+      title: "Security Audit",
+      description: "Complete security vulnerability assessment",
+      progress_status: "in_progress",
+      priority: "high",
+      project_id: "proj-3",
+      assigned_to: user?.uid || "mock-user",
+      created_by: "admin",
+      due_date: new Date(Date.now() + 432000000),
+      created_at: new Date(Date.now() - 86400000),
+    }
+  ];
+
+  const getMockProjects = () => [
+    { id: "proj-1", name: "Mobile App Redesign", color: "#7c3aed", status: "active" },
+    { id: "proj-2", name: "Web Platform", color: "#4f46e5", status: "active" },
+    { id: "proj-3", name: "Security Enhancement", color: "#059669", status: "active" },
+    { id: "proj-4", name: "Marketing Campaign", color: "#dc2626", status: "completed" },
+  ];
+
   const fetchData = async () => {
     setLoading(true);
+    setUsingOfflineMode(false);
+    
     try {
-      // Fetch tasks assigned to the user
-      const tasksQuery = query(
-        collection(db, "tasks"),
-        where("assigned_to", "==", user?.uid)
-      );
-      const tasksSnapshot = await getDocs(tasksQuery);
-      const tasksList = tasksSnapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
-      }));
+      // Test Firebase connection with a timeout
+      const connectionPromise = new Promise(async (resolve, reject) => {
+        try {
+          // Try to fetch tasks assigned to the user
+          const tasksQuery = query(
+            collection(db, "tasks"),
+            where("assigned_to", "==", user?.uid)
+          );
+          const tasksSnapshot = await getDocs(tasksQuery);
+          const tasksList = tasksSnapshot.docs.map((doc) => ({
+            id: doc.id,
+            ...doc.data(),
+          }));
 
-      // Fetch projects
-      const projectsSnapshot = await getDocs(collection(db, "projects"));
-      const projectsList = projectsSnapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
-      }));
+          // Fetch projects
+          const projectsSnapshot = await getDocs(collection(db, "projects"));
+          const projectsList = projectsSnapshot.docs.map((doc) => ({
+            id: doc.id,
+            ...doc.data(),
+          }));
 
-      // Fetch teams
-      const teamsSnapshot = await getDocs(collection(db, "teams"));
-      const teamsList = teamsSnapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
-      }));
+          // Fetch teams
+          const teamsSnapshot = await getDocs(collection(db, "teams"));
+          const teamsList = teamsSnapshot.docs.map((doc) => ({
+            id: doc.id,
+            ...doc.data(),
+          }));
 
-      // Fetch employees
-      const employeesSnapshot = await getDocs(collection(db, "employees"));
-      const employeesList = employeesSnapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
-      }));
+          // Fetch employees
+          const employeesSnapshot = await getDocs(collection(db, "employees"));
+          const employeesList = employeesSnapshot.docs.map((doc) => ({
+            id: doc.id,
+            ...doc.data(),
+          }));
 
-      setTasks(tasksList);
-      setProjects(projectsList);
-      setTeams(teamsList);
-      setEmployees(employeesList);
+          resolve({
+            tasks: tasksList,
+            projects: projectsList,
+            teams: teamsList,
+            employees: employeesList
+          });
+        } catch (error) {
+          reject(error);
+        }
+      });
+
+      // Set a timeout for Firebase connection
+      const timeoutPromise = new Promise((_, reject) => {
+        setTimeout(() => reject(new Error('Firebase connection timeout')), 5000);
+      });
+
+      // Race between Firebase fetch and timeout
+      const result = await Promise.race([connectionPromise, timeoutPromise]) as any;
+      
+      setTasks(result.tasks);
+      setProjects(result.projects);
+      setTeams(result.teams);
+      setEmployees(result.employees);
+      
+      // If we get here, Firebase is working
+      if (usingOfflineMode) {
+        toast.success("Connection restored! Data updated.");
+        setUsingOfflineMode(false);
+      }
+      
     } catch (error) {
-      console.error("Error fetching data:", error);
+      console.warn("Firebase connection failed, using offline mode:", error);
+      
+      // Use mock data as fallback
+      setTasks(getMockTasks());
+      setProjects(getMockProjects());
+      setTeams([]);
+      setEmployees([]);
+      setUsingOfflineMode(true);
+      
+      // Show user-friendly message
+      toast.error("Using offline mode - some data may be limited", {
+        duration: 4000,
+        icon: '📴'
+      });
     } finally {
       setLoading(false);
     }
@@ -234,6 +363,11 @@ export default function Performance() {
               >
                 <Activity className="h-5 w-5 mr-2" />
                 Track your productivity and achievements
+                {usingOfflineMode && (
+                  <span className="ml-3 px-2 py-1 bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 rounded-full text-xs font-medium">
+                    📴 Offline Mode
+                  </span>
+                )}
               </motion.p>
             </div>
           </div>
@@ -265,6 +399,7 @@ export default function Performance() {
               transition={{ delay: 0.5 }}
               onClick={fetchData}
               className="p-4 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300"
+              title={usingOfflineMode ? "Try to reconnect" : "Refresh data"}
             >
               <RefreshCw className="h-6 w-6" />
             </motion.button>
@@ -359,74 +494,83 @@ export default function Performance() {
               </div>
             </div>
             <div className="h-80 flex items-center justify-center">
-              <Doughnut
-                data={{
-                  labels: ['Completed', 'In Progress', 'Pending', 'Overdue'],
-                  datasets: [
-                    {
-                      data: [completedTasks, inProgressTasks, pendingTasks, overdueTasks],
-                      backgroundColor: [
-                        'rgba(16, 185, 129, 0.9)', // Emerald
-                        'rgba(245, 158, 11, 0.9)', // Amber
-                        'rgba(99, 102, 241, 0.9)', // Indigo
-                        'rgba(239, 68, 68, 0.9)', // Red
-                      ],
-                      borderColor: [
-                        'rgba(16, 185, 129, 1)',
-                        'rgba(245, 158, 11, 1)',
-                        'rgba(99, 102, 241, 1)',
-                        'rgba(239, 68, 68, 1)',
-                      ],
-                      borderWidth: 4,
-                      hoverBorderWidth: 6,
-                    },
-                  ],
-                }}
-                options={{
-                  responsive: true,
-                  maintainAspectRatio: false,
-                  plugins: {
-                    legend: {
-                      position: 'bottom',
-                      labels: {
-                        color: document.documentElement.classList.contains('dark') ? '#e5e7eb' : '#374151',
-                        padding: 25,
-                        font: {
-                          size: 14,
-                          weight: '600'
+              {totalTasks > 0 ? (
+                <Doughnut
+                  data={{
+                    labels: ['Completed', 'In Progress', 'Pending', 'Overdue'],
+                    datasets: [
+                      {
+                        data: [completedTasks, inProgressTasks, pendingTasks, overdueTasks],
+                        backgroundColor: [
+                          'rgba(16, 185, 129, 0.9)', // Emerald
+                          'rgba(245, 158, 11, 0.9)', // Amber
+                          'rgba(99, 102, 241, 0.9)', // Indigo
+                          'rgba(239, 68, 68, 0.9)', // Red
+                        ],
+                        borderColor: [
+                          'rgba(16, 185, 129, 1)',
+                          'rgba(245, 158, 11, 1)',
+                          'rgba(99, 102, 241, 1)',
+                          'rgba(239, 68, 68, 1)',
+                        ],
+                        borderWidth: 4,
+                        hoverBorderWidth: 6,
+                      },
+                    ],
+                  }}
+                  options={{
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                      legend: {
+                        position: 'bottom',
+                        labels: {
+                          color: document.documentElement.classList.contains('dark') ? '#e5e7eb' : '#374151',
+                          padding: 25,
+                          font: {
+                            size: 14,
+                            weight: '600'
+                          },
+                          usePointStyle: true,
+                          pointStyle: 'circle'
                         },
-                        usePointStyle: true,
-                        pointStyle: 'circle'
                       },
-                    },
-                    tooltip: {
-                      backgroundColor: 'rgba(17, 24, 39, 0.95)',
-                      titleColor: '#ffffff',
-                      bodyColor: '#ffffff',
-                      borderColor: 'rgba(147, 51, 234, 1)',
-                      borderWidth: 2,
-                      cornerRadius: 16,
-                      displayColors: true,
-                      boxPadding: 8,
-                      titleFont: {
-                        size: 16,
-                        weight: 'bold'
-                      },
-                      bodyFont: {
-                        size: 14
+                      tooltip: {
+                        backgroundColor: 'rgba(17, 24, 39, 0.95)',
+                        titleColor: '#ffffff',
+                        bodyColor: '#ffffff',
+                        borderColor: 'rgba(147, 51, 234, 1)',
+                        borderWidth: 2,
+                        cornerRadius: 16,
+                        displayColors: true,
+                        boxPadding: 8,
+                        titleFont: {
+                          size: 16,
+                          weight: 'bold'
+                        },
+                        bodyFont: {
+                          size: 14
+                        }
                       }
-                    }
-                  },
-                  animation: {
-                    animateRotate: true,
-                    animateScale: true,
-                    duration: 2000,
-                    easing: 'easeInOutQuart'
-                  },
-                  cutout: '50%',
-                  radius: '85%',
-                }}
-              />
+                    },
+                    animation: {
+                      animateRotate: true,
+                      animateScale: true,
+                      duration: 2000,
+                      easing: 'easeInOutQuart'
+                    },
+                    cutout: '50%',
+                    radius: '85%',
+                  }}
+                />
+              ) : (
+                <div className="text-center py-12">
+                  <Target className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+                  <p className="text-gray-600 dark:text-gray-400">
+                    No task data available
+                  </p>
+                </div>
+              )}
             </div>
           </motion.div>
 
