@@ -564,7 +564,7 @@ function Layout() {
         </header>
 
         {/* Page Content */}
-        <main className="flex-1 flex flex-col min-h-0 bg-gray-50/50 dark:bg-gray-900/50 m-4 rounded-2xl backdrop-blur-sm border border-purple-200/50 dark:border-purple-800/50 shadow-xl">
+        <main className="flex-1 flex flex-col min-h-0 bg-gray-50/50 dark:bg-gray-900/50 m-3 rounded-xl backdrop-blur-sm border border-purple-200/50 dark:border-purple-800/50 shadow-lg">
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}
