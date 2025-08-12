@@ -212,9 +212,18 @@ export default function Dashboard() {
               setLoading(false);
             }
           },
-          (error) => {
+          (error: any) => {
             console.warn("Tasks listener error:", error);
-            toast.error("Tasks data connection lost - using cached data");
+
+            // Handle specific error types
+            if (error.message?.includes('Failed to fetch') ||
+                error.code === 'unavailable' ||
+                !navigator.onLine) {
+              toast.error("Connection lost - using offline mode");
+            } else {
+              toast.error("Data sync error - using cached data");
+            }
+
             if (mounted) {
               setEvents(getMockTasks());
               setLoading(false);
