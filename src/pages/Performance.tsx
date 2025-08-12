@@ -353,9 +353,9 @@ export default function EmployeePerformancePage() {
           setUsingOfflineMode(false);
         }
 
-      } catch (error) {
+      } catch (error: any) {
         console.error("❌ Error loading data", error);
-        
+
         // Use mock data as fallback
         const mockData = getMockData();
         setTasks(mockData.tasks);
@@ -364,8 +364,12 @@ export default function EmployeePerformancePage() {
         setGroupedEmployees([]);
         setNoTeam(false);
         setUsingOfflineMode(true);
-        
-        toast.error("Using offline mode - limited data available", {
+
+        const errorMessage = error.message?.includes('Failed to fetch') || !navigator.onLine
+          ? "No internet connection - using offline mode"
+          : "Connection failed - using offline mode";
+
+        toast.error(errorMessage, {
           duration: 4000,
           icon: '📴'
         });
