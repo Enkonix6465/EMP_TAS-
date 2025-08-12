@@ -130,7 +130,7 @@ export default function Settings() {
     const url = URL.createObjectURL(dataBlob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "enkonix-settings.json";
+    link.download = "tas-elite-settings.json";
     link.click();
     URL.revokeObjectURL(url);
     toast.success("Settings exported successfully!");
@@ -185,13 +185,13 @@ export default function Settings() {
   );
 
   const ToggleSwitch = ({ checked, onChange, label }: any) => (
-    <div className="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-800/50">
+    <div className="flex items-center justify-between p-3 rounded-lg bg-purple-50/50 dark:bg-purple-800/20 border border-purple-200/30 dark:border-purple-500/20">
       <span className="font-medium text-gray-900 dark:text-white">{label}</span>
       <button
         onClick={() => onChange(!checked)}
         className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
           checked
-            ? "bg-blue-600 dark:bg-neon-blue"
+            ? "bg-purple-600 dark:bg-purple-500"
             : "bg-gray-300 dark:bg-gray-600"
         }`}
       >
@@ -205,18 +205,18 @@ export default function Settings() {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-cyan-50 via-orange-50 to-cyan-100 dark:bg-gradient-to-br dark:from-purple-900/20 dark:via-purple-800/30 dark:to-purple-900/20 p-6">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-indigo-50 to-purple-100 dark:bg-gradient-to-br dark:from-purple-900/20 dark:via-indigo-800/30 dark:to-purple-900/20 p-6">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
         >
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+          <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-400 dark:to-indigo-400 bg-clip-text text-transparent mb-2">
             Settings
           </h1>
           <p className="text-gray-600 dark:text-gray-400">
-            Customize your Enkonix experience
+            Customize your TAS Elite experience
           </p>
         </motion.div>
 
@@ -233,8 +233,8 @@ export default function Settings() {
                       onClick={() => setActiveTab(tab.id)}
                       className={`w-full flex items-center px-4 py-3 rounded-lg text-left transition-all ${
                         activeTab === tab.id
-                          ? "bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border-l-4 border-blue-500"
-                          : "text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800/50"
+                          ? "bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 border-l-4 border-purple-500"
+                          : "text-gray-700 dark:text-gray-300 hover:bg-purple-50 dark:hover:bg-purple-800/20"
                       }`}
                     >
                       <Icon className="h-5 w-5 mr-3" />
@@ -269,8 +269,8 @@ export default function Settings() {
                           }}
                           className={`flex items-center px-4 py-3 rounded-lg border-2 transition-all ${
                             theme === "light"
-                              ? "border-blue-500 bg-blue-50 dark:bg-blue-900/30"
-                              : "border-gray-300 dark:border-gray-600"
+                              ? "border-purple-500 bg-purple-50 dark:bg-purple-900/30"
+                              : "border-purple-300 dark:border-purple-600"
                           }`}
                         >
                           <Sun className="h-5 w-5 mr-2" />
@@ -283,8 +283,8 @@ export default function Settings() {
                           }}
                           className={`flex items-center px-4 py-3 rounded-lg border-2 transition-all ${
                             theme === "dark"
-                              ? "border-blue-500 bg-blue-50 dark:bg-blue-900/30"
-                              : "border-gray-300 dark:border-gray-600"
+                              ? "border-purple-500 bg-purple-50 dark:bg-purple-900/30"
+                              : "border-purple-300 dark:border-purple-600"
                           }`}
                         >
                           <Moon className="h-5 w-5 mr-2" />
@@ -296,7 +296,7 @@ export default function Settings() {
                         onChange={(value: boolean) =>
                           updateSetting("appearance", "neonEffects", value)
                         }
-                        label="Enable Neon Effects"
+                        label="Enable Glass Effects"
                       />
                       <ToggleSwitch
                         checked={settings.appearance.compactMode}
@@ -305,7 +305,7 @@ export default function Settings() {
                         }
                         label="Compact Mode"
                       />
-                      <div className="flex items-center justify-between p-3 rounded-lg bg-gray-50 dark:bg-gray-800/50">
+                      <div className="flex items-center justify-between p-3 rounded-lg bg-purple-50/50 dark:bg-purple-800/20 border border-purple-200/30 dark:border-purple-500/20">
                         <span className="font-medium text-gray-900 dark:text-white">
                           Language
                         </span>
@@ -314,7 +314,7 @@ export default function Settings() {
                           onChange={(e) =>
                             updateSetting("appearance", "language", e.target.value)
                           }
-                          className="px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                          className="px-3 py-2 rounded-lg border border-purple-300 dark:border-purple-600 bg-white dark:bg-purple-900/30 text-gray-900 dark:text-white focus:ring-2 focus:ring-purple-500"
                         >
                           <option value="en">English</option>
                           <option value="es">Español</option>
@@ -447,8 +447,8 @@ export default function Settings() {
                     description="Manage your account settings and data"
                   >
                     <div className="space-y-4">
-                      <div className="flex items-center p-3 rounded-lg bg-gray-50 dark:bg-gray-800/50">
-                        <Mail className="h-5 w-5 mr-3 text-gray-500" />
+                      <div className="flex items-center p-3 rounded-lg bg-purple-50/50 dark:bg-purple-800/20 border border-purple-200/30 dark:border-purple-500/20">
+                        <Mail className="h-5 w-5 mr-3 text-purple-500" />
                         <div>
                           <p className="font-medium text-gray-900 dark:text-white">
                             {user?.email}
@@ -462,13 +462,13 @@ export default function Settings() {
                       <div className="flex flex-wrap gap-3">
                         <button
                           onClick={exportSettings}
-                          className="flex items-center px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-lg hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-all"
+                          className="flex items-center px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-lg hover:bg-purple-200 dark:hover:bg-purple-900/50 transition-all border border-purple-200 dark:border-purple-500/30"
                         >
                           <Download className="h-4 w-4 mr-2" />
                           Export Settings
                         </button>
                         
-                        <label className="flex items-center px-4 py-2 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-lg hover:bg-green-200 dark:hover:bg-green-900/50 transition-all cursor-pointer">
+                        <label className="flex items-center px-4 py-2 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-lg hover:bg-indigo-200 dark:hover:bg-indigo-900/50 transition-all cursor-pointer border border-indigo-200 dark:border-indigo-500/30">
                           <Upload className="h-4 w-4 mr-2" />
                           Import Settings
                           <input
@@ -481,7 +481,7 @@ export default function Settings() {
                         
                         <button
                           onClick={resetSettings}
-                          className="flex items-center px-4 py-2 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300 rounded-lg hover:bg-yellow-200 dark:hover:bg-yellow-900/50 transition-all"
+                          className="flex items-center px-4 py-2 bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 rounded-lg hover:bg-amber-200 dark:hover:bg-amber-900/50 transition-all border border-amber-200 dark:border-amber-500/30"
                         >
                           <RefreshCw className="h-4 w-4 mr-2" />
                           Reset to Default
@@ -501,7 +501,7 @@ export default function Settings() {
                 <button
                   onClick={saveSettings}
                   disabled={loading}
-                  className="flex items-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex items-center px-6 py-3 bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 hover:from-purple-700 hover:via-indigo-700 hover:to-purple-800 text-white rounded-lg transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed shadow-xl hover:shadow-2xl border border-white/20"
                 >
                   {loading ? (
                     <div className="h-4 w-4 mr-2 border-2 border-white border-t-transparent rounded-full animate-spin" />
