@@ -510,17 +510,17 @@ export default function Dashboard() {
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm rounded-2xl border border-purple-200/50 dark:border-purple-800/50 p-6 shadow-xl"
+            className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm rounded-xl border border-purple-200/50 dark:border-purple-800/50 p-4 shadow-lg"
           >
-            <div className="flex items-center mb-6">
-              <div className="p-3 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-xl mr-3">
-                <Rocket className="h-6 w-6 text-white" />
+            <div className="flex items-center mb-4">
+              <div className="p-2 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-lg mr-2">
+                <Rocket className="h-4 w-4 text-white" />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                <h3 className="text-base font-semibold text-gray-900 dark:text-white">
                   Quick Actions
                 </h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
+                <p className="text-xs text-gray-600 dark:text-gray-400">
                   Jump to your tasks
                 </p>
               </div>
