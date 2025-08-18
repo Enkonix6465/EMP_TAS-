@@ -258,14 +258,10 @@ export function LoginForm({
           <div className="relative flex flex-col items-center lg:items-start lg:pl-16">
             {/* Large Welcome Text */}
             <div className="relative z-10 text-center lg:text-left">
-              <h1 className="text-5xl lg:text-8xl xl:text-9xl font-bold bg-gradient-to-r from-gray-900 via-gray-700 to-gray-500 dark:from-white dark:via-gray-200 dark:to-gray-400 bg-clip-text text-transparent mb-8 leading-tight animate-fade-in">
-                WELCOME
-              </h1>
+              
               
               <div className="space-y-6 max-w-lg mx-auto lg:mx-0">
-                <p className="text-lg lg:text-xl text-gray-700 dark:text-gray-300 leading-relaxed animate-slide-up">
-                  Step into your productivity workspace where every task moves you closer to success.
-                </p>
+                
 
                 {/* Quote Section */}
                 <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-xl rounded-2xl p-6 shadow-lg rotating-border border border-white/30 dark:border-gray-600/30 animate-scale-in" style={{animationDelay: '0.5s'}}>
@@ -309,6 +305,9 @@ export function LoginForm({
         </div>
         
         {/* Bottom Text */}
+        <br/>
+        <br/>
+        <br/>
         <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-center text-sm text-gray-600 dark:text-gray-300 animate-fade-in" style={{animationDelay: '1s'}}>
           By continuing, you agree to our{" "}
           <a href="#" className="text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 underline underline-offset-2 transition-colors">
